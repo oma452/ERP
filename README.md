@@ -1,6 +1,20 @@
 # Shibl Factory ERP Demonstrator
 
-An intentionally small, **synthetic-data-only** reference project for demonstrating a packaging-factory flow in ERPNext/Frappe. It is a portfolio/demo artefact, not a production ERP database, migration, or financial record.
+An intentionally small, **synthetic-data-only** reference project for demonstrating a packaging-factory flow in ERPNext/Frappe. It is a portfolio and demonstration artefact—not a production ERP database—and is being developed in collaboration with another contributor.
+
+## Skills demonstrated
+
+- ERPNext/Frappe process modeling
+- Enterprise resource planning (ERP) workflows
+- Sales and quotation-to-order traceability
+- Production planning and work-order design
+- Manufacturing route and bill-of-materials concepts
+- Inventory and warehouse movement
+- Quality-control checkpoints
+- Finance and invoice-control mapping
+- Synthetic master-data and transaction-data design
+- Python validation and dry-run import planning
+- Operations documentation and implementation governance
 
 ## What the demo covers
 
@@ -13,7 +27,11 @@ An intentionally small, **synthetic-data-only** reference project for demonstrat
 | Finance | Suggested account mapping and invoice-control checkpoints |
 | Governance | Roles, cutover gates, and acceptance evidence |
 
-The files are deliberately compact: one representative scenario is used to show the data relationships that a larger rollout would contain. All names, quantities, contacts, and reference numbers are invented.
+The files are deliberately compact: one representative scenario is used to show the data relationships that a larger rollout would contain. All names, quantities, contacts, and reference numbers are fictional.
+
+## Collaboration
+
+This project is being developed in collaboration with another contributor, combining ERP process design, documentation, and implementation-focused review.
 
 ## Start here
 
