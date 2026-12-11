@@ -3,7 +3,6 @@
 An intentionally small, **synthetic-data-only** reference project for demonstrating a packaging-factory flow in ERPNext/Frappe. It is a portfolio and demonstration artefact—not a production ERP database—and is being developed in collaboration with another contributor.
 
 > **Team project.** Forked from [ahmedwalid00/shibl](https://github.com/ahmedwalid00/shibl).
-> **My part:** _TODO (Omar): one line on what you built here._
 
 ## Skills demonstrated
 
