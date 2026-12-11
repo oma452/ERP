@@ -2,6 +2,9 @@
 
 An intentionally small, **synthetic-data-only** reference project for demonstrating a packaging-factory flow in ERPNext/Frappe. It is a portfolio and demonstration artefact—not a production ERP database—and is being developed in collaboration with another contributor.
 
+> **Team project.** Forked from [ahmedwalid00/shibl](https://github.com/ahmedwalid00/shibl).
+> **My part:** _TODO (Omar): one line on what you built here._
+
 ## Skills demonstrated
 
 - ERPNext/Frappe process modeling
@@ -39,6 +42,26 @@ This project is being developed in collaboration with another contributor, combi
 2. Inspect [the synthetic seed](demo/factory_seed.json) to see the master and transaction-shaped records.
 3. Run `python demo/seed_factory.py` to validate and print a dry-run import plan. It never connects to ERPNext and never creates records.
 4. Use [the operations playbook](docs/OPERATIONS_PLAYBOOK.md) as the walkthrough script.
+
+Running the validator prints:
+
+```text
+$ python demo/seed_factory.py
+Validated: Shibl Factory Demonstrator
+Mode: OFFLINE DRY RUN — no records will be created
+Planned sequence:
+  - Company context
+  - Warehouses
+  - Items
+  - Routing and BOM
+  - Customer and quotation
+  - Sales order
+  - Material request
+  - Work order
+  - QC checkpoint
+  - Delivery note
+Representative order: SO-DEMO-2609-01
+```
 
 ## Repository map
 
