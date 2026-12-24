@@ -1,0 +1,82 @@
+name: Factory API
+
+on:
+  push:
+    paths:
+      - "service/**"
+      - "validation/**"
+      - "demo/**"
+      - "docker-compose.yml"
+      - "Makefile"
+      - "ruff.toml"
+      - ".github/workflows/api.yml"
+  pull_request:
+    paths:
+      - "service/**"
+      - "validation/**"
+      - "demo/**"
+      - "docker-compose.yml"
+      - "Makefile"
+      - "ruff.toml"
+      - ".github/workflows/api.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: pytest on Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install the API and the validation engine
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ./validation -r service/requirements-dev.txt
+
+      - name: Run the API test suite
+        working-directory: service
+        run: python -m pytest -q
+
+      - name: Held-out accuracy gate
+        working-directory: service
+        run: python -m eval.run_eval --fail-under 0.85
+
+  container:
+    name: Build and smoke-test the image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: docker build -f service/Dockerfile -t factory-api:ci .
+
+      - name: Run against SQLite and check /health
+        run: |
+          docker run -d --name factory-api -p 8000:8000 \
+            -e ERP_DATABASE_URL=sqlite:////tmp/factory.db \
+            -e ERP_SEED_PATH=/app/demo/factory_seed.json \
+            factory-api:ci
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8000/health > /tmp/health.json 2>/dev/null; then
+              break
+            fi
+            sleep 2
+          done
+          cat /tmp/health.json
+          python -c "import json; body=json.load(open('/tmp/health.json')); assert body['status']=='ok', body; assert body['seed']['loaded'] is True, body"
+          curl -fsS http://127.0.0.1:8000/validation | head -c 200
+
+      - name: Container logs
+        if: always()
+        run: docker logs factory-api || true
