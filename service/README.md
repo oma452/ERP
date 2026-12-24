@@ -56,6 +56,9 @@ The loader is idempotent, so restarting is safe: the second start reports
 | `GET /materials/shortage` | requirement netted against stock and reorder levels |
 | `GET /capacity` | route load against the work-order window |
 | `GET /import-plan` | ordered dry-run import plan |
+| `GET /forecast` | material demand forecast, backtest MAE per method, recommended reorder levels |
+| `POST /simulate` | what-if inventory simulation over working days |
+| `GET /dashboard` | self-contained simulator page (sliders, stock charts, stockout markers) |
 
 ### What it will not serve
 
@@ -225,6 +228,54 @@ curl -s localhost:8000/import-plan | jq '{ok, mode, steps: (.steps | length)}'
 ```json
 {"ok": true, "mode": "OFFLINE DRY RUN - no records are created", "steps": 19}
 ```
+
+### `GET /forecast`
+
+```bash
+curl -s localhost:8000/forecast | jq '.materials[] | {item, backtest: .backtest.methods, best: .backtest.best_method, reorder}'
+```
+
+Daily demand is derived from the seed (12,000 units over the work order's 3
+working days, exploded through the BOM: 192 kg/day film, 5.2 kg/day ink).
+The seed holds one order, not a history, so the 60-working-day history
+around that rate is modelled deterministically and the response's
+`assumptions` say so. Backtest on the held-out last 14 days, measured:
+film MAE 12.882 kg (moving average) vs 14.993 kg (Holt); ink 0.420 kg vs
+0.537 kg. At the default 5-day lead time (`?lead_time_days=` to vary) the
+recommended reorder levels are 991.7 kg film and 28.8 kg ink against the
+seed's 750 kg and 20 kg.
+
+### `POST /simulate`
+
+```bash
+curl -s -X POST localhost:8000/simulate -H 'Content-Type: application/json' \
+  -d '{"days": 90, "demand_multiplier": 1.0, "lead_time_days": 5}'
+```
+
+Runs an (s, S) replenishment policy forward and returns, per material, the
+daily stock path, stockout days, purchase orders triggered, fill rate and
+inventory value, plus totals. Optional per-material overrides:
+`reorder_levels`, `opening_stock`, `order_quantities`, `unit_costs` (unit
+costs are planning assumptions; the seed declares no material rates).
+Out-of-range parameters and unknown materials are `422`. Measured at the
+seed rate over 90 days: current levels stock out on 12 days per material
+(average inventory value 25,563 EGP); the forecast-recommended levels
+(`{"reorder_levels": {"RM-FLM-030": 992, "RM-INK-BLK": 29}}`) stock out on
+0 days at 41,509 EGP average.
+
+### `GET /dashboard`
+
+Open <http://127.0.0.1:8000/dashboard>. One self-contained page - inline
+CSS and JavaScript, no external assets - with sliders for demand
+multiplier, horizon, lead time, reorder levels and opening stock. Every
+change posts to `/simulate` and redraws the per-material stock charts on
+canvas, stockout days marked in red, reorder level dashed. The forecast
+table under the charts shows both methods' backtest MAE and the recommended
+levels, and one button applies those levels to the sliders.
+
+Findings in `GET /validation` also carry `explanation` and `suggested_fix`
+fields: why the rule failed, with the numbers involved, and the smallest
+change that would pass. Existing fields are unchanged.
 
 ## Ask a question
 
@@ -447,11 +498,11 @@ it holds more than one of a document the service assumes is singular.
 pip install -e ./validation -r service/requirements-dev.txt
 cd service
 python -m pytest
-python -m pytest --cov=app        # 95 per cent of statements, floor 93
+python -m pytest --cov=app        # 95.04 per cent of statements, floor 93
 python -m ruff check ..           # nothing, config in ../ruff.toml
 ```
 
-195 tests against a throwaway SQLite database: every endpoint, the loader's
+206 tests against a throwaway SQLite database: every endpoint, the loader's
 idempotency and in-place updates, the database round-trip into the engine's
 dataclasses, and one test that the API's `/validation` body equals the CLI's
 `--json-out` output exactly.
@@ -490,7 +541,8 @@ service/
     engine_bridge.py  the only place the service calls the validation engine
     schemas.py        response models
     dependencies.py   shared FastAPI dependencies
-    routers/          health, documents, validation, query
+    routers/          health, documents, validation, query, planning
+    dashboard.py      the self-contained what-if page served at /dashboard
     query/            deterministic planner, SQL guard, executor, model adapter
   eval/               gold set and accuracy harness
   tests/

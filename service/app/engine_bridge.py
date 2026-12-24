@@ -7,12 +7,14 @@ database. Nothing here reimplements a rule.
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Dict
+from typing import Any, Dict
 
 from erp_validation.calendar import ShiftCalendar, continuous_week, double_shift, single_shift
 from erp_validation.context import Config
 from erp_validation.engine import ValidationResult, run_rules
+from erp_validation.forecasting import ForecastParams, forecast_report
 from erp_validation.models import Seed
+from erp_validation.simulation import SimulationParams, simulate
 from sqlalchemy.orm import Session
 
 from .config import Settings
@@ -46,3 +48,19 @@ def run_for_session(
 ) -> ValidationResult:
     seed = seed_from_db(session, source_path=Path(settings.seed_path))
     return run_engine(seed, calendar=calendar, strict=strict)
+
+
+def forecast_for_session(
+    session: Session, settings: Settings, lead_time_days: int = 5, calendar: str = "single"
+) -> Dict[str, Any]:
+    seed = seed_from_db(session, source_path=Path(settings.seed_path))
+    return forecast_report(
+        seed, ForecastParams(lead_time_days=lead_time_days), calendar_named(calendar)
+    )
+
+
+def simulate_for_session(
+    session: Session, settings: Settings, params: SimulationParams, calendar: str = "single"
+) -> Dict[str, Any]:
+    seed = seed_from_db(session, source_path=Path(settings.seed_path))
+    return simulate(seed, params, calendar_named(calendar))

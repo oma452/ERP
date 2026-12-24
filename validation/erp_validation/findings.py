@@ -18,6 +18,10 @@ class Finding:
     subject: str
     message: str
     detail: Dict[str, Any] = field(default_factory=dict)
+    #: why the rule failed, with the numbers and documents involved
+    explanation: str = ""
+    #: the smallest concrete change that would make the rule pass
+    suggested_fix: str = ""
 
     def __post_init__(self) -> None:
         if self.severity not in SEVERITY_ORDER:
@@ -32,6 +36,10 @@ class Finding:
         }
         if self.detail:
             payload["detail"] = self.detail
+        if self.explanation:
+            payload["explanation"] = self.explanation
+        if self.suggested_fix:
+            payload["suggested_fix"] = self.suggested_fix
         return payload
 
     def render(self) -> str:
@@ -50,9 +58,19 @@ class Findings:
         severity: str,
         subject: str,
         message: str,
+        explanation: str = "",
+        suggested_fix: str = "",
         **detail: Any,
     ) -> Finding:
-        finding = Finding(rule=rule, severity=severity, subject=subject, message=message, detail=detail)
+        finding = Finding(
+            rule=rule,
+            severity=severity,
+            subject=subject,
+            message=message,
+            detail=detail,
+            explanation=explanation,
+            suggested_fix=suggested_fix,
+        )
         self._items.append(finding)
         return finding
 
@@ -67,6 +85,9 @@ class Findings:
 
     def extend(self, others: Iterable[Finding]) -> None:
         self._items.extend(others)
+
+    def replace_all(self, items: Iterable[Finding]) -> None:
+        self._items = list(items)
 
     # -- queries ------------------------------------------------------------
 

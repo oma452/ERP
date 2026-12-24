@@ -10,8 +10,11 @@ from typing import Optional, Sequence
 from .calendar import ShiftCalendar
 from .context import Config
 from .engine import LoadError, load_seed, run_rules
+from .forecasting import ForecastParams, forecast_report, render_forecast
+from .numbers import round_numbers
 from .report import render
 from .rules import RULES
+from .simulation import SimulationParams, render_simulation, simulate
 
 PACKAGE_ROOT = Path(__file__).resolve().parent.parent
 PACKAGE_SEED = PACKAGE_ROOT / "fixtures" / "factory_seed.json"
@@ -61,6 +64,29 @@ def build_parser() -> argparse.ArgumentParser:
         help="fail when a document does not explicitly reference its predecessor instead of inferring the link",
     )
     parser.add_argument("--strict", action="store_true", help="treat warnings as failures")
+    parser.add_argument(
+        "--forecast",
+        action="store_true",
+        help="print the material demand forecast with its backtest instead of the validation report",
+    )
+    parser.add_argument(
+        "--simulate",
+        action="store_true",
+        help="run the what-if inventory simulation instead of the validation report",
+    )
+    parser.add_argument("--days", type=int, default=90, help="simulation horizon in working days (default 90)")
+    parser.add_argument(
+        "--demand-multiplier", type=float, default=1.0, help="simulation demand multiplier (default 1.0)"
+    )
+    parser.add_argument(
+        "--lead-time-days", type=int, default=5, help="replenishment lead time in days (default 5)"
+    )
+    parser.add_argument(
+        "--forecast-json-out", type=Path, default=None, help="with --forecast, also write the JSON report here"
+    )
+    parser.add_argument(
+        "--simulation-json-out", type=Path, default=None, help="with --simulate, also write the JSON report here"
+    )
     parser.add_argument("--quiet", action="store_true", help="print nothing on success")
     parser.add_argument("--list-rules", action="store_true", help="list every rule and exit")
     return parser
@@ -108,6 +134,42 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 json.dumps({"ok": False, "exit_code": 2, "load_error": str(exc)}, indent=2), encoding="utf-8"
             )
         return 2
+
+    if args.forecast:
+        try:
+            forecast = forecast_report(
+                seed, ForecastParams(lead_time_days=args.lead_time_days), config.calendar
+            )
+        except ValueError as exc:
+            print(f"FAIL: {exc}", file=sys.stderr)
+            return 2
+        print(render_forecast(forecast))
+        if args.forecast_json_out:
+            args.forecast_json_out.write_text(
+                json.dumps(round_numbers(forecast), indent=2, ensure_ascii=False), encoding="utf-8"
+            )
+        return 0
+
+    if args.simulate:
+        try:
+            simulation = simulate(
+                seed,
+                SimulationParams(
+                    days=args.days,
+                    demand_multiplier=args.demand_multiplier,
+                    lead_time_days=args.lead_time_days,
+                ),
+                config.calendar,
+            )
+        except ValueError as exc:
+            print(f"FAIL: {exc}", file=sys.stderr)
+            return 2
+        print(render_simulation(simulation))
+        if args.simulation_json_out:
+            args.simulation_json_out.write_text(
+                json.dumps(round_numbers(simulation), indent=2, ensure_ascii=False), encoding="utf-8"
+            )
+        return 0
 
     result = run_rules(seed, config)
     report = render(result)

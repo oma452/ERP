@@ -41,6 +41,7 @@ ENDPOINTS = [
     "/query?question=can we make 12000 pouches in the window",
     "/query?question=delete the sales order",
     "/query/capabilities",
+    "/forecast",
 ]
 
 
@@ -76,7 +77,17 @@ def test_every_endpoint_was_checked(client):
     """Guard against a new endpoint quietly escaping the formatting check."""
     documented = {path for path in client.get("/openapi.json").json()["paths"]}
     covered = {path.split("?")[0] for path in ENDPOINTS}
-    assert documented - covered == {"/documents/{doc_type}"}
+    # /simulate is a POST and /dashboard is HTML, so neither fits the GET list
+    # above; /simulate has its own formatting check below
+    assert documented - covered == {"/documents/{doc_type}", "/simulate", "/dashboard"}
+
+
+def test_simulate_response_has_no_float_tail(client):
+    response = client.post("/simulate", json={"days": 90, "demand_multiplier": 1.3})
+    assert response.status_code == 200
+    body = json.loads(response.text, parse_float=RawFloat)
+    offenders = [literal for literal in literals(body) if decimals(literal) > DECIMALS]
+    assert offenders == []
 
 
 def test_the_ink_requirement_has_no_tail(client):

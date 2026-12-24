@@ -16,7 +16,7 @@ from .config import Settings, get_settings
 from .db import Database
 from .loader import SeedLoadError, load_path
 from .responses import RoundedJSONResponse
-from .routers import documents, health, query, validation
+from .routers import documents, health, planning, query, validation
 
 LOGGER = logging.getLogger("factory_api")
 
@@ -64,6 +64,7 @@ def create_app(settings: Optional[Settings] = None) -> FastAPI:
     app.include_router(documents.router)
     app.include_router(validation.router)
     app.include_router(query.router)
+    app.include_router(planning.router)
 
     @app.get("/", include_in_schema=False)
     def index() -> dict:
@@ -83,6 +84,9 @@ def create_app(settings: Optional[Settings] = None) -> FastAPI:
                 "/import-plan",
                 "/query",
                 "/query/capabilities",
+                "/forecast",
+                "/simulate",
+                "/dashboard",
             ],
         }
 

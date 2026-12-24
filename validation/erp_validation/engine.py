@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from .context import Config, Context
+from .explain import enrich
 from .findings import ERROR, WARN, Findings
 from .models import Seed, SeedError
 from .numbers import round_numbers
@@ -153,6 +154,7 @@ def run_rules(seed: Seed, config: Optional[Config] = None, rules: Optional[Seque
                 rule.id,
                 f"the rule itself failed while checking this seed: {type(exc).__name__}: {exc}",
             )
+    enrich(context, findings)
     context.notes.extend(_assumption_notes(config, seed))
     result = ValidationResult(
         seed=seed,
