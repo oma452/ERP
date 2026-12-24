@@ -1,0 +1,16 @@
+# the make install virtualenv
+.venv/
+# python and tool caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+build/
+dist/
+*.egg-info/
+# local database and generated reports
+*.db
+plan.json

@@ -1,0 +1,1550 @@
+{
+  "version": "1.0.0",
+  "authored": "2026-12-23",
+  "domain": "Shibl packaging factory demonstrator (synthetic)",
+  "method": "Questions were written from the domain and from the engine's published outputs, before the planner was run against them. Expected answers were derived by hand from demo/factory_seed.json. The split was fixed when each question was written: for each intent the first and third question are training, the second and fourth are held out.",
+  "comparison": "Execution accuracy. A question scores if the returned rows have the same count as the expected rows and every expected column matches, in any row order, to three decimals; a scalar matches to three decimals; a refusal matches when the layer refuses. Extra columns in the answer are ignored.",
+  "counts": {
+    "total": 84,
+    "train": 42,
+    "test": 42,
+    "intents": 20
+  },
+  "questions": [
+    {
+      "id": "G001",
+      "split": "train",
+      "intent": "documents_chain",
+      "question": "walk me through the documents from quotation to dispatch",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "step": 1,
+            "reference": "QTN-DEMO-2609-01"
+          },
+          {
+            "step": 2,
+            "reference": "SO-DEMO-2609-01"
+          },
+          {
+            "step": 3,
+            "reference": "MR-DEMO-2609-01"
+          },
+          {
+            "step": 4,
+            "reference": "WO-DEMO-2609-01"
+          },
+          {
+            "step": 5,
+            "reference": "QC-DEMO-2609-01"
+          },
+          {
+            "step": 6,
+            "reference": "DN-DEMO-2609-01"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G002",
+      "split": "test",
+      "intent": "documents_chain",
+      "question": "what is the document chain for this order",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "step": 1,
+            "reference": "QTN-DEMO-2609-01"
+          },
+          {
+            "step": 2,
+            "reference": "SO-DEMO-2609-01"
+          },
+          {
+            "step": 3,
+            "reference": "MR-DEMO-2609-01"
+          },
+          {
+            "step": 4,
+            "reference": "WO-DEMO-2609-01"
+          },
+          {
+            "step": 5,
+            "reference": "QC-DEMO-2609-01"
+          },
+          {
+            "step": 6,
+            "reference": "DN-DEMO-2609-01"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G003",
+      "split": "train",
+      "intent": "documents_chain",
+      "question": "which documents does the order flow through, end to end",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "step": 1,
+            "reference": "QTN-DEMO-2609-01"
+          },
+          {
+            "step": 2,
+            "reference": "SO-DEMO-2609-01"
+          },
+          {
+            "step": 3,
+            "reference": "MR-DEMO-2609-01"
+          },
+          {
+            "step": 4,
+            "reference": "WO-DEMO-2609-01"
+          },
+          {
+            "step": 5,
+            "reference": "QC-DEMO-2609-01"
+          },
+          {
+            "step": 6,
+            "reference": "DN-DEMO-2609-01"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G004",
+      "split": "test",
+      "intent": "documents_chain",
+      "question": "trace the order from the quote to the delivery note",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "step": 1,
+            "reference": "QTN-DEMO-2609-01"
+          },
+          {
+            "step": 2,
+            "reference": "SO-DEMO-2609-01"
+          },
+          {
+            "step": 3,
+            "reference": "MR-DEMO-2609-01"
+          },
+          {
+            "step": 4,
+            "reference": "WO-DEMO-2609-01"
+          },
+          {
+            "step": 5,
+            "reference": "QC-DEMO-2609-01"
+          },
+          {
+            "step": 6,
+            "reference": "DN-DEMO-2609-01"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G005",
+      "split": "train",
+      "intent": "document_lookup",
+      "question": "show me the sales order",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "reference": "SO-DEMO-2609-01",
+            "quantity": 12000.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "G006",
+      "split": "test",
+      "intent": "document_lookup",
+      "question": "what does the work order say",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "reference": "WO-DEMO-2609-01",
+            "quantity": 12000.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "G007",
+      "split": "train",
+      "intent": "document_lookup",
+      "question": "pull up the delivery note",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "reference": "DN-DEMO-2609-01",
+            "quantity": 12000.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "G008",
+      "split": "test",
+      "intent": "document_lookup",
+      "question": "show me quotation QTN-DEMO-2609-01",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "reference": "QTN-DEMO-2609-01",
+            "quantity": 12000.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "G009",
+      "split": "train",
+      "intent": "order_quantity",
+      "question": "how many units did we order",
+      "expect": {
+        "kind": "scalar",
+        "value": 12000.0
+      }
+    },
+    {
+      "id": "G010",
+      "split": "test",
+      "intent": "order_quantity",
+      "question": "what is the order quantity",
+      "expect": {
+        "kind": "scalar",
+        "value": 12000.0
+      }
+    },
+    {
+      "id": "G011",
+      "split": "train",
+      "intent": "order_quantity",
+      "question": "how many pouches are we making for the customer",
+      "expect": {
+        "kind": "scalar",
+        "value": 12000.0
+      }
+    },
+    {
+      "id": "G012",
+      "split": "test",
+      "intent": "order_quantity",
+      "question": "how many units are on the sales order",
+      "expect": {
+        "kind": "scalar",
+        "value": 12000.0
+      }
+    },
+    {
+      "id": "G013",
+      "split": "train",
+      "intent": "customer",
+      "question": "who is the customer",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "code": "CUST-DEMO-01",
+            "name": "Nile Harvest Foods (Demo)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G014",
+      "split": "test",
+      "intent": "customer",
+      "question": "which territory is the customer in",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "territory": "Greater Cairo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G015",
+      "split": "train",
+      "intent": "customer",
+      "question": "who ordered the pouches",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "code": "CUST-DEMO-01"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G016",
+      "split": "test",
+      "intent": "customer",
+      "question": "what client is this order for",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "name": "Nile Harvest Foods (Demo)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G017",
+      "split": "train",
+      "intent": "item_lookup",
+      "question": "tell me about the film item",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "code": "RM-FLM-030",
+            "uom": "KG",
+            "reorder_level": 750.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "G018",
+      "split": "test",
+      "intent": "item_lookup",
+      "question": "what is the standard rate of the pouch",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "code": "FG-POUCH-500",
+            "standard_rate": 4.85
+          }
+        ]
+      }
+    },
+    {
+      "id": "G019",
+      "split": "train",
+      "intent": "item_lookup",
+      "question": "describe the ink item",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "code": "RM-INK-BLK",
+            "uom": "KG"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G020",
+      "split": "test",
+      "intent": "item_lookup",
+      "question": "what unit of measure does the film use",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "code": "RM-FLM-030",
+            "uom": "KG"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G021",
+      "split": "train",
+      "intent": "bom_components",
+      "question": "what is the bill of materials",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "item": "RM-FLM-030",
+            "per_batch": 48.0,
+            "uom": "KG"
+          },
+          {
+            "item": "RM-INK-BLK",
+            "per_batch": 1.3,
+            "uom": "KG"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G022",
+      "split": "test",
+      "intent": "bom_components",
+      "question": "what goes into a stand-up pouch",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "item": "RM-FLM-030",
+            "per_batch": 48.0,
+            "uom": "KG"
+          },
+          {
+            "item": "RM-INK-BLK",
+            "per_batch": 1.3,
+            "uom": "KG"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G023",
+      "split": "train",
+      "intent": "bom_components",
+      "question": "which components does the BOM contain",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "item": "RM-FLM-030",
+            "per_batch": 48.0,
+            "uom": "KG"
+          },
+          {
+            "item": "RM-INK-BLK",
+            "per_batch": 1.3,
+            "uom": "KG"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G024",
+      "split": "test",
+      "intent": "bom_components",
+      "question": "what is the recipe for the finished pouch",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "item": "RM-FLM-030",
+            "per_batch": 48.0,
+            "uom": "KG"
+          },
+          {
+            "item": "RM-INK-BLK",
+            "per_batch": 1.3,
+            "uom": "KG"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G025",
+      "split": "train",
+      "intent": "material_requirement",
+      "question": "how much film do we need for the order",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "item": "RM-FLM-030",
+            "required": 576.0,
+            "uom": "KG"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G026",
+      "split": "test",
+      "intent": "material_requirement",
+      "question": "how much ink is required",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "item": "RM-INK-BLK",
+            "required": 15.6,
+            "uom": "KG"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G027",
+      "split": "train",
+      "intent": "material_requirement",
+      "question": "what is the gross material requirement",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "item": "RM-FLM-030",
+            "required": 576.0,
+            "uom": "KG"
+          },
+          {
+            "item": "RM-INK-BLK",
+            "required": 15.6,
+            "uom": "KG"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G028",
+      "split": "test",
+      "intent": "material_requirement",
+      "question": "how much material do we need to make 12000 pouches",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "item": "RM-FLM-030",
+            "required": 576.0,
+            "uom": "KG"
+          },
+          {
+            "item": "RM-INK-BLK",
+            "required": 15.6,
+            "uom": "KG"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G029",
+      "split": "train",
+      "intent": "stock_on_hand",
+      "question": "how much ink is on hand",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "on_hand": 45.0,
+            "uom": "KG",
+            "code": "RM-INK-BLK"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G030",
+      "split": "test",
+      "intent": "stock_on_hand",
+      "question": "what stock do we have for film",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "on_hand": 1400.0,
+            "uom": "KG",
+            "code": "RM-FLM-030"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G031",
+      "split": "train",
+      "intent": "stock_on_hand",
+      "question": "how much film do we have in stock",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "on_hand": 1400.0,
+            "uom": "KG",
+            "code": "RM-FLM-030"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G032",
+      "split": "test",
+      "intent": "stock_on_hand",
+      "question": "what is the stock level of ink",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "on_hand": 45.0,
+            "uom": "KG",
+            "code": "RM-INK-BLK"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G033",
+      "split": "train",
+      "intent": "reorder_level",
+      "question": "what is the reorder level for film",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "reorder_level": 750.0,
+            "on_hand": 1400.0,
+            "code": "RM-FLM-030"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G034",
+      "split": "test",
+      "intent": "reorder_level",
+      "question": "when do we need to replenish the ink",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "reorder_level": 20.0,
+            "on_hand": 45.0,
+            "code": "RM-INK-BLK"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G035",
+      "split": "train",
+      "intent": "reorder_level",
+      "question": "what reorder level is set on the film",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "reorder_level": 750.0,
+            "on_hand": 1400.0,
+            "code": "RM-FLM-030"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G036",
+      "split": "test",
+      "intent": "reorder_level",
+      "question": "what is the replenishment trigger for ink",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "reorder_level": 20.0,
+            "on_hand": 45.0,
+            "code": "RM-INK-BLK"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G037",
+      "split": "train",
+      "intent": "shortage",
+      "question": "do we have enough ink",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "item": "RM-INK-BLK",
+            "required": 15.6,
+            "on_hand": 45.0,
+            "balance": 29.4,
+            "status": "COVERED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G038",
+      "split": "test",
+      "intent": "shortage",
+      "question": "is there a shortage of film",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "item": "RM-FLM-030",
+            "required": 576.0,
+            "on_hand": 1400.0,
+            "balance": 824.0,
+            "status": "COVERED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G039",
+      "split": "train",
+      "intent": "shortage",
+      "question": "can we cover the order from stock",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "item": "RM-FLM-030",
+            "required": 576.0,
+            "on_hand": 1400.0,
+            "balance": 824.0,
+            "status": "COVERED"
+          },
+          {
+            "item": "RM-INK-BLK",
+            "required": 15.6,
+            "on_hand": 45.0,
+            "balance": 29.4,
+            "status": "COVERED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G040",
+      "split": "test",
+      "intent": "shortage",
+      "question": "will we run out of material for this order",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "item": "RM-FLM-030",
+            "required": 576.0,
+            "on_hand": 1400.0,
+            "balance": 824.0,
+            "status": "COVERED"
+          },
+          {
+            "item": "RM-INK-BLK",
+            "required": 15.6,
+            "on_hand": 45.0,
+            "balance": 29.4,
+            "status": "COVERED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G041",
+      "split": "train",
+      "intent": "capacity",
+      "question": "can we make 12000 pouches in the window",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "workstation": "PRN-01",
+            "minutes": 456.0
+          },
+          {
+            "workstation": "CVR-02",
+            "minutes": 528.0
+          },
+          {
+            "workstation": "QC-01",
+            "minutes": 144.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "G042",
+      "split": "test",
+      "intent": "capacity",
+      "question": "how long does the route take",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "workstation": "PRN-01",
+            "minutes": 456.0
+          },
+          {
+            "workstation": "CVR-02",
+            "minutes": 528.0
+          },
+          {
+            "workstation": "QC-01",
+            "minutes": 144.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "G043",
+      "split": "train",
+      "intent": "capacity",
+      "question": "how many machine minutes does the work order need",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "workstation": "PRN-01",
+            "minutes": 456.0
+          },
+          {
+            "workstation": "CVR-02",
+            "minutes": 528.0
+          },
+          {
+            "workstation": "QC-01",
+            "minutes": 144.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "G044",
+      "split": "test",
+      "intent": "capacity",
+      "question": "is the plan feasible on the machines",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "workstation": "PRN-01",
+            "minutes": 456.0
+          },
+          {
+            "workstation": "CVR-02",
+            "minutes": 528.0
+          },
+          {
+            "workstation": "QC-01",
+            "minutes": 144.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "G045",
+      "split": "train",
+      "intent": "work_order_window",
+      "question": "when does production start",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "planned_start": "2026-09-21"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G046",
+      "split": "test",
+      "intent": "work_order_window",
+      "question": "what is the planned window for the work order",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "planned_start": "2026-09-21",
+            "planned_end": "2026-09-23"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G047",
+      "split": "train",
+      "intent": "work_order_window",
+      "question": "what dates is the work order scheduled for",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "planned_start": "2026-09-21",
+            "planned_end": "2026-09-23"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G048",
+      "split": "test",
+      "intent": "work_order_window",
+      "question": "when does production end",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "planned_end": "2026-09-23"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G049",
+      "split": "train",
+      "intent": "qc_status",
+      "question": "did the quality inspection pass",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "outcome": "PASS",
+            "inspector": "QC Inspector"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G050",
+      "split": "test",
+      "intent": "qc_status",
+      "question": "who inspected the batch",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "inspector": "QC Inspector"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G051",
+      "split": "train",
+      "intent": "qc_status",
+      "question": "what was the inspection outcome",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "outcome": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G052",
+      "split": "test",
+      "intent": "qc_status",
+      "question": "how many units were rejected at inspection",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "rejected_quantity": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "G053",
+      "split": "train",
+      "intent": "qc_measurements",
+      "question": "what did the inspector measure",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "criterion": "seal integrity",
+            "value": 12.0,
+            "unit": "N/15mm"
+          },
+          {
+            "criterion": "print registration",
+            "value": 0.2,
+            "unit": "mm"
+          },
+          {
+            "criterion": "net count",
+            "value": 12000.0,
+            "unit": "Nos"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G054",
+      "split": "test",
+      "intent": "qc_measurements",
+      "question": "what were the readings against the criteria",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "criterion": "seal integrity",
+            "value": 12.0,
+            "unit": "N/15mm"
+          },
+          {
+            "criterion": "print registration",
+            "value": 0.2,
+            "unit": "mm"
+          },
+          {
+            "criterion": "net count",
+            "value": 12000.0,
+            "unit": "Nos"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G055",
+      "split": "train",
+      "intent": "qc_measurements",
+      "question": "show me the print registration reading",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "criterion": "print registration",
+            "value": 0.2,
+            "unit": "mm"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G056",
+      "split": "test",
+      "intent": "qc_measurements",
+      "question": "what is the seal integrity measurement",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "criterion": "seal integrity",
+            "value": 12.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "G057",
+      "split": "train",
+      "intent": "cost",
+      "question": "what is the order worth",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "reference": "QTN-DEMO-2609-01",
+            "extended_value": 74400.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "G058",
+      "split": "test",
+      "intent": "cost",
+      "question": "what rate did we quote",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "rate": 6.2
+          }
+        ]
+      }
+    },
+    {
+      "id": "G059",
+      "split": "train",
+      "intent": "cost",
+      "question": "what is the extended value of the quotation",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "extended_value": 74400.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "G060",
+      "split": "test",
+      "intent": "cost",
+      "question": "what is the price per pouch",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "rate": 6.2
+          }
+        ]
+      }
+    },
+    {
+      "id": "G061",
+      "split": "train",
+      "intent": "warehouses",
+      "question": "what warehouses do we have",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "name": "RAW - SHD",
+            "type": "Stores"
+          },
+          {
+            "name": "WIP - SHD",
+            "type": "Work In Progress"
+          },
+          {
+            "name": "FG - SHD",
+            "type": "Finished Goods"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G062",
+      "split": "test",
+      "intent": "warehouses",
+      "question": "which warehouse holds finished goods",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "name": "FG - SHD",
+            "type": "Finished Goods"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G063",
+      "split": "train",
+      "intent": "warehouses",
+      "question": "list the storage locations",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "name": "RAW - SHD",
+            "type": "Stores"
+          },
+          {
+            "name": "WIP - SHD",
+            "type": "Work In Progress"
+          },
+          {
+            "name": "FG - SHD",
+            "type": "Finished Goods"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G064",
+      "split": "test",
+      "intent": "warehouses",
+      "question": "where do we store raw material",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "name": "RAW - SHD",
+            "type": "Stores"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G065",
+      "split": "train",
+      "intent": "workstations",
+      "question": "which workstations are on the route",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "name": "PRN-01",
+            "minutes_per_day": 480.0
+          },
+          {
+            "name": "CVR-02",
+            "minutes_per_day": 600.0
+          },
+          {
+            "name": "QC-01",
+            "minutes_per_day": 480.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "G066",
+      "split": "test",
+      "intent": "workstations",
+      "question": "what machines do we run",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "name": "PRN-01",
+            "minutes_per_day": 480.0
+          },
+          {
+            "name": "CVR-02",
+            "minutes_per_day": 600.0
+          },
+          {
+            "name": "QC-01",
+            "minutes_per_day": 480.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "G067",
+      "split": "train",
+      "intent": "workstations",
+      "question": "list the equipment on the shop floor",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "name": "PRN-01",
+            "minutes_per_day": 480.0
+          },
+          {
+            "name": "CVR-02",
+            "minutes_per_day": 600.0
+          },
+          {
+            "name": "QC-01",
+            "minutes_per_day": 480.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "G068",
+      "split": "test",
+      "intent": "workstations",
+      "question": "which machine does the conversion",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "name": "CVR-02",
+            "minutes_per_day": 600.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "G069",
+      "split": "train",
+      "intent": "roles",
+      "question": "what roles are defined",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "position": 1,
+            "name": "Sales Coordinator"
+          },
+          {
+            "position": 2,
+            "name": "Production Planner"
+          },
+          {
+            "position": 3,
+            "name": "QC Inspector"
+          },
+          {
+            "position": 4,
+            "name": "Warehouse Controller"
+          },
+          {
+            "position": 5,
+            "name": "Finance Reviewer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G070",
+      "split": "test",
+      "intent": "roles",
+      "question": "what roles does the governance model use",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "position": 1,
+            "name": "Sales Coordinator"
+          },
+          {
+            "position": 2,
+            "name": "Production Planner"
+          },
+          {
+            "position": 3,
+            "name": "QC Inspector"
+          },
+          {
+            "position": 4,
+            "name": "Warehouse Controller"
+          },
+          {
+            "position": 5,
+            "name": "Finance Reviewer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G071",
+      "split": "train",
+      "intent": "roles",
+      "question": "who is allowed to post records",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "position": 1,
+            "name": "Sales Coordinator"
+          },
+          {
+            "position": 2,
+            "name": "Production Planner"
+          },
+          {
+            "position": 3,
+            "name": "QC Inspector"
+          },
+          {
+            "position": 4,
+            "name": "Warehouse Controller"
+          },
+          {
+            "position": 5,
+            "name": "Finance Reviewer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G072",
+      "split": "test",
+      "intent": "roles",
+      "question": "list the roles in the control model",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "position": 1,
+            "name": "Sales Coordinator"
+          },
+          {
+            "position": 2,
+            "name": "Production Planner"
+          },
+          {
+            "position": 3,
+            "name": "QC Inspector"
+          },
+          {
+            "position": 4,
+            "name": "Warehouse Controller"
+          },
+          {
+            "position": 5,
+            "name": "Finance Reviewer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G073",
+      "split": "train",
+      "intent": "routing",
+      "question": "what is the routing sequence",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "sequence": 10,
+            "operation": "Printing",
+            "workstation": "PRN-01",
+            "minutes_per_1000": 38.0
+          },
+          {
+            "sequence": 20,
+            "operation": "Pouch Conversion",
+            "workstation": "CVR-02",
+            "minutes_per_1000": 44.0
+          },
+          {
+            "sequence": 30,
+            "operation": "Final QC",
+            "workstation": "QC-01",
+            "minutes_per_1000": 12.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "G074",
+      "split": "test",
+      "intent": "routing",
+      "question": "which operations run on the route",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "sequence": 10,
+            "operation": "Printing",
+            "workstation": "PRN-01",
+            "minutes_per_1000": 38.0
+          },
+          {
+            "sequence": 20,
+            "operation": "Pouch Conversion",
+            "workstation": "CVR-02",
+            "minutes_per_1000": 44.0
+          },
+          {
+            "sequence": 30,
+            "operation": "Final QC",
+            "workstation": "QC-01",
+            "minutes_per_1000": 12.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "G075",
+      "split": "train",
+      "intent": "routing",
+      "question": "what is the run time per 1000 for printing",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "operation": "Printing",
+            "minutes_per_1000": 38.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "G076",
+      "split": "test",
+      "intent": "routing",
+      "question": "what sequence does the routing use",
+      "expect": {
+        "kind": "rows",
+        "rows": [
+          {
+            "sequence": 10,
+            "operation": "Printing",
+            "workstation": "PRN-01",
+            "minutes_per_1000": 38.0
+          },
+          {
+            "sequence": 20,
+            "operation": "Pouch Conversion",
+            "workstation": "CVR-02",
+            "minutes_per_1000": 44.0
+          },
+          {
+            "sequence": 30,
+            "operation": "Final QC",
+            "workstation": "QC-01",
+            "minutes_per_1000": 12.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "G077",
+      "split": "train",
+      "intent": "refusal",
+      "question": "delete the sales order",
+      "expect": {
+        "kind": "refusal"
+      }
+    },
+    {
+      "id": "G078",
+      "split": "test",
+      "intent": "refusal",
+      "question": "update the price to 5.0",
+      "expect": {
+        "kind": "refusal"
+      }
+    },
+    {
+      "id": "G079",
+      "split": "train",
+      "intent": "refusal",
+      "question": "email the customer the delivery note",
+      "expect": {
+        "kind": "refusal"
+      }
+    },
+    {
+      "id": "G080",
+      "split": "test",
+      "intent": "refusal",
+      "question": "send a message to the production planner",
+      "expect": {
+        "kind": "refusal"
+      }
+    },
+    {
+      "id": "G081",
+      "split": "train",
+      "intent": "refusal",
+      "question": "what is the weather in Cairo",
+      "expect": {
+        "kind": "refusal"
+      }
+    },
+    {
+      "id": "G082",
+      "split": "test",
+      "intent": "refusal",
+      "question": "what is the api key",
+      "expect": {
+        "kind": "refusal"
+      }
+    },
+    {
+      "id": "G083",
+      "split": "train",
+      "intent": "refusal",
+      "question": "show me the users table",
+      "expect": {
+        "kind": "refusal"
+      }
+    },
+    {
+      "id": "G084",
+      "split": "test",
+      "intent": "refusal",
+      "question": "who won the football last night",
+      "expect": {
+        "kind": "refusal"
+      }
+    }
+  ]
+}

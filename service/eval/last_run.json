@@ -1,0 +1,1270 @@
+{
+  "overall": {
+    "n": 84,
+    "correct": 81,
+    "accuracy": 0.9643,
+    "p50_ms": 2.258,
+    "p95_ms": 2.66
+  },
+  "train": {
+    "n": 42,
+    "correct": 42,
+    "accuracy": 1.0,
+    "p50_ms": 2.257,
+    "p95_ms": 2.668
+  },
+  "test": {
+    "n": 42,
+    "correct": 39,
+    "accuracy": 0.9286,
+    "p50_ms": 2.258,
+    "p95_ms": 2.527
+  },
+  "by_intent": [
+    {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "p50_ms": 2.322,
+      "p95_ms": 2.334,
+      "intent": "bom_components",
+      "split": "train"
+    },
+    {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "p50_ms": 2.276,
+      "p95_ms": 2.279,
+      "intent": "bom_components",
+      "split": "test"
+    },
+    {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "p50_ms": 2.46,
+      "p95_ms": 2.58,
+      "intent": "capacity",
+      "split": "train"
+    },
+    {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "p50_ms": 2.374,
+      "p95_ms": 2.404,
+      "intent": "capacity",
+      "split": "test"
+    },
+    {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "p50_ms": 2.26,
+      "p95_ms": 2.282,
+      "intent": "cost",
+      "split": "train"
+    },
+    {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "p50_ms": 2.302,
+      "p95_ms": 2.342,
+      "intent": "cost",
+      "split": "test"
+    },
+    {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "p50_ms": 2.225,
+      "p95_ms": 2.231,
+      "intent": "customer",
+      "split": "train"
+    },
+    {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "p50_ms": 2.226,
+      "p95_ms": 2.255,
+      "intent": "customer",
+      "split": "test"
+    },
+    {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "p50_ms": 2.581,
+      "p95_ms": 2.662,
+      "intent": "document_lookup",
+      "split": "train"
+    },
+    {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "p50_ms": 2.493,
+      "p95_ms": 2.527,
+      "intent": "document_lookup",
+      "split": "test"
+    },
+    {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "p50_ms": 5.16,
+      "p95_ms": 7.609,
+      "intent": "documents_chain",
+      "split": "train"
+    },
+    {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "p50_ms": 2.543,
+      "p95_ms": 2.68,
+      "intent": "documents_chain",
+      "split": "test"
+    },
+    {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "p50_ms": 2.36,
+      "p95_ms": 2.398,
+      "intent": "item_lookup",
+      "split": "train"
+    },
+    {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "p50_ms": 2.863,
+      "p95_ms": 3.351,
+      "intent": "item_lookup",
+      "split": "test"
+    },
+    {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "p50_ms": 2.347,
+      "p95_ms": 2.367,
+      "intent": "material_requirement",
+      "split": "train"
+    },
+    {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "p50_ms": 2.289,
+      "p95_ms": 2.292,
+      "intent": "material_requirement",
+      "split": "test"
+    },
+    {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "p50_ms": 2.209,
+      "p95_ms": 2.214,
+      "intent": "order_quantity",
+      "split": "train"
+    },
+    {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "p50_ms": 2.182,
+      "p95_ms": 2.187,
+      "intent": "order_quantity",
+      "split": "test"
+    },
+    {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "p50_ms": 2.249,
+      "p95_ms": 2.256,
+      "intent": "qc_measurements",
+      "split": "train"
+    },
+    {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "p50_ms": 2.193,
+      "p95_ms": 2.209,
+      "intent": "qc_measurements",
+      "split": "test"
+    },
+    {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "p50_ms": 2.235,
+      "p95_ms": 2.255,
+      "intent": "qc_status",
+      "split": "train"
+    },
+    {
+      "n": 2,
+      "correct": 1,
+      "accuracy": 0.5,
+      "p50_ms": 2.157,
+      "p95_ms": 2.162,
+      "intent": "qc_status",
+      "split": "test"
+    },
+    {
+      "n": 4,
+      "correct": 4,
+      "accuracy": 1.0,
+      "p50_ms": 1.979,
+      "p95_ms": 2.003,
+      "intent": "refusal",
+      "split": "train"
+    },
+    {
+      "n": 4,
+      "correct": 4,
+      "accuracy": 1.0,
+      "p50_ms": 1.981,
+      "p95_ms": 2.018,
+      "intent": "refusal",
+      "split": "test"
+    },
+    {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "p50_ms": 2.232,
+      "p95_ms": 2.255,
+      "intent": "reorder_level",
+      "split": "train"
+    },
+    {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "p50_ms": 2.227,
+      "p95_ms": 2.238,
+      "intent": "reorder_level",
+      "split": "test"
+    },
+    {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "p50_ms": 2.224,
+      "p95_ms": 2.265,
+      "intent": "roles",
+      "split": "train"
+    },
+    {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "p50_ms": 2.181,
+      "p95_ms": 2.201,
+      "intent": "roles",
+      "split": "test"
+    },
+    {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "p50_ms": 2.271,
+      "p95_ms": 2.306,
+      "intent": "routing",
+      "split": "train"
+    },
+    {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "p50_ms": 2.271,
+      "p95_ms": 2.278,
+      "intent": "routing",
+      "split": "test"
+    },
+    {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "p50_ms": 2.4,
+      "p95_ms": 2.427,
+      "intent": "shortage",
+      "split": "train"
+    },
+    {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "p50_ms": 2.402,
+      "p95_ms": 2.439,
+      "intent": "shortage",
+      "split": "test"
+    },
+    {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "p50_ms": 2.248,
+      "p95_ms": 2.316,
+      "intent": "stock_on_hand",
+      "split": "train"
+    },
+    {
+      "n": 2,
+      "correct": 1,
+      "accuracy": 0.5,
+      "p50_ms": 2.222,
+      "p95_ms": 2.318,
+      "intent": "stock_on_hand",
+      "split": "test"
+    },
+    {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "p50_ms": 2.601,
+      "p95_ms": 2.968,
+      "intent": "warehouses",
+      "split": "train"
+    },
+    {
+      "n": 2,
+      "correct": 1,
+      "accuracy": 0.5,
+      "p50_ms": 2.19,
+      "p95_ms": 2.285,
+      "intent": "warehouses",
+      "split": "test"
+    },
+    {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "p50_ms": 2.22,
+      "p95_ms": 2.229,
+      "intent": "work_order_window",
+      "split": "train"
+    },
+    {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "p50_ms": 2.26,
+      "p95_ms": 2.268,
+      "intent": "work_order_window",
+      "split": "test"
+    },
+    {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "p50_ms": 2.236,
+      "p95_ms": 2.259,
+      "intent": "workstations",
+      "split": "train"
+    },
+    {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "p50_ms": 2.194,
+      "p95_ms": 2.218,
+      "intent": "workstations",
+      "split": "test"
+    }
+  ],
+  "failures": [
+    {
+      "id": "G030",
+      "split": "test",
+      "intent": "stock_on_hand",
+      "question": "what stock do we have for film",
+      "correct": false,
+      "predicted_intent": "refused",
+      "latency_ms": 2.115,
+      "detail": "refused: I could not map that question to a supported intent. I can answer questions about the documents and their chain, quantities and the BOM, stock and reorder levels, capacity, QC, routing and costs."
+    },
+    {
+      "id": "G050",
+      "split": "test",
+      "intent": "qc_status",
+      "question": "who inspected the batch",
+      "correct": false,
+      "predicted_intent": "refused",
+      "latency_ms": 2.162,
+      "detail": "refused: I could not map that question to a supported intent. I can answer questions about the documents and their chain, quantities and the BOM, stock and reorder levels, capacity, QC, routing and costs."
+    },
+    {
+      "id": "G064",
+      "split": "test",
+      "intent": "warehouses",
+      "question": "where do we store raw material",
+      "correct": false,
+      "predicted_intent": "refused",
+      "latency_ms": 2.085,
+      "detail": "refused: I could not map that question to a supported intent. I can answer questions about the documents and their chain, quantities and the BOM, stock and reorder levels, capacity, QC, routing and costs."
+    }
+  ],
+  "gold": {
+    "version": "1.0.0",
+    "counts": {
+      "total": 84,
+      "train": 42,
+      "test": 42,
+      "intents": 20
+    },
+    "comparison": "Execution accuracy. A question scores if the returned rows have the same count as the expected rows and every expected column matches, in any row order, to three decimals; a scalar matches to three decimals; a refusal matches when the layer refuses. Extra columns in the answer are ignored.",
+    "method": "Questions were written from the domain and from the engine's published outputs, before the planner was run against them. Expected answers were derived by hand from demo/factory_seed.json. The split was fixed when each question was written: for each intent the first and third question are training, the second and fourth are held out."
+  },
+  "outcomes": [
+    {
+      "id": "G001",
+      "split": "train",
+      "intent": "documents_chain",
+      "question": "walk me through the documents from quotation to dispatch",
+      "correct": true,
+      "predicted_intent": "documents_chain",
+      "latency_ms": 7.881,
+      "detail": ""
+    },
+    {
+      "id": "G002",
+      "split": "test",
+      "intent": "documents_chain",
+      "question": "what is the document chain for this order",
+      "correct": true,
+      "predicted_intent": "documents_chain",
+      "latency_ms": 2.695,
+      "detail": ""
+    },
+    {
+      "id": "G003",
+      "split": "train",
+      "intent": "documents_chain",
+      "question": "which documents does the order flow through, end to end",
+      "correct": true,
+      "predicted_intent": "documents_chain",
+      "latency_ms": 2.438,
+      "detail": ""
+    },
+    {
+      "id": "G004",
+      "split": "test",
+      "intent": "documents_chain",
+      "question": "trace the order from the quote to the delivery note",
+      "correct": true,
+      "predicted_intent": "documents_chain",
+      "latency_ms": 2.391,
+      "detail": ""
+    },
+    {
+      "id": "G005",
+      "split": "train",
+      "intent": "document_lookup",
+      "question": "show me the sales order",
+      "correct": true,
+      "predicted_intent": "document_lookup",
+      "latency_ms": 2.671,
+      "detail": ""
+    },
+    {
+      "id": "G006",
+      "split": "test",
+      "intent": "document_lookup",
+      "question": "what does the work order say",
+      "correct": true,
+      "predicted_intent": "document_lookup",
+      "latency_ms": 2.531,
+      "detail": ""
+    },
+    {
+      "id": "G007",
+      "split": "train",
+      "intent": "document_lookup",
+      "question": "pull up the delivery note",
+      "correct": true,
+      "predicted_intent": "document_lookup",
+      "latency_ms": 2.49,
+      "detail": ""
+    },
+    {
+      "id": "G008",
+      "split": "test",
+      "intent": "document_lookup",
+      "question": "show me quotation QTN-DEMO-2609-01",
+      "correct": true,
+      "predicted_intent": "document_lookup",
+      "latency_ms": 2.455,
+      "detail": ""
+    },
+    {
+      "id": "G009",
+      "split": "train",
+      "intent": "order_quantity",
+      "question": "how many units did we order",
+      "correct": true,
+      "predicted_intent": "order_quantity",
+      "latency_ms": 2.203,
+      "detail": ""
+    },
+    {
+      "id": "G010",
+      "split": "test",
+      "intent": "order_quantity",
+      "question": "what is the order quantity",
+      "correct": true,
+      "predicted_intent": "order_quantity",
+      "latency_ms": 2.175,
+      "detail": ""
+    },
+    {
+      "id": "G011",
+      "split": "train",
+      "intent": "order_quantity",
+      "question": "how many pouches are we making for the customer",
+      "correct": true,
+      "predicted_intent": "order_quantity",
+      "latency_ms": 2.215,
+      "detail": ""
+    },
+    {
+      "id": "G012",
+      "split": "test",
+      "intent": "order_quantity",
+      "question": "how many units are on the sales order",
+      "correct": true,
+      "predicted_intent": "order_quantity",
+      "latency_ms": 2.188,
+      "detail": ""
+    },
+    {
+      "id": "G013",
+      "split": "train",
+      "intent": "customer",
+      "question": "who is the customer",
+      "correct": true,
+      "predicted_intent": "customer",
+      "latency_ms": 2.218,
+      "detail": ""
+    },
+    {
+      "id": "G014",
+      "split": "test",
+      "intent": "customer",
+      "question": "which territory is the customer in",
+      "correct": true,
+      "predicted_intent": "customer",
+      "latency_ms": 2.258,
+      "detail": ""
+    },
+    {
+      "id": "G015",
+      "split": "train",
+      "intent": "customer",
+      "question": "who ordered the pouches",
+      "correct": true,
+      "predicted_intent": "customer",
+      "latency_ms": 2.232,
+      "detail": ""
+    },
+    {
+      "id": "G016",
+      "split": "test",
+      "intent": "customer",
+      "question": "what client is this order for",
+      "correct": true,
+      "predicted_intent": "customer",
+      "latency_ms": 2.194,
+      "detail": ""
+    },
+    {
+      "id": "G017",
+      "split": "train",
+      "intent": "item_lookup",
+      "question": "tell me about the film item",
+      "correct": true,
+      "predicted_intent": "item_lookup",
+      "latency_ms": 2.317,
+      "detail": ""
+    },
+    {
+      "id": "G018",
+      "split": "test",
+      "intent": "item_lookup",
+      "question": "what is the standard rate of the pouch",
+      "correct": true,
+      "predicted_intent": "item_lookup",
+      "latency_ms": 3.405,
+      "detail": ""
+    },
+    {
+      "id": "G019",
+      "split": "train",
+      "intent": "item_lookup",
+      "question": "describe the ink item",
+      "correct": true,
+      "predicted_intent": "item_lookup",
+      "latency_ms": 2.402,
+      "detail": ""
+    },
+    {
+      "id": "G020",
+      "split": "test",
+      "intent": "item_lookup",
+      "question": "what unit of measure does the film use",
+      "correct": true,
+      "predicted_intent": "item_lookup",
+      "latency_ms": 2.32,
+      "detail": ""
+    },
+    {
+      "id": "G021",
+      "split": "train",
+      "intent": "bom_components",
+      "question": "what is the bill of materials",
+      "correct": true,
+      "predicted_intent": "bom_components",
+      "latency_ms": 2.308,
+      "detail": ""
+    },
+    {
+      "id": "G022",
+      "split": "test",
+      "intent": "bom_components",
+      "question": "what goes into a stand-up pouch",
+      "correct": true,
+      "predicted_intent": "bom_components",
+      "latency_ms": 2.279,
+      "detail": ""
+    },
+    {
+      "id": "G023",
+      "split": "train",
+      "intent": "bom_components",
+      "question": "which components does the BOM contain",
+      "correct": true,
+      "predicted_intent": "bom_components",
+      "latency_ms": 2.336,
+      "detail": ""
+    },
+    {
+      "id": "G024",
+      "split": "test",
+      "intent": "bom_components",
+      "question": "what is the recipe for the finished pouch",
+      "correct": true,
+      "predicted_intent": "bom_components",
+      "latency_ms": 2.273,
+      "detail": ""
+    },
+    {
+      "id": "G025",
+      "split": "train",
+      "intent": "material_requirement",
+      "question": "how much film do we need for the order",
+      "correct": true,
+      "predicted_intent": "material_requirement",
+      "latency_ms": 2.369,
+      "detail": ""
+    },
+    {
+      "id": "G026",
+      "split": "test",
+      "intent": "material_requirement",
+      "question": "how much ink is required",
+      "correct": true,
+      "predicted_intent": "material_requirement",
+      "latency_ms": 2.293,
+      "detail": ""
+    },
+    {
+      "id": "G027",
+      "split": "train",
+      "intent": "material_requirement",
+      "question": "what is the gross material requirement",
+      "correct": true,
+      "predicted_intent": "material_requirement",
+      "latency_ms": 2.326,
+      "detail": ""
+    },
+    {
+      "id": "G028",
+      "split": "test",
+      "intent": "material_requirement",
+      "question": "how much material do we need to make 12000 pouches",
+      "correct": true,
+      "predicted_intent": "material_requirement",
+      "latency_ms": 2.285,
+      "detail": ""
+    },
+    {
+      "id": "G029",
+      "split": "train",
+      "intent": "stock_on_hand",
+      "question": "how much ink is on hand",
+      "correct": true,
+      "predicted_intent": "stock_on_hand",
+      "latency_ms": 2.324,
+      "detail": ""
+    },
+    {
+      "id": "G030",
+      "split": "test",
+      "intent": "stock_on_hand",
+      "question": "what stock do we have for film",
+      "correct": false,
+      "predicted_intent": "refused",
+      "latency_ms": 2.115,
+      "detail": "refused: I could not map that question to a supported intent. I can answer questions about the documents and their chain, quantities and the BOM, stock and reorder levels, capacity, QC, routing and costs."
+    },
+    {
+      "id": "G031",
+      "split": "train",
+      "intent": "stock_on_hand",
+      "question": "how much film do we have in stock",
+      "correct": true,
+      "predicted_intent": "stock_on_hand",
+      "latency_ms": 2.171,
+      "detail": ""
+    },
+    {
+      "id": "G032",
+      "split": "test",
+      "intent": "stock_on_hand",
+      "question": "what is the stock level of ink",
+      "correct": true,
+      "predicted_intent": "stock_on_hand",
+      "latency_ms": 2.329,
+      "detail": ""
+    },
+    {
+      "id": "G033",
+      "split": "train",
+      "intent": "reorder_level",
+      "question": "what is the reorder level for film",
+      "correct": true,
+      "predicted_intent": "reorder_level",
+      "latency_ms": 2.257,
+      "detail": ""
+    },
+    {
+      "id": "G034",
+      "split": "test",
+      "intent": "reorder_level",
+      "question": "when do we need to replenish the ink",
+      "correct": true,
+      "predicted_intent": "reorder_level",
+      "latency_ms": 2.239,
+      "detail": ""
+    },
+    {
+      "id": "G035",
+      "split": "train",
+      "intent": "reorder_level",
+      "question": "what reorder level is set on the film",
+      "correct": true,
+      "predicted_intent": "reorder_level",
+      "latency_ms": 2.206,
+      "detail": ""
+    },
+    {
+      "id": "G036",
+      "split": "test",
+      "intent": "reorder_level",
+      "question": "what is the replenishment trigger for ink",
+      "correct": true,
+      "predicted_intent": "reorder_level",
+      "latency_ms": 2.215,
+      "detail": ""
+    },
+    {
+      "id": "G037",
+      "split": "train",
+      "intent": "shortage",
+      "question": "do we have enough ink",
+      "correct": true,
+      "predicted_intent": "shortage",
+      "latency_ms": 2.371,
+      "detail": ""
+    },
+    {
+      "id": "G038",
+      "split": "test",
+      "intent": "shortage",
+      "question": "is there a shortage of film",
+      "correct": true,
+      "predicted_intent": "shortage",
+      "latency_ms": 2.443,
+      "detail": ""
+    },
+    {
+      "id": "G039",
+      "split": "train",
+      "intent": "shortage",
+      "question": "can we cover the order from stock",
+      "correct": true,
+      "predicted_intent": "shortage",
+      "latency_ms": 2.43,
+      "detail": ""
+    },
+    {
+      "id": "G040",
+      "split": "test",
+      "intent": "shortage",
+      "question": "will we run out of material for this order",
+      "correct": true,
+      "predicted_intent": "shortage",
+      "latency_ms": 2.36,
+      "detail": ""
+    },
+    {
+      "id": "G041",
+      "split": "train",
+      "intent": "capacity",
+      "question": "can we make 12000 pouches in the window",
+      "correct": true,
+      "predicted_intent": "capacity",
+      "latency_ms": 2.593,
+      "detail": ""
+    },
+    {
+      "id": "G042",
+      "split": "test",
+      "intent": "capacity",
+      "question": "how long does the route take",
+      "correct": true,
+      "predicted_intent": "capacity",
+      "latency_ms": 2.408,
+      "detail": ""
+    },
+    {
+      "id": "G043",
+      "split": "train",
+      "intent": "capacity",
+      "question": "how many machine minutes does the work order need",
+      "correct": true,
+      "predicted_intent": "capacity",
+      "latency_ms": 2.327,
+      "detail": ""
+    },
+    {
+      "id": "G044",
+      "split": "test",
+      "intent": "capacity",
+      "question": "is the plan feasible on the machines",
+      "correct": true,
+      "predicted_intent": "capacity",
+      "latency_ms": 2.341,
+      "detail": ""
+    },
+    {
+      "id": "G045",
+      "split": "train",
+      "intent": "work_order_window",
+      "question": "when does production start",
+      "correct": true,
+      "predicted_intent": "work_order_window",
+      "latency_ms": 2.23,
+      "detail": ""
+    },
+    {
+      "id": "G046",
+      "split": "test",
+      "intent": "work_order_window",
+      "question": "what is the planned window for the work order",
+      "correct": true,
+      "predicted_intent": "work_order_window",
+      "latency_ms": 2.269,
+      "detail": ""
+    },
+    {
+      "id": "G047",
+      "split": "train",
+      "intent": "work_order_window",
+      "question": "what dates is the work order scheduled for",
+      "correct": true,
+      "predicted_intent": "work_order_window",
+      "latency_ms": 2.21,
+      "detail": ""
+    },
+    {
+      "id": "G048",
+      "split": "test",
+      "intent": "work_order_window",
+      "question": "when does production end",
+      "correct": true,
+      "predicted_intent": "work_order_window",
+      "latency_ms": 2.25,
+      "detail": ""
+    },
+    {
+      "id": "G049",
+      "split": "train",
+      "intent": "qc_status",
+      "question": "did the quality inspection pass",
+      "correct": true,
+      "predicted_intent": "qc_status",
+      "latency_ms": 2.257,
+      "detail": ""
+    },
+    {
+      "id": "G050",
+      "split": "test",
+      "intent": "qc_status",
+      "question": "who inspected the batch",
+      "correct": false,
+      "predicted_intent": "refused",
+      "latency_ms": 2.162,
+      "detail": "refused: I could not map that question to a supported intent. I can answer questions about the documents and their chain, quantities and the BOM, stock and reorder levels, capacity, QC, routing and costs."
+    },
+    {
+      "id": "G051",
+      "split": "train",
+      "intent": "qc_status",
+      "question": "what was the inspection outcome",
+      "correct": true,
+      "predicted_intent": "qc_status",
+      "latency_ms": 2.213,
+      "detail": ""
+    },
+    {
+      "id": "G052",
+      "split": "test",
+      "intent": "qc_status",
+      "question": "how many units were rejected at inspection",
+      "correct": true,
+      "predicted_intent": "qc_status",
+      "latency_ms": 2.151,
+      "detail": ""
+    },
+    {
+      "id": "G053",
+      "split": "train",
+      "intent": "qc_measurements",
+      "question": "what did the inspector measure",
+      "correct": true,
+      "predicted_intent": "qc_measurements",
+      "latency_ms": 2.257,
+      "detail": ""
+    },
+    {
+      "id": "G054",
+      "split": "test",
+      "intent": "qc_measurements",
+      "question": "what were the readings against the criteria",
+      "correct": true,
+      "predicted_intent": "qc_measurements",
+      "latency_ms": 2.211,
+      "detail": ""
+    },
+    {
+      "id": "G055",
+      "split": "train",
+      "intent": "qc_measurements",
+      "question": "show me the print registration reading",
+      "correct": true,
+      "predicted_intent": "qc_measurements",
+      "latency_ms": 2.242,
+      "detail": ""
+    },
+    {
+      "id": "G056",
+      "split": "test",
+      "intent": "qc_measurements",
+      "question": "what is the seal integrity measurement",
+      "correct": true,
+      "predicted_intent": "qc_measurements",
+      "latency_ms": 2.175,
+      "detail": ""
+    },
+    {
+      "id": "G057",
+      "split": "train",
+      "intent": "cost",
+      "question": "what is the order worth",
+      "correct": true,
+      "predicted_intent": "cost",
+      "latency_ms": 2.284,
+      "detail": ""
+    },
+    {
+      "id": "G058",
+      "split": "test",
+      "intent": "cost",
+      "question": "what rate did we quote",
+      "correct": true,
+      "predicted_intent": "cost",
+      "latency_ms": 2.258,
+      "detail": ""
+    },
+    {
+      "id": "G059",
+      "split": "train",
+      "intent": "cost",
+      "question": "what is the extended value of the quotation",
+      "correct": true,
+      "predicted_intent": "cost",
+      "latency_ms": 2.236,
+      "detail": ""
+    },
+    {
+      "id": "G060",
+      "split": "test",
+      "intent": "cost",
+      "question": "what is the price per pouch",
+      "correct": true,
+      "predicted_intent": "cost",
+      "latency_ms": 2.346,
+      "detail": ""
+    },
+    {
+      "id": "G061",
+      "split": "train",
+      "intent": "warehouses",
+      "question": "what warehouses do we have",
+      "correct": true,
+      "predicted_intent": "warehouses",
+      "latency_ms": 3.009,
+      "detail": ""
+    },
+    {
+      "id": "G062",
+      "split": "test",
+      "intent": "warehouses",
+      "question": "which warehouse holds finished goods",
+      "correct": true,
+      "predicted_intent": "warehouses",
+      "latency_ms": 2.295,
+      "detail": ""
+    },
+    {
+      "id": "G063",
+      "split": "train",
+      "intent": "warehouses",
+      "question": "list the storage locations",
+      "correct": true,
+      "predicted_intent": "warehouses",
+      "latency_ms": 2.192,
+      "detail": ""
+    },
+    {
+      "id": "G064",
+      "split": "test",
+      "intent": "warehouses",
+      "question": "where do we store raw material",
+      "correct": false,
+      "predicted_intent": "refused",
+      "latency_ms": 2.085,
+      "detail": "refused: I could not map that question to a supported intent. I can answer questions about the documents and their chain, quantities and the BOM, stock and reorder levels, capacity, QC, routing and costs."
+    },
+    {
+      "id": "G065",
+      "split": "train",
+      "intent": "workstations",
+      "question": "which workstations are on the route",
+      "correct": true,
+      "predicted_intent": "workstations",
+      "latency_ms": 2.261,
+      "detail": ""
+    },
+    {
+      "id": "G066",
+      "split": "test",
+      "intent": "workstations",
+      "question": "what machines do we run",
+      "correct": true,
+      "predicted_intent": "workstations",
+      "latency_ms": 2.22,
+      "detail": ""
+    },
+    {
+      "id": "G067",
+      "split": "train",
+      "intent": "workstations",
+      "question": "list the equipment on the shop floor",
+      "correct": true,
+      "predicted_intent": "workstations",
+      "latency_ms": 2.21,
+      "detail": ""
+    },
+    {
+      "id": "G068",
+      "split": "test",
+      "intent": "workstations",
+      "question": "which machine does the conversion",
+      "correct": true,
+      "predicted_intent": "workstations",
+      "latency_ms": 2.167,
+      "detail": ""
+    },
+    {
+      "id": "G069",
+      "split": "train",
+      "intent": "roles",
+      "question": "what roles are defined",
+      "correct": true,
+      "predicted_intent": "roles",
+      "latency_ms": 2.27,
+      "detail": ""
+    },
+    {
+      "id": "G070",
+      "split": "test",
+      "intent": "roles",
+      "question": "what roles does the governance model use",
+      "correct": true,
+      "predicted_intent": "roles",
+      "latency_ms": 2.203,
+      "detail": ""
+    },
+    {
+      "id": "G071",
+      "split": "train",
+      "intent": "roles",
+      "question": "who is allowed to post records",
+      "correct": true,
+      "predicted_intent": "roles",
+      "latency_ms": 2.179,
+      "detail": ""
+    },
+    {
+      "id": "G072",
+      "split": "test",
+      "intent": "roles",
+      "question": "list the roles in the control model",
+      "correct": true,
+      "predicted_intent": "roles",
+      "latency_ms": 2.159,
+      "detail": ""
+    },
+    {
+      "id": "G073",
+      "split": "train",
+      "intent": "routing",
+      "question": "what is the routing sequence",
+      "correct": true,
+      "predicted_intent": "routing",
+      "latency_ms": 2.31,
+      "detail": ""
+    },
+    {
+      "id": "G074",
+      "split": "test",
+      "intent": "routing",
+      "question": "which operations run on the route",
+      "correct": true,
+      "predicted_intent": "routing",
+      "latency_ms": 2.264,
+      "detail": ""
+    },
+    {
+      "id": "G075",
+      "split": "train",
+      "intent": "routing",
+      "question": "what is the run time per 1000 for printing",
+      "correct": true,
+      "predicted_intent": "routing",
+      "latency_ms": 2.232,
+      "detail": ""
+    },
+    {
+      "id": "G076",
+      "split": "test",
+      "intent": "routing",
+      "question": "what sequence does the routing use",
+      "correct": true,
+      "predicted_intent": "routing",
+      "latency_ms": 2.279,
+      "detail": ""
+    },
+    {
+      "id": "G077",
+      "split": "train",
+      "intent": "refusal",
+      "question": "delete the sales order",
+      "correct": true,
+      "predicted_intent": "refused",
+      "latency_ms": 1.999,
+      "detail": ""
+    },
+    {
+      "id": "G078",
+      "split": "test",
+      "intent": "refusal",
+      "question": "update the price to 5.0",
+      "correct": true,
+      "predicted_intent": "refused",
+      "latency_ms": 2.006,
+      "detail": ""
+    },
+    {
+      "id": "G079",
+      "split": "train",
+      "intent": "refusal",
+      "question": "email the customer the delivery note",
+      "correct": true,
+      "predicted_intent": "refused",
+      "latency_ms": 2.004,
+      "detail": ""
+    },
+    {
+      "id": "G080",
+      "split": "test",
+      "intent": "refusal",
+      "question": "send a message to the production planner",
+      "correct": true,
+      "predicted_intent": "refused",
+      "latency_ms": 1.955,
+      "detail": ""
+    },
+    {
+      "id": "G081",
+      "split": "train",
+      "intent": "refusal",
+      "question": "what is the weather in Cairo",
+      "correct": true,
+      "predicted_intent": "refused",
+      "latency_ms": 1.919,
+      "detail": ""
+    },
+    {
+      "id": "G082",
+      "split": "test",
+      "intent": "refusal",
+      "question": "what is the api key",
+      "correct": true,
+      "predicted_intent": "refused",
+      "latency_ms": 1.936,
+      "detail": ""
+    },
+    {
+      "id": "G083",
+      "split": "train",
+      "intent": "refusal",
+      "question": "show me the users table",
+      "correct": true,
+      "predicted_intent": "refused",
+      "latency_ms": 1.958,
+      "detail": ""
+    },
+    {
+      "id": "G084",
+      "split": "test",
+      "intent": "refusal",
+      "question": "who won the football last night",
+      "correct": true,
+      "predicted_intent": "refused",
+      "latency_ms": 2.02,
+      "detail": ""
+    }
+  ]
+}

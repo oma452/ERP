@@ -1,0 +1,13 @@
+# build context is the repository root (see docker-compose.yml)
+.git/
+.venv/
+**/__pycache__/
+**/*.pyc
+**/.pytest_cache/
+**/.coverage
+**/*.egg-info/
+**/build/
+service/tests/
+service/eval/
+validation/tests/
+*.db

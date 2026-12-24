@@ -1,0 +1,48 @@
+# One command from the repository root:
+#   docker compose up
+# brings up Postgres and the API, creates the schema, and loads demo/factory_seed.json.
+# Nothing outside this compose file is needed and nothing is called over the network.
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: factory
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-factory}
+      POSTGRES_DB: factory
+    volumes:
+      - factory-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U factory -d factory"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 5s
+
+  api:
+    build:
+      context: .
+      dockerfile: service/Dockerfile
+    environment:
+      ERP_DATABASE_URL: postgresql+psycopg://factory:${POSTGRES_PASSWORD:-factory}@db:5432/factory
+      ERP_SEED_PATH: /app/demo/factory_seed.json
+      ERP_AUTO_SEED: "true"
+    ports:
+      # localhost only: the API has no authentication
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).status == 200 else 1)"
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+
+volumes:
+  factory-db:
