@@ -524,10 +524,14 @@ demonstration of the guard, not as a working feature.
 
 **The import plan** (`GET /import-plan`, and `build_plan` in the engine) emits
 ERPNext-shaped payloads - `doctype`, `company`, `items`, `against_sales_order` -
-with dependency ordering and a `blocked_by` propagation pass. Nothing consumes it:
-there is no importer, no ERPNext schema check, and no test that the payload
-matches any ERPNext doctype. It is a specification of what an import *would* do,
-and the README should not be read as claiming more than that.
+with dependency ordering and a `blocked_by` propagation pass. The importer
+itself lives in the validation package (`erp_validation/erpnext_import.py`,
+`--import-erpnext [--dry-run]`): it validates first, refuses on errors with
+zero network calls, and pushes a clean seed to ERPNext over REST. It has not
+been verified against a live ERPNext instance - mocked-HTTP tests and the dry
+run only - and there is still no ERPNext schema check, so neither the plan nor
+the importer should be read as claiming a payload matches a given site's
+doctypes until a real run proves it.
 
 ```text
 service/

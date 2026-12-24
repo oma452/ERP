@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="960" viewBox="0 0 1280 960" font-family="system-ui, sans-serif">
+  <rect width="1280" height="960" fill="#f7f7f5"/>
+  <text x="70" y="52" font-size="30" font-weight="700" fill="#1a1a1a">Factory what-if simulator</text>
+  <text x="70" y="82" font-size="16" fill="#444">Synthetic seed, deterministic 90-day simulation at the seed rate (demand x1.0, lead time 5 days,</text>
+  <text x="70" y="104" font-size="16" fill="#444">current reorder levels). Red dots are stockout days, the dashed line is the reorder level.</text>
+
+  <rect x="70" y="118" width="272" height="76" fill="#ffffff" stroke="#888" stroke-opacity="0.45" rx="10"/>
+  <text x="86" y="152" font-size="26" font-weight="700" fill="#1a1a1a">24</text>
+  <text x="86" y="178" font-size="14" fill="#555">Stockout material-days</text>
+  <rect x="362" y="118" width="272" height="76" fill="#ffffff" stroke="#888" stroke-opacity="0.45" rx="10"/>
+  <text x="378" y="152" font-size="26" font-weight="700" fill="#1a1a1a">50</text>
+  <text x="378" y="178" font-size="14" fill="#555">Purchase orders</text>
+  <rect x="654" y="118" width="272" height="76" fill="#ffffff" stroke="#888" stroke-opacity="0.45" rx="10"/>
+  <text x="670" y="152" font-size="26" font-weight="700" fill="#1a1a1a">25,563 EGP</text>
+  <text x="670" y="178" font-size="14" fill="#555">Average inventory value</text>
+  <rect x="946" y="118" width="272" height="76" fill="#ffffff" stroke="#888" stroke-opacity="0.45" rx="10"/>
+  <text x="962" y="152" font-size="26" font-weight="700" fill="#1a1a1a">115,416 EGP</text>
+  <text x="962" y="178" font-size="14" fill="#555">Max inventory value</text>
+
+  <text x="70" y="228" font-size="20" font-weight="700" fill="#1a1a1a">RM-FLM-030 - Clear Film 30 micron (KG)</text>
+  <text x="70" y="250" font-size="14" fill="#444">Demand 192/day, stockout days 12, fill rate 92.7%, purchase orders 25, ending stock 248.0 KG, reorder level 750 (dashed)</text>
+  <rect x="70" y="262" width="1140" height="210" fill="#ffffff" stroke="#888" stroke-opacity="0.45" rx="8"/>
+  <line x1="70" y1="364.9" x2="1210" y2="364.9" stroke="#e67e22" stroke-dasharray="7 5"/>
+  <polyline points="70.0,299.4 82.8,326.9 95.6,354.3 108.4,381.7 121.2,409.1 134.0,436.6 146.9,464.0 159.7,472.0 172.5,400.3 185.3,427.7 198.1,455.1 210.9,400.3 223.7,427.7 236.5,455.1 249.3,472.0 262.1,409.1 274.9,436.6 287.8,464.0 300.6,409.1 313.4,436.6 326.2,464.0 339.0,472.0 351.8,400.3 364.6,427.7 377.4,455.1 390.2,400.3 403.0,427.7 415.8,455.1 428.7,472.0 441.5,409.1 454.3,436.6 467.1,464.0 479.9,409.1 492.7,436.6 505.5,464.0 518.3,472.0 531.1,400.3 543.9,427.7 556.7,455.1 569.6,400.3 582.4,427.7 595.2,455.1 608.0,472.0 620.8,409.1 633.6,436.6 646.4,464.0 659.2,409.1 672.0,436.6 684.8,464.0 697.6,472.0 710.4,400.3 723.3,427.7 736.1,455.1 748.9,400.3 761.7,427.7 774.5,455.1 787.3,472.0 800.1,409.1 812.9,436.6 825.7,464.0 838.5,409.1 851.3,436.6 864.2,464.0 877.0,472.0 889.8,400.3 902.6,427.7 915.4,455.1 928.2,400.3 941.0,427.7 953.8,455.1 966.6,472.0 979.4,409.1 992.2,436.6 1005.1,464.0 1017.9,409.1 1030.7,436.6 1043.5,464.0 1056.3,472.0 1069.1,400.3 1081.9,427.7 1094.7,455.1 1107.5,400.3 1120.3,427.7 1133.1,455.1 1146.0,472.0 1158.8,409.1 1171.6,436.6 1184.4,464.0 1197.2,409.1 1210.0,436.6" fill="none" stroke="#2471a3" stroke-width="2.2"/>
+  <circle cx="159.7" cy="472" r="4.5" fill="#c0392b"/><circle cx="249.3" cy="472" r="4.5" fill="#c0392b"/><circle cx="339.0" cy="472" r="4.5" fill="#c0392b"/><circle cx="428.7" cy="472" r="4.5" fill="#c0392b"/><circle cx="518.3" cy="472" r="4.5" fill="#c0392b"/><circle cx="608.0" cy="472" r="4.5" fill="#c0392b"/><circle cx="697.6" cy="472" r="4.5" fill="#c0392b"/><circle cx="787.3" cy="472" r="4.5" fill="#c0392b"/><circle cx="877.0" cy="472" r="4.5" fill="#c0392b"/><circle cx="966.6" cy="472" r="4.5" fill="#c0392b"/><circle cx="1056.3" cy="472" r="4.5" fill="#c0392b"/><circle cx="1146.0" cy="472" r="4.5" fill="#c0392b"/>
+  <text x="1158" y="492" font-size="13" fill="#666">day 90</text>
+
+  <text x="70" y="518" font-size="20" font-weight="700" fill="#1a1a1a">RM-INK-BLK - Black Print Ink (KG)</text>
+  <text x="70" y="540" font-size="14" fill="#444">Demand 5.2/day, stockout days 12, fill rate 92.3%, purchase orders 25, ending stock 13.8 KG, reorder level 20 (dashed)</text>
+  <rect x="70" y="552" width="1140" height="210" fill="#ffffff" stroke="#888" stroke-opacity="0.45" rx="8"/>
+  <line x1="70" y1="673.1" x2="1210" y2="673.1" stroke="#e67e22" stroke-dasharray="7 5"/>
+  <polyline points="70.0,585.1 82.8,608.2 95.6,631.3 108.4,654.4 121.2,677.6 134.0,700.7 146.9,723.8 159.7,746.9 172.5,762.0 185.3,711.3 198.1,734.4 210.9,757.6 223.7,711.3 236.5,734.4 249.3,757.6 262.1,762.0 274.9,700.7 287.8,723.8 300.6,746.9 313.4,700.7 326.2,723.8 339.0,746.9 351.8,762.0 364.6,711.3 377.4,734.4 390.2,757.6 403.0,711.3 415.8,734.4 428.7,757.6 441.5,762.0 454.3,700.7 467.1,723.8 479.9,746.9 492.7,700.7 505.5,723.8 518.3,746.9 531.1,762.0 543.9,711.3 556.7,734.4 569.6,757.6 582.4,711.3 595.2,734.4 608.0,757.6 620.8,762.0 633.6,700.7 646.4,723.8 659.2,746.9 672.0,700.7 684.8,723.8 697.6,746.9 710.4,762.0 723.3,711.3 736.1,734.4 748.9,757.6 761.7,711.3 774.5,734.4 787.3,757.6 800.1,762.0 812.9,700.7 825.7,723.8 838.5,746.9 851.3,700.7 864.2,723.8 877.0,746.9 889.8,762.0 902.6,711.3 915.4,734.4 928.2,757.6 941.0,711.3 953.8,734.4 966.6,757.6 979.4,762.0 992.2,700.7 1005.1,723.8 1017.9,746.9 1030.7,700.7 1043.5,723.8 1056.3,746.9 1069.1,762.0 1081.9,711.3 1094.7,734.4 1107.5,757.6 1120.3,711.3 1133.1,734.4 1146.0,757.6 1158.8,762.0 1171.6,700.7 1184.4,723.8 1197.2,746.9 1210.0,700.7" fill="none" stroke="#2471a3" stroke-width="2.2"/>
+  <circle cx="172.5" cy="762" r="4.5" fill="#c0392b"/><circle cx="262.1" cy="762" r="4.5" fill="#c0392b"/><circle cx="351.8" cy="762" r="4.5" fill="#c0392b"/><circle cx="441.5" cy="762" r="4.5" fill="#c0392b"/><circle cx="531.1" cy="762" r="4.5" fill="#c0392b"/><circle cx="620.8" cy="762" r="4.5" fill="#c0392b"/><circle cx="710.4" cy="762" r="4.5" fill="#c0392b"/><circle cx="800.1" cy="762" r="4.5" fill="#c0392b"/><circle cx="889.8" cy="762" r="4.5" fill="#c0392b"/><circle cx="979.4" cy="762" r="4.5" fill="#c0392b"/><circle cx="1069.1" cy="762" r="4.5" fill="#c0392b"/><circle cx="1158.8" cy="762" r="4.5" fill="#c0392b"/>
+  <text x="1158" y="782" font-size="13" fill="#666">day 90</text>
+  <text x="70" y="800" font-size="22" font-weight="700" fill="#1a1a1a">Forecast and backtest</text>
+  <text x="70" y="828" font-size="14" font-weight="700" fill="#555">Material</text>
+  <text x="330" y="828" font-size="14" font-weight="700" fill="#555">Moving-avg MAE</text>
+  <text x="520" y="828" font-size="14" font-weight="700" fill="#555">Holt MAE</text>
+  <text x="700" y="828" font-size="14" font-weight="700" fill="#555">Best</text>
+  <text x="920" y="828" font-size="14" font-weight="700" fill="#555">Current level</text>
+  <text x="1080" y="828" font-size="14" font-weight="700" fill="#555">Recommended</text>
+
+  <text x="70" y="852" font-size="15" fill="#1a1a1a">RM-FLM-030</text>
+  <text x="330" y="852" font-size="15" fill="#1a1a1a">12.882</text>
+  <text x="520" y="852" font-size="15" fill="#1a1a1a">14.993</text>
+  <text x="700" y="852" font-size="15" fill="#1a1a1a">moving_average</text>
+  <text x="920" y="852" font-size="15" fill="#1a1a1a">750</text>
+  <text x="1080" y="852" font-size="15" fill="#1a1a1a">991.7</text>
+  <text x="70" y="886" font-size="15" fill="#1a1a1a">RM-INK-BLK</text>
+  <text x="330" y="886" font-size="15" fill="#1a1a1a">0.420</text>
+  <text x="520" y="886" font-size="15" fill="#1a1a1a">0.537</text>
+  <text x="700" y="886" font-size="15" fill="#1a1a1a">moving_average</text>
+  <text x="920" y="886" font-size="15" fill="#1a1a1a">20</text>
+  <text x="1080" y="886" font-size="15" fill="#1a1a1a">28.8</text>
+  <text x="70" y="928" font-size="13" fill="#666">Rendered from the simulator and forecast output for the seed. Demand history is modelled, not observed;</text>
+  <text x="70" y="948" font-size="13" fill="#666">inventory values use labelled unit-cost assumptions. Live version: make run, then /dashboard.</text>
+</svg>

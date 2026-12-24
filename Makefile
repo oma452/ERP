@@ -6,6 +6,7 @@
 #   make coverage   both suites, with the coverage floors enforced
 #   make eval       the query harness on the held-out gold set, 85% gate enforced
 #   make validate   the validation CLI against demo/factory_seed.json
+#   make benchmark  fault-injection benchmark, writes docs/FAULT_INJECTION_BENCHMARK.md
 #   make run        serve the API on http://127.0.0.1:8000
 #
 # Every target below was run from a clean checkout of this package on
@@ -29,7 +30,7 @@ DATABASE_URL ?= sqlite:///./factory.db
 SEED ?= ../demo/factory_seed.json
 PORT ?= 8000
 
-.PHONY: install test lint coverage eval validate run clean
+.PHONY: install test lint coverage eval validate benchmark run clean
 
 install:
 	$(PYTHON) -m venv $(VENV)
@@ -55,6 +56,9 @@ eval:
 
 validate:
 	cd $(SERVICE) && PYTHONPATH=../$(VALIDATION) $(PY) -m erp_validation.cli --seed $(SEED)
+
+benchmark:
+	cd $(VALIDATION) && $(PY) -m erp_validation.cli --seed ../demo/factory_seed.json --benchmark --benchmark-out ../docs/FAULT_INJECTION_BENCHMARK.md
 
 run:
 	cd $(SERVICE) && ERP_DATABASE_URL=$(DATABASE_URL) ERP_SEED_PATH=$(SEED) \
