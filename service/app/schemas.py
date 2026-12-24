@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from typing import Any, Dict, List, Optional
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class SeedStatus(BaseModel):
@@ -145,3 +145,42 @@ class PlanResponse(BaseModel):
     mode: str
     ok: bool
     steps: List[PlanStep]
+
+
+class ForecastResponse(BaseModel):
+    """The engine's forecast report, passed through unchanged."""
+
+    model_config = ConfigDict(extra="allow")
+
+    dataset: str
+    currency: str
+    derivation: Dict[str, Any]
+    parameters: Dict[str, Any]
+    materials: List[Dict[str, Any]]
+    assumptions: List[str] = []
+
+
+class SimulationRequest(BaseModel):
+    """What-if levers; every field is bounded so a bad request is a 422."""
+
+    days: int = Field(default=90, ge=1, le=365)
+    demand_multiplier: float = Field(default=1.0, ge=0, le=10)
+    lead_time_days: int = Field(default=5, ge=0, le=60)
+    reorder_levels: Dict[str, float] = {}
+    opening_stock: Dict[str, float] = {}
+    order_quantities: Dict[str, float] = {}
+    unit_costs: Dict[str, float] = {}
+
+
+class SimulationResponse(BaseModel):
+    """The engine's simulation report, passed through unchanged."""
+
+    model_config = ConfigDict(extra="allow")
+
+    dataset: str
+    currency: str
+    derivation: Dict[str, Any]
+    parameters: Dict[str, Any]
+    materials: List[Dict[str, Any]]
+    totals: Dict[str, Any]
+    assumptions: List[str] = []

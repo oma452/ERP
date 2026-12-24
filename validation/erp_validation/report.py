@@ -83,6 +83,12 @@ def render(result: ValidationResult) -> str:
             lines.append(f"  [{finding.rule}] {finding.subject}")
             for chunk in _wrap(finding.message, WIDTH - 6):
                 lines.append(f"      {chunk}")
+            if finding.explanation:
+                for chunk in _wrap(f"Why: {finding.explanation}", WIDTH - 6):
+                    lines.append(f"      {chunk}")
+            if finding.suggested_fix:
+                for chunk in _wrap(f"Fix: {finding.suggested_fix}", WIDTH - 6):
+                    lines.append(f"      {chunk}")
         lines.append("")
 
     # -- requirement --------------------------------------------------------

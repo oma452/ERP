@@ -1,0 +1,111 @@
+"""Planning endpoints: forecast, simulation, dashboard, validation findings."""
+from __future__ import annotations
+
+
+def test_forecast_endpoint_reports_both_methods(client):
+    response = client.get("/forecast")
+    assert response.status_code == 200
+    body = response.json()
+    assert body["derivation"]["finished_units_per_working_day"] == 4000
+    items = {entry["item"]: entry for entry in body["materials"]}
+    assert set(items) == {"RM-FLM-030", "RM-INK-BLK"}
+    film = items["RM-FLM-030"]
+    assert film["base_daily_demand"] == 192
+    methods = film["backtest"]["methods"]
+    assert set(methods) == {"moving_average", "holt"}
+    assert all(scores["mae"] > 0 for scores in methods.values())
+    assert film["reorder"]["current_level"] == 750
+    assert film["reorder"]["recommended_level"] > 0
+    assert any("not a demand history" in note for note in body["assumptions"])
+
+
+def test_forecast_lead_time_parameter_moves_the_recommendation(client):
+    short = client.get("/forecast", params={"lead_time_days": 2}).json()
+    long = client.get("/forecast", params={"lead_time_days": 10}).json()
+    for short_entry, long_entry in zip(short["materials"], long["materials"], strict=True):
+        assert (
+            long_entry["reorder"]["recommended_level"]
+            > short_entry["reorder"]["recommended_level"]
+        )
+
+
+def test_forecast_rejects_an_out_of_range_lead_time(client):
+    assert client.get("/forecast", params={"lead_time_days": 61}).status_code == 422
+    assert client.get("/forecast", params={"calendar": "triple"}).status_code == 422
+
+
+def test_simulate_baseline_shape(client):
+    response = client.post("/simulate", json={"days": 90})
+    assert response.status_code == 200
+    body = response.json()
+    assert body["parameters"]["days"] == 90
+    film = next(entry for entry in body["materials"] if entry["item"] == "RM-FLM-030")
+    assert len(film["daily"]) == 90
+    assert film["summary"]["stockout_day_count"] > 0
+    assert film["summary"]["purchase_orders"]
+    assert body["totals"]["average_inventory_value"] > 0
+    assert body["currency"] == "EGP"
+
+
+def test_simulate_demand_multiplier_and_reorder_levels(client):
+    doubled = client.post(
+        "/simulate", json={"days": 90, "demand_multiplier": 2.0}
+    ).json()
+    raised = client.post(
+        "/simulate",
+        json={
+            "days": 90,
+            "reorder_levels": {"RM-FLM-030": 992, "RM-INK-BLK": 29},
+        },
+    ).json()
+    baseline = client.post("/simulate", json={"days": 90}).json()
+    assert (
+        doubled["totals"]["stockout_day_count"]
+        > baseline["totals"]["stockout_day_count"]
+    )
+    assert raised["totals"]["stockout_day_count"] == 0
+
+
+def test_simulate_rejects_invalid_parameters(client):
+    assert client.post("/simulate", json={"days": 0}).status_code == 422
+    assert client.post("/simulate", json={"days": 366}).status_code == 422
+    assert client.post("/simulate", json={"demand_multiplier": -1}).status_code == 422
+    assert client.post("/simulate", json={"lead_time_days": 61}).status_code == 422
+    unknown = client.post(
+        "/simulate", json={"reorder_levels": {"RM-NOPE": 10}}
+    )
+    assert unknown.status_code == 422
+    assert "unknown material" in unknown.json()["detail"]
+    negative = client.post(
+        "/simulate", json={"opening_stock": {"RM-FLM-030": -5}}
+    )
+    assert negative.status_code == 422
+
+
+def test_dashboard_is_self_contained(client):
+    response = client.get("/dashboard")
+    assert response.status_code == 200
+    assert "text/html" in response.headers["content-type"]
+    page = response.text
+    assert "/simulate" in page
+    assert "/forecast" in page
+    assert 'type="range"' in page
+    assert "<canvas" in page or "canvas" in page
+    # no external assets of any kind
+    assert "http://" not in page
+    assert "https://" not in page
+    assert "src=" not in page
+
+
+def test_index_lists_the_planning_endpoints(client):
+    body = client.get("/").json()
+    for endpoint in ("/forecast", "/simulate", "/dashboard"):
+        assert endpoint in body["endpoints"]
+
+
+def test_validation_findings_carry_explanation_and_fix(client):
+    body = client.get("/validation").json()
+    assert body["findings"]
+    for finding in body["findings"]:
+        assert finding["explanation"]
+        assert finding["suggested_fix"]
