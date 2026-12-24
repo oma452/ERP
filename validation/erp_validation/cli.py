@@ -7,9 +7,22 @@ import sys
 from pathlib import Path
 from typing import Optional, Sequence
 
+from .benchmark import render_benchmark, render_benchmark_markdown, run_benchmark
 from .calendar import ShiftCalendar
 from .context import Config
 from .engine import LoadError, load_seed, run_rules
+from .erpnext_import import (
+    ERPNextClient,
+    ERPNextConfig,
+    ImportConfigError,
+    ImportRefused,
+    import_seed,
+    plan_import,
+    render_import_plan,
+    render_import_report,
+    render_refusal,
+    validate_for_import,
+)
 from .forecasting import ForecastParams, forecast_report, render_forecast
 from .numbers import round_numbers
 from .report import render
@@ -87,6 +100,28 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--simulation-json-out", type=Path, default=None, help="with --simulate, also write the JSON report here"
     )
+    parser.add_argument(
+        "--benchmark",
+        action="store_true",
+        help="run the fault-injection benchmark (100 corrupted variants) instead of the validation report",
+    )
+    parser.add_argument(
+        "--benchmark-out", type=Path, default=None, help="with --benchmark, write the markdown report here"
+    )
+    parser.add_argument(
+        "--benchmark-json-out", type=Path, default=None, help="with --benchmark, write the JSON results here"
+    )
+    parser.add_argument(
+        "--import-erpnext",
+        action="store_true",
+        help="validate, then import into ERPNext via REST (ERPNEXT_URL and credentials from the environment); "
+        "refuses with zero network calls when validation has errors",
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="with --import-erpnext, print exactly what would be created and make no network calls",
+    )
     parser.add_argument("--quiet", action="store_true", help="print nothing on success")
     parser.add_argument("--list-rules", action="store_true", help="list every rule and exit")
     return parser
@@ -125,6 +160,23 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     seed_path = args.seed or default_seed()
     config = config_from_args(args)
 
+    if args.benchmark:
+        try:
+            seed_data = json.loads(seed_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            print(f"FAIL: cannot read seed file {seed_path}: {exc}", file=sys.stderr)
+            return 2
+        report = run_benchmark(seed_data, config)
+        print(render_benchmark(report))
+        if args.benchmark_out:
+            args.benchmark_out.write_text(render_benchmark_markdown(report), encoding="utf-8")
+            print(f"\nMarkdown report written to {args.benchmark_out}")
+        if args.benchmark_json_out:
+            args.benchmark_json_out.write_text(
+                json.dumps(round_numbers(report), indent=2, ensure_ascii=False), encoding="utf-8"
+            )
+        return 0
+
     try:
         seed = load_seed(seed_path)
     except LoadError as exc:
@@ -134,6 +186,28 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 json.dumps({"ok": False, "exit_code": 2, "load_error": str(exc)}, indent=2), encoding="utf-8"
             )
         return 2
+
+    if args.import_erpnext:
+        try:
+            if args.dry_run:
+                warnings = validate_for_import(seed, config)
+                if warnings:
+                    print(f"Validation passed with {len(warnings)} warning(s).")
+                print(render_import_plan(plan_import(seed)))
+                return 0
+            # The gate runs before configuration is read: a refused seed needs
+            # no credentials and never reaches the network.
+            validate_for_import(seed, config)
+            client = ERPNextClient(ERPNextConfig.from_env())
+            report = import_seed(seed, client, config=config)
+        except ImportRefused as refused:
+            print(render_refusal(refused), file=sys.stderr)
+            return 1
+        except ImportConfigError as exc:
+            print(f"FAIL: {exc}", file=sys.stderr)
+            return 2
+        print(render_import_report(report))
+        return 0 if report.ok else 1
 
     if args.forecast:
         try:

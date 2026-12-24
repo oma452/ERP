@@ -1,7 +1,7 @@
 # Shibl Factory ERP Demonstrator
 
-![tests](https://img.shields.io/badge/tests-402%20passing-brightgreen)
-![coverage](https://img.shields.io/badge/coverage-engine%2094%25%20%C2%B7%20API%2095%25-brightgreen)
+![tests](https://img.shields.io/badge/tests-438%20passing-brightgreen)
+![coverage](https://img.shields.io/badge/coverage-engine%2093%25%20%C2%B7%20API%2095%25-brightgreen)
 ![lint](https://img.shields.io/badge/lint-ruff%20clean-brightgreen)
 ![eval](https://img.shields.io/badge/eval-92.9%25%20held%20out-blue)
 ![python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue)
@@ -15,8 +15,20 @@ database — and is being developed in collaboration with another contributor.
 > **Team project.** Forked from [ahmedwalid00/shibl](https://github.com/ahmedwalid00/shibl).
 
 The badges are static: they record the numbers from the run described under
-Quick start, and `make test`, `make lint`, `make coverage` and `make eval`
+Quick start, and `make test`, `make lint`, `make coverage`, `make eval` and `make benchmark`
 reproduce each one.
+
+![The what-if dashboard served by the API: demand, horizon, lead-time and reorder-level
+sliders over film and ink stock charts with stockout days marked, summary cards, and the
+forecast backtest table with recommended reorder levels](docs/erp-dashboard.png)
+
+The screenshot above is the live dashboard for the seed (a chart rendered from
+the same simulator and forecast output is in `docs/dashboard.svg`);
+the live page is `make run`, then <http://127.0.0.1:8000/dashboard>. At the seed's current
+reorder levels the 90-day simulation stocks out on 12 days per material; the
+"Apply recommended reorder levels" button applies the forecast recommendation and the
+stockouts disappear. Demand history behind the forecast is modelled, not observed, and
+inventory values use labelled unit-cost assumptions - see Forecasting and simulation.
 
 ## Skills demonstrated
 
@@ -33,6 +45,8 @@ reproduce each one.
 - Explainable findings: why a rule failed, with the smallest fix that passes
 - Demand forecasting with a held-out backtest (moving average vs Holt)
 - What-if inventory simulation with stockout and inventory-value trade-offs
+- Fault-injection benchmark: 100 corrupted seeds, measured catch rate with misses analysed
+- ERPNext import gate: validation refuses bad data before any network call, then REST import
 - Read-only API design over a relational seed
 - Deterministic natural-language querying with a measured gold set
 - Operations documentation and implementation governance
@@ -50,6 +64,8 @@ reproduce each one.
 | Validation | 33 rules over the seed: referential integrity, material requirement, capacity, unit conversion, quality gate, dates, commercial; every finding explains why it failed and the smallest change that would pass |
 | Forecasting | Daily film/ink demand derived from the seed, moving-average vs Holt backtested on held-out days, recommended reorder levels from lead-time demand plus safety stock |
 | Simulation | What-if inventory simulation (demand, reorder levels, opening stock, lead time) with stockout days, purchase orders and inventory value, plus a self-contained dashboard |
+| Benchmark | 100 single-fault corruptions of the seed across ten categories; 86.0% caught (69 with an error, 17 warning-only, 14 missed and analysed) |
+| Import gate | Seed validated first and refused on errors with zero network calls; clean seeds pushed to ERPNext over REST, idempotently, with a dry-run mode |
 | API | The seed and every derived report served read-only over HTTP, plus plain-English questions answered with the SQL that ran |
 | Governance | Roles, cutover gates, and acceptance evidence |
 
@@ -66,19 +82,21 @@ combining ERP process design, documentation, and implementation-focused review.
 
 ```bash
 make install     # create .venv and install every dependency
-make test        # both suites: 196 engine tests, 206 API tests
+make test        # both suites: 232 engine tests, 206 API tests
 make lint        # ruff over the repository, config in ruff.toml
 make coverage    # both suites, coverage floors enforced
 make eval        # query harness on the held-out gold set, 85 per cent gate
 make validate    # the validation CLI against demo/factory_seed.json
+make benchmark   # fault-injection benchmark, writes docs/FAULT_INJECTION_BENCHMARK.md
 make run         # the API on http://127.0.0.1:8000, SQLite, seed loaded
 ```
 
 Measured on 2026-12-24 on Python 3.12.3 from a clean checkout: `make install`
-completes, 402 tests pass, `ruff check .` reports nothing, coverage is 94 per
-cent on the engine (93.69 measured, floor 92) and 95 per cent on the API
+completes, 438 tests pass, `ruff check .` reports nothing, coverage is 93 per
+cent on the engine (92.88 measured, floor 92) and 95 per cent on the API
 (95.04 measured, floor 93), the held-out eval is 39 of 42 at 92.9 per cent,
-and the demo seed exits 0.
+the fault-injection benchmark catches 86 of 100 injected faults, and the demo
+seed exits 0.
 
 `docker compose up` is the container path (Postgres + API, bound to localhost).
 It has not been run end to end: CI builds the image and smoke-tests it against
@@ -133,6 +151,92 @@ the regression test pins. The seed changes behind the clean report — reorder
 levels, opening stock, work-order end date, QC evidence — are documented in
 [validation/README.md](validation/README.md).
 
+## Fault-injection benchmark
+
+A clean seed passing 33 rules proves the seed is clean, not that the rules
+would notice corruption. `make benchmark` injects exactly one realistic fault
+per variant into the seed - 100 variants, ten categories of ten - runs the
+full engine on each, and records what fired. Measured result:
+
+| Category | Injected | Caught (error) | Caught (warning only) | Missed | Catch rate |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| referential-integrity | 10 | 10 | 0 | 0 | 100.0% |
+| stock-and-reorder | 10 | 4 | 3 | 3 | 70.0% |
+| quantity-arithmetic | 10 | 9 | 0 | 1 | 90.0% |
+| unit-mismatch | 10 | 6 | 2 | 2 | 80.0% |
+| schedule-and-dates | 10 | 7 | 3 | 0 | 100.0% |
+| capacity-overload | 10 | 8 | 1 | 1 | 90.0% |
+| qc-evidence | 10 | 9 | 0 | 1 | 90.0% |
+| missing-fields-and-metadata | 10 | 8 | 2 | 0 | 100.0% |
+| duplicate-identifiers | 10 | 8 | 0 | 2 | 80.0% |
+| commercial-sanity | 10 | 0 | 6 | 4 | 60.0% |
+| **Total** | **100** | **69** | **17** | **14** | **86.0%** |
+
+The catalogue deliberately includes faults this engine has no rule for: a
+reorder level too low for the forecast but above one order's draw, opening
+stock inflated by a misplaced zero, a BOM line that understates the recipe, a
+unit relabelled from kilograms to grams or tonnes, duplicate warehouse and
+workstation master records, a ten-times price typo. Those 14 misses are
+listed with an honest analysis of each in
+[docs/FAULT_INJECTION_BENCHMARK.md](docs/FAULT_INJECTION_BENCHMARK.md). The
+pattern: strong on internal consistency, blind to plausible-looking values
+that are simply wrong, because nothing else in the seed states the truth.
+
+## ERPNext import gate
+
+The importer validates first and only then talks to ERPNext:
+
+```bash
+cd validation
+python -m erp_validation.cli --import-erpnext --dry-run   # print every payload, no network calls
+ERPNEXT_URL=https://erp.example.com ERPNEXT_API_KEY=... ERPNEXT_API_SECRET=... \
+  python -m erp_validation.cli --import-erpnext           # the real import
+```
+
+If validation has errors the import is refused - findings printed with
+explanations and fixes, non-zero exit, **zero network calls**. There is no
+flag to skip the gate. A clean seed is pushed through the REST resource API
+(company, warehouses, workstations, items with reorder levels, opening
+stock, routing, BOM, customer, quotation, sales order, material request,
+work order, quality inspection, delivery note - 24 records), checking
+existence before each create so re-running does not duplicate. Credentials
+come from the environment only (`ERPNEXT_URL` plus `ERPNEXT_API_KEY` /
+`ERPNEXT_API_SECRET`, or `ERPNEXT_USERNAME` / `ERPNEXT_PASSWORD` for session
+login); nothing is hardcoded or committed. Records are created as drafts;
+nothing is submitted or posted.
+
+Honest limitation: this has **not** been verified against a live ERPNext
+instance - none is available here. It is covered by mocked-HTTP tests
+(refusal, dry-run, call sequence, auth headers, API errors, partial failure)
+and by the dry run. Field names follow the documented doctype schemas, but a
+real site may have renamed item groups, warehouses or naming series; the
+first real run belongs on a throwaway site, dry run read first. Mapping
+assumptions are documented in `validation/erp_validation/erpnext_import.py`.
+
+## Two-minute demo
+
+1. **Validate** (20 seconds): `make validate` - 33 rules, 0 errors, 0 warnings,
+   dry-run import plan. Then show it refusing bad data:
+   `cd validation && python -m erp_validation.cli --seed fixtures/factory_seed.json`
+   fails on the pre-correction seed, and every finding carries a `Why:` and a
+   `Fix:` line.
+2. **Explain** (20 seconds): `make benchmark` - 100 corrupted seeds, 86.0%
+   caught, misses analysed in `docs/FAULT_INJECTION_BENCHMARK.md`. This is the
+   proof the validation is measured, not asserted.
+3. **Forecast** (30 seconds): `cd validation && python -m erp_validation.cli --forecast`
+   - moving average beats Holt on both materials (film MAE 12.882 vs 14.993 kg);
+   recommended reorder levels 991.7 kg film and 28.8 kg ink against the seed's
+   750 and 20. Say plainly that the demand history is modelled.
+4. **Simulate** (40 seconds): `make run`, open <http://127.0.0.1:8000/dashboard>.
+   At current levels: 24 stockout material-days in 90 days. Click **Apply
+   recommended reorder levels**: stockouts go to zero, average inventory value
+   rises from 25,563 to 41,509 EGP at the stated unit-cost assumptions. Move
+   the demand slider to show the trade-off move.
+5. **Import gate** (10 seconds):
+   `cd validation && python -m erp_validation.cli --import-erpnext --dry-run`
+   prints the 24 ERPNext records that would be created, with zero network
+   calls - and the same command refuses a corrupted seed before any call.
+
 ## Repository map
 
 ```text
@@ -144,14 +248,17 @@ service/                  read-only FastAPI app, its tests, eval harness and REA
 docs/
   DEMO_BRIEF.md           scope, delivery status, controls
   OPERATIONS_PLAYBOOK.md  sales → production → dispatch walkthrough
-Makefile                  install / test / lint / coverage / eval / validate / run
+  FAULT_INJECTION_BENCHMARK.md  100-fault benchmark results, misses analysed
+  erp-dashboard.png       screenshot of the live what-if dashboard
+  dashboard.svg           what-if simulation and forecast chart, rendered from real output
+Makefile                  install / test / lint / coverage / eval / validate / benchmark / run
 docker-compose.yml        Postgres + API for local demonstration
 ```
 
 ## Boundaries
 
 - No credentials, real customer data, financial postings, or live inventory are stored here. The compose file's database password is a local-demo default, overridable with `POSTGRES_PASSWORD`, and the API port is bound to localhost because the API has no authentication.
-- The validation engine is read-only and offline; the import plan is a dry run. Nothing connects to ERPNext, posts, submits or imports a record.
+- The validation engine is read-only and offline. The only code that connects to ERPNext is the import gate, only when explicitly run with credentials in the environment, and it creates draft records only - nothing is submitted or posted. It has not been verified against a live instance.
 - The API serves exactly one document of each type and answers `503` rather than half-answering a database that holds more.
 - The query layer is a deterministic planner by default, offline, with no API keys and no outbound calls. An optional text-to-SQL model adapter is off unless `ERP_QUERY_MODEL` is set, and its output passes the same SQL guard as everything else.
 - Any production implementation must use approved master data, a controlled migration, and finance sign-off.
@@ -167,5 +274,7 @@ docker-compose.yml        Postgres + API for local demonstration
 | Query accuracy | 92.9% held out (39/42), caveats stated | `make eval`, `service/README.md` |
 | Forecast backtest | Moving average beats Holt on both materials (film MAE 12.882 vs 14.993 kg) | `GET /forecast`, `--forecast` |
 | What-if simulation | Current levels: 12 stockout days per material in 90; recommended levels: 0 | `POST /simulate`, `/dashboard` |
+| Fault-injection benchmark | 86.0% of 100 injected faults caught (69 error, 17 warning-only, 14 missed and analysed) | `make benchmark`, `docs/FAULT_INJECTION_BENCHMARK.md` |
+| ERPNext import gate | Refuses invalid seeds with zero network calls; dry-run and mocked-HTTP tests pass; **not verified against a live ERPNext** | `--import-erpnext [--dry-run]` |
 | Container path | Image built and smoke-tested in CI; Postgres not yet exercised end to end | `.github/workflows/api.yml` |
 | Live ERPNext configuration | Out of scope | No environment integration |
