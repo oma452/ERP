@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "erp-seed-validator"
+version = "1.0.0"
+description = "Domain validation engine for the synthetic Shibl factory ERP seed"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.2"]
+
+[project.scripts]
+erp-validate = "erp_validation.cli:main"
+
+[tool.setuptools]
+packages = ["erp_validation"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"

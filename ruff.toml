@@ -1,0 +1,19 @@
+# Lint configuration for the validation engine and the service.
+#
+# The selection is the part of pycodestyle and pyflakes that catches real
+# mistakes (unused imports, undefined names, broken comparisons, import order)
+# plus bugbear for the traps that bite Python code. Formatting is not enforced:
+# this is a review-pass linter, not a formatter.
+line-length = 130
+target-version = "py311"
+
+[lint]
+select = ["E4", "E7", "E9", "F", "I", "B"]
+
+[lint.flake8-bugbear]
+# FastAPI dependencies and query declarations are default arguments by design
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "fastapi.Path", "fastapi.Body", "fastapi.Header"]
+
+[lint.per-file-ignores]
+# test modules import fixtures from conftest by name; some are used only by pytest
+"**/tests/*" = ["B011"]

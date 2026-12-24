@@ -1,0 +1,139 @@
+"""Command line entry point: validate a seed, print a report, emit a plan."""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Optional, Sequence
+
+from .calendar import ShiftCalendar
+from .context import Config
+from .engine import LoadError, load_seed, run_rules
+from .report import render
+from .rules import RULES
+
+PACKAGE_ROOT = Path(__file__).resolve().parent.parent
+PACKAGE_SEED = PACKAGE_ROOT / "fixtures" / "factory_seed.json"
+
+
+def default_seed() -> Path:
+    """Prefer the repository fixture, fall back to the copy shipped with the engine."""
+    candidates = (
+        Path("demo") / "factory_seed.json",
+        PACKAGE_ROOT.parent / "demo" / "factory_seed.json",
+        PACKAGE_SEED,
+    )
+    for candidate in candidates:
+        if candidate.is_file():
+            return candidate
+    return PACKAGE_SEED
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="erp-validate",
+        description="Validate the synthetic Shibl factory seed and print a dry-run import plan.",
+    )
+    parser.add_argument("--seed", type=Path, default=None, help=f"seed file to validate (default: {default_seed()})")
+    parser.add_argument("--report", type=Path, default=None, help="also write the readable report to this file")
+    parser.add_argument("--json-out", type=Path, default=None, help="write the full machine-readable result here")
+    parser.add_argument("--plan-out", type=Path, default=None, help="write the JSON import plan here")
+    parser.add_argument(
+        "--calendar",
+        choices=("single", "double", "continuous"),
+        default="single",
+        help="shift calendar used for capacity checks (default: single)",
+    )
+    parser.add_argument("--shifts", type=int, default=None, help="shifts per day, overrides the calendar preset")
+    parser.add_argument("--hours-per-shift", type=float, default=None, help="hours in one shift (default 8)")
+    parser.add_argument("--efficiency", type=float, default=None, help="fraction of shift time that is productive (0-1]")
+    parser.add_argument("--scrap", type=float, default=None, help="scrap fraction to add to the BOM requirement, e.g. 0.03")
+    parser.add_argument("--tolerance", type=float, default=0.0, help="absolute quantity tolerance when comparing documents")
+    parser.add_argument(
+        "--assume-zero-stock",
+        action="store_true",
+        help="treat items with no recorded on-hand quantity as having zero stock",
+    )
+    parser.add_argument(
+        "--no-positional-links",
+        action="store_true",
+        help="fail when a document does not explicitly reference its predecessor instead of inferring the link",
+    )
+    parser.add_argument("--strict", action="store_true", help="treat warnings as failures")
+    parser.add_argument("--quiet", action="store_true", help="print nothing on success")
+    parser.add_argument("--list-rules", action="store_true", help="list every rule and exit")
+    return parser
+
+
+def config_from_args(args: argparse.Namespace) -> Config:
+    calendar = ShiftCalendar(
+        hours_per_shift=args.hours_per_shift if args.hours_per_shift is not None else 8.0,
+        shifts_per_day=args.shifts if args.shifts is not None else {"single": 1, "double": 2, "continuous": 1}[args.calendar],
+        working_days=(
+            frozenset({0, 1, 2, 3, 4, 5, 6}) if args.calendar == "continuous" else frozenset({0, 1, 2, 3, 4})
+        ),
+        efficiency=args.efficiency if args.efficiency is not None else 1.0,
+        name={"single": "single shift, Mon-Fri", "double": "double shift, Mon-Fri", "continuous": "single shift, seven days"}[
+            args.calendar
+        ],
+    )
+    return Config(
+        calendar=calendar,
+        quantity_tolerance=args.tolerance,
+        scrap_percent=args.scrap,
+        assume_zero_stock=args.assume_zero_stock,
+        allow_positional_links=not args.no_positional_links,
+        strict=args.strict,
+    )
+
+
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    args = build_parser().parse_args(argv)
+
+    if args.list_rules:
+        for rule in RULES:
+            print(f"{rule.id:<9} {rule.section:<12} {rule.title}")
+        return 0
+
+    seed_path = args.seed or default_seed()
+    config = config_from_args(args)
+
+    try:
+        seed = load_seed(seed_path)
+    except LoadError as exc:
+        print(f"FAIL: {exc}", file=sys.stderr)
+        if args.json_out:
+            args.json_out.write_text(
+                json.dumps({"ok": False, "exit_code": 2, "load_error": str(exc)}, indent=2), encoding="utf-8"
+            )
+        return 2
+
+    result = run_rules(seed, config)
+    report = render(result)
+
+    if not args.quiet or not result.ok:
+        print(report)
+
+    if args.report:
+        args.report.write_text(report + "\n", encoding="utf-8")
+    if args.json_out:
+        args.json_out.write_text(json.dumps(result.to_dict(), indent=2, ensure_ascii=False), encoding="utf-8")
+    if args.plan_out:
+        plan = {
+            "dataset": result.seed.dataset,
+            "source": result.seed.source_path,
+            "classification": result.seed.classification,
+            "mode": "OFFLINE DRY RUN - no records are created",
+            "ok": result.ok,
+            "counts": result.findings.counts(),
+            "failed_rules": result.findings.rules_failed(),
+            "steps": [step.as_dict() for step in result.plan],
+        }
+        args.plan_out.write_text(json.dumps(plan, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    return result.exit_code()
+
+
+if __name__ == "__main__":  # pragma: no cover
+    raise SystemExit(main())
