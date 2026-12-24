@@ -20,9 +20,10 @@ reproduce each one.
 
 ![The what-if dashboard served by the API: demand, horizon, lead-time and reorder-level
 sliders over film and ink stock charts with stockout days marked, summary cards, and the
-forecast backtest table with recommended reorder levels](docs/dashboard.svg)
+forecast backtest table with recommended reorder levels](docs/erp-dashboard.png)
 
-The chart above is rendered from the simulator and forecast output for the seed;
+The screenshot above is the live dashboard for the seed (a chart rendered from
+the same simulator and forecast output is in `docs/dashboard.svg`);
 the live page is `make run`, then <http://127.0.0.1:8000/dashboard>. At the seed's current
 reorder levels the 90-day simulation stocks out on 12 days per material; the
 "Apply recommended reorder levels" button applies the forecast recommendation and the
@@ -248,6 +249,7 @@ docs/
   DEMO_BRIEF.md           scope, delivery status, controls
   OPERATIONS_PLAYBOOK.md  sales → production → dispatch walkthrough
   FAULT_INJECTION_BENCHMARK.md  100-fault benchmark results, misses analysed
+  erp-dashboard.png       screenshot of the live what-if dashboard
   dashboard.svg           what-if simulation and forecast chart, rendered from real output
 Makefile                  install / test / lint / coverage / eval / validate / benchmark / run
 docker-compose.yml        Postgres + API for local demonstration
