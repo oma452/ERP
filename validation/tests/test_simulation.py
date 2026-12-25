@@ -169,3 +169,19 @@ def test_render_summarises_stockouts_and_value(seed):
     assert "stockout days" in text
     assert "purchase orders" in text
     assert "average inventory value" in text
+
+
+def test_recommended_levels_rounded_up_match_documented_value(seed):
+    # Docs claim: recommended levels rounded up to whole kg (992 film,
+    # 29 ink) stock out on 0 days at 41,509 EGP average inventory value
+    # over 90 days. Pin both numbers so the claim cannot drift.
+    report = simulate(
+        seed,
+        SimulationParams(
+            days=90, reorder_levels={"RM-FLM-030": 992.0, "RM-INK-BLK": 29.0}
+        ),
+    )
+    assert report["totals"]["stockout_day_count"] == 0
+    assert report["totals"]["average_inventory_value"] == pytest.approx(
+        41509.07, abs=1.0
+    )
