@@ -1,9 +1,9 @@
 # Seed validation engine
 
 A domain engine that checks the synthetic factory seed in `demo/factory_seed.json`
-and refuses to call it importable when it is not. It replaces the 35-line
-`demo/seed_factory.py`, which asserted that a handful of JSON keys existed and
-then printed ten hardcoded strings whatever the data said.
+and refuses to call it importable when it is not. `demo/seed_factory.py` is now a thin wrapper over this engine; it used to
+assert that a handful of JSON keys existed and then print ten hardcoded
+strings whatever the data said.
 
 Standard library only at runtime. `pytest` runs the tests and `pytest-cov`
 measures coverage; both come from `requirements-dev.txt`. `ruff` lints and
@@ -82,12 +82,12 @@ single|double|continuous`, `--hours-per-shift`, `--shifts`, `--efficiency`,
 `--strict` (warnings become failures).
 
 ```bash
-python -m pytest                                    # 233 tests, including one corrupted seed per rule
+python -m pytest                                    # 248 tests, including one corrupted seed per rule
 python -m pytest --cov=erp_validation               # 93 per cent of statements
 python -m ruff check ..                             # nothing, config in ../ruff.toml
 ```
 
-The coverage number is measured, not estimated: 92.88 per cent of statements
+The coverage number is measured, not estimated: 94.21 per cent of statements
 on 2026-12-24, with `make coverage` at the repository root failing below 92. The two
 modules a tracer cannot see from the subprocess tests, the CLI and the report
 renderer, are covered by `tests/test_cli_inprocess.py`, which calls `main()` and
