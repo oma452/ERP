@@ -20,8 +20,8 @@ The catalogue deliberately includes faults a factory dataset really contains
 that this engine has no rule for: a reorder level that is too low for the
 forecast but still above one order's draw, opening stock inflated by a
 misplaced zero, a BOM line that understates the recipe, a unit relabelled
-from kilograms to grams or tonnes (the numbers still reconcile), duplicate
-warehouse and workstation master records, a ten-times price typo. Those are
+from kilograms to grams or tonnes (the numbers still reconcile), a ten-times
+price typo. Those are
 expected to be missed, and the report says so per fault instead of tuning
 the catalogue until the score looks good. The catch rate is whatever it is.
 
@@ -368,14 +368,10 @@ def fault_catalogue() -> List[Fault]:
     add(cat, "ink item reuses the film item code", ("REF-001",),
         _set(_item(_INK, "code"), "RM-FLM-030"))
     add(cat, "finished-goods warehouse declared twice", ("REF-002",),
-        _append("warehouses", {"name": "FG - SHD", "type": "Finished Goods"}),
-        "Warehouses are indexed by name when the context is built, so the duplicate "
-        "silently overwrites the first record and no rule counts master records.")
+        _append("warehouses", {"name": "FG - SHD", "type": "Finished Goods"}))
     add(cat, "printing workstation declared twice", ("REF-003",),
         _append("workstations", {"name": "PRN-01", "description": "Flexographic printing line",
-                                 "minutes_per_day": 480}),
-        "Same gap as the duplicate warehouse: workstations are looked up by name, and "
-        "no rule checks the master list itself for duplicates.")
+                                 "minutes_per_day": 480}))
 
     # -- commercial sanity -----------------------------------------------------
     cat = "commercial-sanity"
@@ -601,8 +597,8 @@ def render_benchmark_markdown(report: Mapping[str, Any]) -> str:
         "The catalogue deliberately includes faults a factory dataset really contains that this",
         "engine has no rule for - a reorder level too low for the forecast but above one order's",
         "draw, opening stock inflated by a misplaced zero, a BOM line that understates the",
-        "recipe, a unit relabelled from kilograms to grams or tonnes, duplicate warehouse and",
-        "workstation master records, a ten-times price typo. The score below is whatever it is;",
+        "recipe, a unit relabelled from kilograms to grams or tonnes, a ten-times price",
+        "typo. The score below is whatever it is;",
         "the faults were not tuned to flatter it.",
         "",
         "## Results",

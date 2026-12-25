@@ -7,6 +7,7 @@ conditional on this calendar, and the report says so.
 """
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 from typing import FrozenSet, Iterable, Tuple
@@ -26,11 +27,11 @@ class ShiftCalendar:
     name: str = "single shift, Mon-Fri"
 
     def __post_init__(self) -> None:
-        if self.hours_per_shift <= 0:
-            raise ValueError("hours_per_shift must be greater than zero")
+        if not math.isfinite(self.hours_per_shift) or self.hours_per_shift <= 0:
+            raise ValueError("hours_per_shift must be a finite number greater than zero")
         if self.shifts_per_day < 1:
             raise ValueError("shifts_per_day must be at least 1")
-        if not 0 < self.efficiency <= 1:
+        if not math.isfinite(self.efficiency) or not 0 < self.efficiency <= 1:
             raise ValueError("efficiency must be in (0, 1]")
 
     # -- properties ---------------------------------------------------------

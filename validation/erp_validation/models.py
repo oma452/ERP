@@ -6,6 +6,7 @@ and points at the offending field instead of a bare KeyError.
 """
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from datetime import date, datetime
 from typing import Any, Mapping, Optional, Sequence, Tuple
@@ -75,13 +76,28 @@ def _reference(data: Mapping[str, Any], path: str, key: str, *, required: bool =
     return value
 
 
+#: No quantity, rate or measurement in a factory seed is anywhere near this;
+#: beyond it the value is a keying error (or 1e999, which JSON parses to inf)
+#: and downstream arithmetic overflows instead of reporting. Rejecting at the
+#: parse boundary turns a traceback into a named schema error.
+MAX_MAGNITUDE = 1e12
+
+
 def _number(data: Mapping[str, Any], path: str, key: str, *, required: bool = True) -> Optional[float]:
     value = _field(data, path, key, required=required)
     if value is None:
         return None
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise SeedError(_join(path, key), f"expected a number, got {type(value).__name__}")
-    return float(value)
+    number = float(value)
+    if not math.isfinite(number):
+        raise SeedError(_join(path, key), f"expected a finite number, got {value!r}")
+    if abs(number) > MAX_MAGNITUDE:
+        raise SeedError(
+            _join(path, key),
+            f"{number:g} is beyond the plausible magnitude for a seed value (limit {MAX_MAGNITUDE:g})",
+        )
+    return number
 
 
 def _integer(data: Mapping[str, Any], path: str, key: str, *, required: bool = True) -> Optional[int]:
@@ -131,6 +147,64 @@ def _text_list(data: Mapping[str, Any], path: str, key: str, *, required: bool =
     return tuple(items)
 
 
+
+#: Keys the schema understands, by section. Anything else in the seed is
+#: collected into ``Seed.unknown_fields`` and warned about (SEED-002) instead
+#: of being silently ignored: a misspelt key ("reorder_levl") otherwise looks
+#: exactly like a deliberate omission.
+_KNOWN_KEYS = {
+    "": set(REFERENCE_KEYS) | {"workstations"},
+    "company": {"name", "currency", "fiscal_year"},
+    "warehouses[]": {"name", "type"},
+    "workstations[]": {"name", "description", "minutes_per_day"},
+    "items[]": {"code", "name", "group", "uom", "reorder_level", "standard_rate", "on_hand"},
+    "routing": {"name", "operations"},
+    "routing.operations[]": {"sequence", "operation", "workstation", "minutes_per_1000"},
+    "bom": {"name", "finished_item", "quantity", "materials", "uom", "scrap_percent"},
+    "bom.materials[]": {"item", "quantity"},
+    "commercial_flow": {"customer", "quotation", "sales_order"},
+    "commercial_flow.customer": {"code", "name", "territory"},
+    "commercial_flow.quotation": {"reference", "date", "item", "quantity", "rate", "customer", "uom"},
+    "commercial_flow.sales_order": {
+        "reference", "delivery_date", "quantity", "item", "customer", "quotation", "order_date", "uom",
+    },
+    "production_flow": {"material_request", "work_order", "quality_checkpoint", "delivery_note"},
+    "production_flow.material_request": {
+        "reference", "purpose", "quantity", "item", "sales_order", "bom", "uom",
+    },
+    "production_flow.work_order": {
+        "reference", "planned_start", "planned_end", "quantity", "item",
+        "material_request", "routing", "bom", "uom",
+    },
+    "production_flow.quality_checkpoint": {
+        "reference", "criteria", "result", "outcome", "inspector", "checked_at",
+        "measurements", "work_order", "rejected_quantity",
+    },
+    "production_flow.quality_checkpoint.measurements[]": {"criterion", "value", "unit", "limit"},
+    "production_flow.delivery_note": {
+        "reference", "warehouse", "quantity", "work_order", "sales_order", "posting_date", "uom",
+    },
+    "controls": {"roles", "posting_policy"},
+}
+
+
+def _unknown_fields(data: Any, path: str = "") -> Tuple[str, ...]:
+    """JSON paths of keys the schema does not understand, in document order."""
+    found = []
+    if isinstance(data, Mapping):
+        known = _KNOWN_KEYS.get(path)
+        if known is not None:
+            for key in data:
+                if key not in known:
+                    found.append(_join(path, str(key)))
+        for key, value in data.items():
+            found.extend(_unknown_fields(value, _join(path, str(key))))
+    elif isinstance(data, list):
+        for entry in data:
+            found.extend(_unknown_fields(entry, f"{path}[]"))
+    return tuple(found)
+
+
 # --------------------------------------------------------------------------
 # master data
 # --------------------------------------------------------------------------
@@ -151,6 +225,8 @@ class Company:
         fiscal = _text(raw, path, "fiscal_year")
         try:
             fiscal_year = int(fiscal)
+            if len(fiscal.strip().lstrip("+-")) > 10:
+                raise ValueError("year has too many digits")
         except ValueError as exc:
             raise SeedError(f"{path}.fiscal_year", f"expected a four digit year, got {fiscal!r}") from exc
         return cls(name=_text(raw, path, "name"), currency=_text(raw, path, "currency"), fiscal_year=fiscal_year)
@@ -560,6 +636,7 @@ class Seed:
     controls: Controls
     workstations: Tuple[Workstation, ...] = ()
     source_path: Optional[str] = None
+    unknown_fields: Tuple[str, ...] = ()
 
     @classmethod
     def parse(cls, data: Any, path: str = "") -> "Seed":
@@ -594,6 +671,7 @@ class Seed:
                 Workstation.parse(entry, f"workstations[{index}]")
                 for index, entry in enumerate(_array(raw, root, "workstations", required=False))
             ),
+            unknown_fields=_unknown_fields(raw),
         )
 
     # -- convenience lookups ------------------------------------------------

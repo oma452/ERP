@@ -1,7 +1,7 @@
 """Response models. Shapes are stable so a client can rely on them."""
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional
+from typing import Annotated, Any, Dict, List, Optional
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -164,12 +164,14 @@ class SimulationRequest(BaseModel):
     """What-if levers; every field is bounded so a bad request is a 422."""
 
     days: int = Field(default=90, ge=1, le=365)
-    demand_multiplier: float = Field(default=1.0, ge=0, le=10)
+    # allow_inf_nan=False everywhere: JSON Infinity/NaN must be a 422 at the
+    # boundary, not a 500 from the simulation arithmetic or a silent accept
+    demand_multiplier: float = Field(default=1.0, ge=0, le=10, allow_inf_nan=False)
     lead_time_days: int = Field(default=5, ge=0, le=60)
-    reorder_levels: Dict[str, float] = {}
-    opening_stock: Dict[str, float] = {}
-    order_quantities: Dict[str, float] = {}
-    unit_costs: Dict[str, float] = {}
+    reorder_levels: Dict[str, Annotated[float, Field(allow_inf_nan=False)]] = {}
+    opening_stock: Dict[str, Annotated[float, Field(allow_inf_nan=False)]] = {}
+    order_quantities: Dict[str, Annotated[float, Field(allow_inf_nan=False)]] = {}
+    unit_costs: Dict[str, Annotated[float, Field(allow_inf_nan=False)]] = {}
 
 
 class SimulationResponse(BaseModel):

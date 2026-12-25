@@ -154,7 +154,14 @@ def run_rules(seed: Seed, config: Optional[Config] = None, rules: Optional[Seque
                 rule.id,
                 f"the rule itself failed while checking this seed: {type(exc).__name__}: {exc}",
             )
-    enrich(context, findings)
+    try:
+        enrich(context, findings)
+    except Exception as exc:  # explanations are commentary; never lose the report for them
+        findings.warn(
+            "ENGINE-001",
+            "explanations",
+            f"explanations could not be generated for this seed: {type(exc).__name__}: {exc}",
+        )
     context.notes.extend(_assumption_notes(config, seed))
     result = ValidationResult(
         seed=seed,

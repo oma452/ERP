@@ -536,11 +536,11 @@ it holds more than one of a document the service assumes is singular.
 pip install -e ./validation -r service/requirements-dev.txt
 cd service
 python -m pytest
-python -m pytest --cov=app        # 96.11 per cent of statements, floor 93
+python -m pytest --cov=app        # 96.23 per cent of statements, floor 93
 python -m ruff check ..           # nothing, config in ../ruff.toml
 ```
 
-253 tests against a throwaway SQLite database: every endpoint, the loader's
+274 tests against a throwaway SQLite database: every endpoint, the loader's
 idempotency and in-place updates, the database round-trip into the engine's
 dataclasses, and one test that the API's `/validation` body equals the CLI's
 `--json-out` output exactly.

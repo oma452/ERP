@@ -27,8 +27,8 @@ and no clock - and lives in `validation/erp_validation/benchmark.py`.
 The catalogue deliberately includes faults a factory dataset really contains that this
 engine has no rule for - a reorder level too low for the forecast but above one order's
 draw, opening stock inflated by a misplaced zero, a BOM line that understates the
-recipe, a unit relabelled from kilograms to grams or tonnes, duplicate warehouse and
-workstation master records, a ten-times price typo. The score below is whatever it is;
+recipe, a unit relabelled from kilograms to grams or tonnes, a ten-times price
+typo. The score below is whatever it is;
 the faults were not tuned to flatter it.
 
 ## Results
@@ -45,13 +45,13 @@ Baseline (uncorrupted seed): 0 errors, 0 warnings.
 | capacity-overload | 10 | 8 | 1 | 1 | 90.0% |
 | qc-evidence | 10 | 9 | 0 | 1 | 90.0% |
 | missing-fields-and-metadata | 10 | 8 | 2 | 0 | 100.0% |
-| duplicate-identifiers | 10 | 8 | 0 | 2 | 80.0% |
-| commercial-sanity | 10 | 0 | 6 | 4 | 60.0% |
-| **Total** | **100** | **69** | **17** | **14** | **86.0%** |
+| duplicate-identifiers | 10 | 10 | 0 | 0 | 100.0% |
+| commercial-sanity | 10 | 2 | 4 | 4 | 60.0% |
+| **Total** | **100** | **73** | **15** | **12** | **88.0%** |
 
-Overall catch rate **86.0%** (86 of 100); error-only catch rate **69.0%** (69 of 100). 3 of the error catches are schema-layer refusals, listed below.
+Overall catch rate **88.0%** (88 of 100); error-only catch rate **73.0%** (73 of 100). 3 of the error catches are schema-layer refusals, listed below.
 
-Every caught variant's error/warning findings carried an explanation and a suggested fix: 83 of 83.
+Every caught variant's error/warning findings carried an explanation and a suggested fix: 85 of 85.
 
 ## Misses, and why
 
@@ -63,8 +63,6 @@ Every caught variant's error/warning findings carried an explanation and a sugge
 - **unit-mismatch-07** (unit-mismatch): film unit relabelled from KG to TON, numbers unchanged. Same gap as the gram relabel: tonnes are registered, the declared conversion still divides cleanly, and 576 'TON' against 1,400 'TON' passes every check.
 - **capacity-overload-09** (capacity-overload): printing run time understated at 20 minutes per 1,000 instead of 38. A faster route only fits the window more easily. No rule knows the true run time, so optimistic routing data is invisible to a feasibility check.
 - **qc-evidence-10** (qc-evidence): seal integrity reading 120 N/15mm, ten times the plausible value, inside its >= 8 limit. The limit is one-sided, so any reading above it is evidence. No rule checks a measurement for physical plausibility, only against the limit written beside it.
-- **duplicate-identifiers-09** (duplicate-identifiers): finished-goods warehouse declared twice. Warehouses are indexed by name when the context is built, so the duplicate silently overwrites the first record and no rule counts master records.
-- **duplicate-identifiers-10** (duplicate-identifiers): printing workstation declared twice. Same gap as the duplicate warehouse: workstations are looked up by name, and no rule checks the master list itself for duplicates.
 - **commercial-sanity-05** (commercial-sanity): quoted rate keyed ten times too high (62.0 instead of 6.2). COST-001 only guards the floor. A quote far above standard reads as a healthy margin, so an overpricing typo is invisible.
 - **commercial-sanity-06** (commercial-sanity): standard rate decimal-slipped to 0.485. The comparison still passes, with an implausible margin recorded as INFO. No rule bounds the margin from above.
 - **commercial-sanity-09** (commercial-sanity): film grouped as Finished Good. Only the item the BOM builds has its group checked. A raw material grouped as a finished good is not examined by any rule.
@@ -95,10 +93,8 @@ These were noticed, but a non-strict gate (`--strict` off) would import them:
 - **missing-fields-and-metadata-09** (missing-fields-and-metadata): posting policy no longer reads as a prohibition [SEED-004]
 - **commercial-sanity-01** (commercial-sanity): quoted rate 4.00 against a 4.85 standard rate [COST-001]
 - **commercial-sanity-02** (commercial-sanity): quoted rate a fraction below standard (4.84 against 4.85) [COST-001]
-- **commercial-sanity-03** (commercial-sanity): quoted rate recorded as zero [COST-001]
 - **commercial-sanity-04** (commercial-sanity): finished good has no standard rate to compare the quote against [COST-001]
 - **commercial-sanity-07** (commercial-sanity): finished good grouped as Raw Material [UOM-002]
-- **commercial-sanity-08** (commercial-sanity): quoted rate recorded as negative [COST-001]
 
 ## Schema-layer refusals
 
@@ -201,16 +197,16 @@ JSON path. They count as caught, but they measure the schema, not the 33 rules:
 | duplicate-identifiers-06 | duplicate-identifiers | caught_error | QC-001 | yes |
 | duplicate-identifiers-07 | duplicate-identifiers | caught_error | SEED-004 | yes |
 | duplicate-identifiers-08 | duplicate-identifiers | caught_error | QTY-005, REF-001, UOM-003 | yes |
-| duplicate-identifiers-09 | duplicate-identifiers | missed | - | no |
-| duplicate-identifiers-10 | duplicate-identifiers | missed | - | no |
+| duplicate-identifiers-09 | duplicate-identifiers | caught_error | REF-002 | yes |
+| duplicate-identifiers-10 | duplicate-identifiers | caught_error | REF-003 | yes |
 | commercial-sanity-01 | commercial-sanity | caught_warning | COST-001 | yes |
 | commercial-sanity-02 | commercial-sanity | caught_warning | COST-001 | yes |
-| commercial-sanity-03 | commercial-sanity | caught_warning | COST-001 | yes |
+| commercial-sanity-03 | commercial-sanity | caught_error | COST-001 | yes |
 | commercial-sanity-04 | commercial-sanity | caught_warning | COST-001 | yes |
 | commercial-sanity-05 | commercial-sanity | missed | - | no |
 | commercial-sanity-06 | commercial-sanity | missed | - | no |
 | commercial-sanity-07 | commercial-sanity | caught_warning | UOM-002 | yes |
-| commercial-sanity-08 | commercial-sanity | caught_warning | COST-001 | yes |
+| commercial-sanity-08 | commercial-sanity | caught_error | COST-001 | yes |
 | commercial-sanity-09 | commercial-sanity | missed | - | no |
 | commercial-sanity-10 | commercial-sanity | missed | - | no |
 

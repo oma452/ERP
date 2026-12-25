@@ -25,6 +25,7 @@ them as assumptions, never as seed facts.
 """
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional
 
@@ -54,8 +55,8 @@ class SimulationParams:
     def __post_init__(self) -> None:
         if not 1 <= self.days <= 365:
             raise ValueError("days must be between 1 and 365")
-        if not 0 <= self.demand_multiplier <= 10:
-            raise ValueError("demand_multiplier must be between 0 and 10")
+        if not math.isfinite(self.demand_multiplier) or not 0 <= self.demand_multiplier <= 10:
+            raise ValueError("demand_multiplier must be a finite number between 0 and 10")
         if not 0 <= self.lead_time_days <= 60:
             raise ValueError("lead_time_days must be between 0 and 60")
         for label, mapping in (
@@ -65,6 +66,8 @@ class SimulationParams:
             ("unit_costs", self.unit_costs),
         ):
             for item, value in mapping.items():
+                if not math.isfinite(value):
+                    raise ValueError(f"{label}[{item!r}] must be a finite number")
                 if value < 0:
                     raise ValueError(f"{label}[{item!r}] must not be negative")
                 if label == "order_quantities" and value == 0:

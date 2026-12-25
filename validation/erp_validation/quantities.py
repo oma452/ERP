@@ -22,7 +22,10 @@ def batch_count(order_quantity: float, base_quantity: float) -> int:
     """Whole BOM batches an order needs; 0 when the BOM base is unusable."""
     if base_quantity <= 0:
         return 0
-    return int(math.ceil(order_quantity / base_quantity - EPSILON))
+    ratio = order_quantity / base_quantity
+    if not math.isfinite(ratio) or ratio > 1e15:
+        return 0  # unusable magnitudes; QTY-001/QTY-002 report the seed itself
+    return int(math.ceil(ratio - EPSILON))
 
 
 def production_quantity(order_quantity: float, base_quantity: float) -> float:

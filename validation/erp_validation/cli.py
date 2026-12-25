@@ -158,7 +158,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         return 0
 
     seed_path = args.seed or default_seed()
-    config = config_from_args(args)
+    try:
+        config = config_from_args(args)
+    except ValueError as exc:
+        print(f"FAIL: {exc}", file=sys.stderr)
+        return 2
 
     if args.benchmark:
         try:
@@ -214,7 +218,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             forecast = forecast_report(
                 seed, ForecastParams(lead_time_days=args.lead_time_days), config.calendar
             )
-        except ValueError as exc:
+        except (ValueError, OverflowError) as exc:
             print(f"FAIL: {exc}", file=sys.stderr)
             return 2
         print(render_forecast(forecast))
@@ -235,7 +239,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 ),
                 config.calendar,
             )
-        except ValueError as exc:
+        except (ValueError, OverflowError) as exc:
             print(f"FAIL: {exc}", file=sys.stderr)
             return 2
         print(render_simulation(simulation))

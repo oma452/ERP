@@ -87,11 +87,11 @@ def test_catch_rates_are_the_measured_ones(report):
     # Pinned so a rule change that alters detection is a deliberate, reviewed
     # change to the published number, not a silent drift.
     summary = report["summary"]
-    assert summary["caught_error"] == 69
-    assert summary["caught_warning_only"] == 17
-    assert summary["missed"] == 14
-    assert summary["catch_rate"] == 0.86
-    assert summary["error_catch_rate"] == 0.69
+    assert summary["caught_error"] == 73
+    assert summary["caught_warning_only"] == 15
+    assert summary["missed"] == 12
+    assert summary["catch_rate"] == 0.88
+    assert summary["error_catch_rate"] == 0.73
 
 
 def test_every_miss_carries_an_honest_analysis(report):
@@ -127,7 +127,7 @@ def test_expected_rule_fired_for_every_error_catch(report):
 
 def test_markdown_report_contains_table_misses_and_limitations(report):
     markdown = render_benchmark_markdown(report)
-    assert "| **Total** | **100** | **69** | **17** | **14** | **86.0%** |" in markdown
+    assert "| **Total** | **100** | **73** | **15** | **12** | **88.0%** |" in markdown
     assert "## Misses, and why" in markdown
     assert "## Limitations" in markdown
     for category in CATEGORIES:
@@ -138,5 +138,5 @@ def test_markdown_report_contains_table_misses_and_limitations(report):
 
 def test_text_report_summarises_the_run(report):
     text = render_benchmark(report)
-    assert "Catch rate 86.0%" in text
-    assert "14 missed" in text
+    assert "Catch rate 88.0%" in text
+    assert "12 missed" in text
