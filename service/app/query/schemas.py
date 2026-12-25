@@ -3,12 +3,15 @@ from __future__ import annotations
 
 from typing import Any, Dict, List, Literal, Optional
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 EngineName = Literal["deterministic", "model"]
 
 
 class QueryRequest(BaseModel):
+    # unknown fields are a 422, not silently ignored
+    model_config = ConfigDict(extra="forbid")
+
     question: str = Field(..., min_length=1, max_length=500, examples=["how much film do we need for the order"])
     engine: EngineName = "deterministic"
 

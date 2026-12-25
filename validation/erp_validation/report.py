@@ -191,6 +191,9 @@ def render(result: ValidationResult) -> str:
 
 
 def _fmt(value: float) -> str:
+    # never crash formatting a number, however absurd: int(inf) raises
+    if value != value or value in (float("inf"), float("-inf")) or abs(value) > 1e15:
+        return f"{value:g}"
     if value == int(value):
         return f"{int(value):,}"
     return f"{value:,.4f}".rstrip("0").rstrip(".")

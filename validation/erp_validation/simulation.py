@@ -70,6 +70,10 @@ class SimulationParams:
                     raise ValueError(f"{label}[{item!r}] must be a finite number")
                 if value < 0:
                     raise ValueError(f"{label}[{item!r}] must not be negative")
+                if value > 1e12:
+                    # finite is not enough: 1e308 is finite and produced
+                    # null totals downstream instead of an error
+                    raise ValueError(f"{label}[{item!r}] must not exceed 1e12")
                 if label == "order_quantities" and value == 0:
                     raise ValueError(f"order_quantities[{item!r}] must be greater than zero")
 

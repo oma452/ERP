@@ -1073,6 +1073,16 @@ def qc_evidence(ctx: Context) -> QCEvidence:
         for measurement in checkpoint.measurements:
             if not measurement.unit.strip():
                 problems.append(f"measurement for {measurement.criterion!r} carries no unit")
+            if measurement.value < 0:
+                # readings here are magnitudes, counts and strengths; a
+                # negative one is not evidence, and against an upper-bound
+                # limit (print registration -1 mm vs <= 0.5) it would
+                # otherwise pass by being further below the limit
+                problems.append(
+                    f"measurement for {measurement.criterion!r} is negative "
+                    f"({_fmt(measurement.value)} {measurement.unit}); a magnitude "
+                    "reading cannot be below zero, so it cannot pass or fail a limit"
+                )
             violation = limit_violation(measurement)
             if violation:
                 problems.append(violation)
