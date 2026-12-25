@@ -4,7 +4,7 @@
 #   make test       both test suites
 #   make lint       ruff over the whole repository (config in ruff.toml)
 #   make coverage   both suites, with the coverage floors enforced
-#   make eval       the query harness on the held-out gold set, 85% gate enforced
+#   make eval       the query harness on the gold set (test half no longer blind), 85% gate enforced
 #   make validate   the validation CLI against demo/factory_seed.json
 #   make benchmark  fault-injection benchmark, writes docs/FAULT_INJECTION_BENCHMARK.md
 #   make run        serve the API on http://127.0.0.1:8000

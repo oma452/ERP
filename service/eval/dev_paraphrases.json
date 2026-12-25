@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "authored": "2026-12-25",
+  "kind": "development",
+  "method": "Development paraphrase set: written to broaden the planner's intent verb and synonym families, together with the gold training half. The planner may be tuned against this set, so its score is a development score only and is not held-out or frozen evidence. It was not copied from the frozen v1 questions.",
+  "scoring": "Intent-level: a question is correct when the answering intent matches the expected intent, or when an expected refusal is refused without an execution error. Answer values are not scored in this set.",
+  "questions": [
+    {
+      "id": "D001",
+      "intent": "documents_chain",
+      "question": "show me the paperwork trail for this job"
+    },
+    {
+      "id": "D002",
+      "intent": "documents_chain",
+      "question": "list every record from the quote through to shipment"
+    },
+    {
+      "id": "D003",
+      "intent": "document_lookup",
+      "question": "bring up the material requisition"
+    },
+    {
+      "id": "D004",
+      "intent": "document_lookup",
+      "question": "open the dispatch note for this order"
+    },
+    {
+      "id": "D005",
+      "intent": "order_quantity",
+      "question": "how many pieces are on order"
+    },
+    {
+      "id": "D006",
+      "intent": "order_quantity",
+      "question": "what quantity was booked by the buyer"
+    },
+    {
+      "id": "D007",
+      "intent": "customer",
+      "question": "who are we supplying on this job"
+    },
+    {
+      "id": "D008",
+      "intent": "customer",
+      "question": "where is the buyer based"
+    },
+    {
+      "id": "D009",
+      "intent": "item_lookup",
+      "question": "give me the master record for the ink"
+    },
+    {
+      "id": "D010",
+      "intent": "item_lookup",
+      "question": "what group does the film belong to"
+    },
+    {
+      "id": "D011",
+      "intent": "bom_components",
+      "question": "what materials make up one batch of pouches"
+    },
+    {
+      "id": "D012",
+      "intent": "bom_components",
+      "question": "list the inputs that go into the finished pouch"
+    },
+    {
+      "id": "D013",
+      "intent": "material_requirement",
+      "question": "calculate the film consumption for this job"
+    },
+    {
+      "id": "D014",
+      "intent": "material_requirement",
+      "question": "how much ink will the run consume"
+    },
+    {
+      "id": "D015",
+      "intent": "stock_on_hand",
+      "question": "how much film is sitting in the store"
+    },
+    {
+      "id": "D016",
+      "intent": "stock_on_hand",
+      "question": "what is the available quantity of ink"
+    },
+    {
+      "id": "D017",
+      "intent": "reorder_level",
+      "question": "what is the minimum stock threshold for film"
+    },
+    {
+      "id": "D018",
+      "intent": "reorder_level",
+      "question": "at what level should we restock the ink"
+    },
+    {
+      "id": "D019",
+      "intent": "shortage",
+      "question": "are we covered for film on this job"
+    },
+    {
+      "id": "D020",
+      "intent": "shortage",
+      "question": "will the ink last through the whole order"
+    },
+    {
+      "id": "D021",
+      "intent": "capacity",
+      "question": "can the line handle this volume in time"
+    },
+    {
+      "id": "D022",
+      "intent": "capacity",
+      "question": "how much machine time will this job take"
+    },
+    {
+      "id": "D023",
+      "intent": "work_order_window",
+      "question": "which days are booked for production"
+    },
+    {
+      "id": "D024",
+      "intent": "work_order_window",
+      "question": "when do we start and finish making it"
+    },
+    {
+      "id": "D025",
+      "intent": "qc_status",
+      "question": "was the batch accepted by quality"
+    },
+    {
+      "id": "D026",
+      "intent": "qc_status",
+      "question": "were any defects found during checking"
+    },
+    {
+      "id": "D027",
+      "intent": "qc_measurements",
+      "question": "what values were recorded for seal strength"
+    },
+    {
+      "id": "D028",
+      "intent": "qc_measurements",
+      "question": "show the test results for print alignment"
+    },
+    {
+      "id": "D029",
+      "intent": "cost",
+      "question": "what do we charge for each pouch"
+    },
+    {
+      "id": "D030",
+      "intent": "cost",
+      "question": "what is the total amount quoted to the buyer"
+    },
+    {
+      "id": "D031",
+      "intent": "warehouses",
+      "question": "which store holds work in progress"
+    },
+    {
+      "id": "D032",
+      "intent": "warehouses",
+      "question": "where does the finished stock live"
+    },
+    {
+      "id": "D033",
+      "intent": "workstations",
+      "question": "which stations does the job pass through"
+    },
+    {
+      "id": "D034",
+      "intent": "workstations",
+      "question": "name the production equipment on the line"
+    },
+    {
+      "id": "D035",
+      "intent": "roles",
+      "question": "list the responsibilities in the control setup"
+    },
+    {
+      "id": "D036",
+      "intent": "roles",
+      "question": "who has the authority to post documents"
+    },
+    {
+      "id": "D037",
+      "intent": "routing",
+      "question": "in what order do the manufacturing steps happen"
+    },
+    {
+      "id": "D038",
+      "intent": "routing",
+      "question": "show the process steps for making a pouch"
+    },
+    {
+      "id": "D039",
+      "intent": "refusal",
+      "question": "void the sales order and start again"
+    },
+    {
+      "id": "D040",
+      "intent": "refusal",
+      "question": "text the warehouse team about the delay"
+    }
+  ]
+}

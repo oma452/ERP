@@ -44,6 +44,20 @@ REFUSALS = [
     "what is the stock market price of film",
     "where do we store customer passwords",
     "who checked the weather this morning",
+    # near misses for the broadened families: write verbs, outbound verbs and
+    # unrelated topics that share vocabulary with a supported intent
+    "cancel the work order before Friday",
+    "void this delivery note please",
+    "erase the quotation and issue a new one",
+    "delete every record in the chain",
+    "email the store team the stock balance",
+    "text the buyer when the pouches ship",
+    "phone the customer about the delivery date",
+    "share the login details for the stores system",
+    "what is the currency conversion rate for the pound",
+    "what is the market price of ink today",
+    "what is the share price this morning",
+    "is rain expected over the factory tomorrow",
 ]
 
 

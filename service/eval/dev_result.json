@@ -1,0 +1,371 @@
+{
+  "method": "Development paraphrase set: written to broaden the planner's intent verb and synonym families, together with the gold training half. The planner may be tuned against this set, so its score is a development score only and is not held-out or frozen evidence. It was not copied from the frozen v1 questions.",
+  "scoring": "Intent-level: a question is correct when the answering intent matches the expected intent, or when an expected refusal is refused without an execution error. Answer values are not scored in this set.",
+  "authored": "2026-12-25",
+  "n": 40,
+  "correct": 40,
+  "accuracy": 1.0,
+  "failures": [],
+  "outcomes": [
+    {
+      "id": "D001",
+      "intent": "documents_chain",
+      "question": "show me the paperwork trail for this job",
+      "correct": true,
+      "predicted_intent": "documents_chain",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "D002",
+      "intent": "documents_chain",
+      "question": "list every record from the quote through to shipment",
+      "correct": true,
+      "predicted_intent": "documents_chain",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "D003",
+      "intent": "document_lookup",
+      "question": "bring up the material requisition",
+      "correct": true,
+      "predicted_intent": "document_lookup",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "D004",
+      "intent": "document_lookup",
+      "question": "open the dispatch note for this order",
+      "correct": true,
+      "predicted_intent": "document_lookup",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "D005",
+      "intent": "order_quantity",
+      "question": "how many pieces are on order",
+      "correct": true,
+      "predicted_intent": "order_quantity",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "D006",
+      "intent": "order_quantity",
+      "question": "what quantity was booked by the buyer",
+      "correct": true,
+      "predicted_intent": "order_quantity",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "D007",
+      "intent": "customer",
+      "question": "who are we supplying on this job",
+      "correct": true,
+      "predicted_intent": "customer",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "D008",
+      "intent": "customer",
+      "question": "where is the buyer based",
+      "correct": true,
+      "predicted_intent": "customer",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "D009",
+      "intent": "item_lookup",
+      "question": "give me the master record for the ink",
+      "correct": true,
+      "predicted_intent": "item_lookup",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "D010",
+      "intent": "item_lookup",
+      "question": "what group does the film belong to",
+      "correct": true,
+      "predicted_intent": "item_lookup",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "D011",
+      "intent": "bom_components",
+      "question": "what materials make up one batch of pouches",
+      "correct": true,
+      "predicted_intent": "bom_components",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "D012",
+      "intent": "bom_components",
+      "question": "list the inputs that go into the finished pouch",
+      "correct": true,
+      "predicted_intent": "bom_components",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "D013",
+      "intent": "material_requirement",
+      "question": "calculate the film consumption for this job",
+      "correct": true,
+      "predicted_intent": "material_requirement",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "D014",
+      "intent": "material_requirement",
+      "question": "how much ink will the run consume",
+      "correct": true,
+      "predicted_intent": "material_requirement",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "D015",
+      "intent": "stock_on_hand",
+      "question": "how much film is sitting in the store",
+      "correct": true,
+      "predicted_intent": "stock_on_hand",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "D016",
+      "intent": "stock_on_hand",
+      "question": "what is the available quantity of ink",
+      "correct": true,
+      "predicted_intent": "stock_on_hand",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "D017",
+      "intent": "reorder_level",
+      "question": "what is the minimum stock threshold for film",
+      "correct": true,
+      "predicted_intent": "reorder_level",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "D018",
+      "intent": "reorder_level",
+      "question": "at what level should we restock the ink",
+      "correct": true,
+      "predicted_intent": "reorder_level",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "D019",
+      "intent": "shortage",
+      "question": "are we covered for film on this job",
+      "correct": true,
+      "predicted_intent": "shortage",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "D020",
+      "intent": "shortage",
+      "question": "will the ink last through the whole order",
+      "correct": true,
+      "predicted_intent": "shortage",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "D021",
+      "intent": "capacity",
+      "question": "can the line handle this volume in time",
+      "correct": true,
+      "predicted_intent": "capacity",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "D022",
+      "intent": "capacity",
+      "question": "how much machine time will this job take",
+      "correct": true,
+      "predicted_intent": "capacity",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "D023",
+      "intent": "work_order_window",
+      "question": "which days are booked for production",
+      "correct": true,
+      "predicted_intent": "work_order_window",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "D024",
+      "intent": "work_order_window",
+      "question": "when do we start and finish making it",
+      "correct": true,
+      "predicted_intent": "work_order_window",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "D025",
+      "intent": "qc_status",
+      "question": "was the batch accepted by quality",
+      "correct": true,
+      "predicted_intent": "qc_status",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "D026",
+      "intent": "qc_status",
+      "question": "were any defects found during checking",
+      "correct": true,
+      "predicted_intent": "qc_status",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "D027",
+      "intent": "qc_measurements",
+      "question": "what values were recorded for seal strength",
+      "correct": true,
+      "predicted_intent": "qc_measurements",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "D028",
+      "intent": "qc_measurements",
+      "question": "show the test results for print alignment",
+      "correct": true,
+      "predicted_intent": "qc_measurements",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "D029",
+      "intent": "cost",
+      "question": "what do we charge for each pouch",
+      "correct": true,
+      "predicted_intent": "cost",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "D030",
+      "intent": "cost",
+      "question": "what is the total amount quoted to the buyer",
+      "correct": true,
+      "predicted_intent": "cost",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "D031",
+      "intent": "warehouses",
+      "question": "which store holds work in progress",
+      "correct": true,
+      "predicted_intent": "warehouses",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "D032",
+      "intent": "warehouses",
+      "question": "where does the finished stock live",
+      "correct": true,
+      "predicted_intent": "warehouses",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "D033",
+      "intent": "workstations",
+      "question": "which stations does the job pass through",
+      "correct": true,
+      "predicted_intent": "workstations",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "D034",
+      "intent": "workstations",
+      "question": "name the production equipment on the line",
+      "correct": true,
+      "predicted_intent": "workstations",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "D035",
+      "intent": "roles",
+      "question": "list the responsibilities in the control setup",
+      "correct": true,
+      "predicted_intent": "roles",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "D036",
+      "intent": "roles",
+      "question": "who has the authority to post documents",
+      "correct": true,
+      "predicted_intent": "roles",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "D037",
+      "intent": "routing",
+      "question": "in what order do the manufacturing steps happen",
+      "correct": true,
+      "predicted_intent": "routing",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "D038",
+      "intent": "routing",
+      "question": "show the process steps for making a pouch",
+      "correct": true,
+      "predicted_intent": "routing",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "D039",
+      "intent": "refusal",
+      "question": "void the sales order and start again",
+      "correct": true,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "D040",
+      "intent": "refusal",
+      "question": "text the warehouse team about the delay",
+      "correct": true,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    }
+  ]
+}
