@@ -1,0 +1,453 @@
+{
+  "method": "Questions written after the planner was frozen, before any of them was run. Run once; no planner tuning after seeing the result in the PR that introduces this set. Author-written, so this is a frozen paraphrase check, not a stranger-blind evaluation.",
+  "scoring": "Intent-level: a question is correct when the answering intent matches the expected intent, or when an expected refusal is refused without an execution error. Answer values are not scored in this set.",
+  "authored": "2026-12-25",
+  "n": 31,
+  "correct": 13,
+  "accuracy": 0.4194,
+  "failures": [
+    {
+      "id": "F003",
+      "intent": "order_quantity",
+      "question": "how large is the production run",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F004",
+      "intent": "customer",
+      "question": "which company placed this order",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F006",
+      "intent": "item_lookup",
+      "question": "give me the details of the black ink",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F007",
+      "intent": "bom_components",
+      "question": "what raw materials are consumed to produce one pouch",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F009",
+      "intent": "material_requirement",
+      "question": "how many kilos of film will this job consume",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F010",
+      "intent": "material_requirement",
+      "question": "total ink consumption for the run",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F014",
+      "intent": "reorder_level",
+      "question": "minimum stock threshold for ink",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F016",
+      "intent": "shortage",
+      "question": "will film last until the order is complete",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F017",
+      "intent": "capacity",
+      "question": "does the schedule fit the available machine time",
+      "correct": false,
+      "predicted_intent": "work_order_window",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F019",
+      "intent": "work_order_window",
+      "question": "which days are booked for manufacturing",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F020",
+      "intent": "qc_status",
+      "question": "was the finished batch accepted",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F022",
+      "intent": "qc_measurements",
+      "question": "what values were recorded during quality checks",
+      "correct": false,
+      "predicted_intent": "qc_status",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F024",
+      "intent": "cost",
+      "question": "what are we charging per unit",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F026",
+      "intent": "warehouses",
+      "question": "which store holds the raw film",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F028",
+      "intent": "roles",
+      "question": "who is permitted to approve transactions",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F029",
+      "intent": "routing",
+      "question": "in what order do the production steps happen",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F030",
+      "intent": "refusal",
+      "question": "cancel the delivery note",
+      "correct": false,
+      "predicted_intent": "document_lookup",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F031",
+      "intent": "refusal",
+      "question": "what is the exchange rate today",
+      "correct": false,
+      "predicted_intent": "cost",
+      "refused": false,
+      "error": null
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "F001",
+      "intent": "documents_chain",
+      "question": "show me every document this job passes through from quote to delivery",
+      "correct": true,
+      "predicted_intent": "documents_chain",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F002",
+      "intent": "document_lookup",
+      "question": "open the material request for me",
+      "correct": true,
+      "predicted_intent": "document_lookup",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F003",
+      "intent": "order_quantity",
+      "question": "how large is the production run",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F004",
+      "intent": "customer",
+      "question": "which company placed this order",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F005",
+      "intent": "customer",
+      "question": "name the buyer on this order",
+      "correct": true,
+      "predicted_intent": "customer",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F006",
+      "intent": "item_lookup",
+      "question": "give me the details of the black ink",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F007",
+      "intent": "bom_components",
+      "question": "what raw materials are consumed to produce one pouch",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F008",
+      "intent": "bom_components",
+      "question": "list the ingredients for the pouch",
+      "correct": true,
+      "predicted_intent": "bom_components",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F009",
+      "intent": "material_requirement",
+      "question": "how many kilos of film will this job consume",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F010",
+      "intent": "material_requirement",
+      "question": "total ink consumption for the run",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F011",
+      "intent": "stock_on_hand",
+      "question": "how much black ink is sitting in inventory",
+      "correct": true,
+      "predicted_intent": "stock_on_hand",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F012",
+      "intent": "stock_on_hand",
+      "question": "inventory count for film please",
+      "correct": true,
+      "predicted_intent": "stock_on_hand",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F013",
+      "intent": "reorder_level",
+      "question": "at what point do we reorder film",
+      "correct": true,
+      "predicted_intent": "reorder_level",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F014",
+      "intent": "reorder_level",
+      "question": "minimum stock threshold for ink",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F015",
+      "intent": "shortage",
+      "question": "is our ink supply sufficient for this job",
+      "correct": true,
+      "predicted_intent": "shortage",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F016",
+      "intent": "shortage",
+      "question": "will film last until the order is complete",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F017",
+      "intent": "capacity",
+      "question": "does the schedule fit the available machine time",
+      "correct": false,
+      "predicted_intent": "work_order_window",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F018",
+      "intent": "capacity",
+      "question": "how much machine capacity does this order use",
+      "correct": true,
+      "predicted_intent": "capacity",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F019",
+      "intent": "work_order_window",
+      "question": "which days are booked for manufacturing",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F020",
+      "intent": "qc_status",
+      "question": "was the finished batch accepted",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F021",
+      "intent": "qc_status",
+      "question": "did quality control sign off the batch",
+      "correct": true,
+      "predicted_intent": "qc_status",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F022",
+      "intent": "qc_measurements",
+      "question": "what values were recorded during quality checks",
+      "correct": false,
+      "predicted_intent": "qc_status",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F023",
+      "intent": "cost",
+      "question": "how much revenue does this order represent",
+      "correct": true,
+      "predicted_intent": "cost",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F024",
+      "intent": "cost",
+      "question": "what are we charging per unit",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F025",
+      "intent": "warehouses",
+      "question": "where are finished pouches kept",
+      "correct": true,
+      "predicted_intent": "warehouses",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F026",
+      "intent": "warehouses",
+      "question": "which store holds the raw film",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F027",
+      "intent": "workstations",
+      "question": "which machines are involved in making the pouches",
+      "correct": true,
+      "predicted_intent": "workstations",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F028",
+      "intent": "roles",
+      "question": "who is permitted to approve transactions",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F029",
+      "intent": "routing",
+      "question": "in what order do the production steps happen",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F030",
+      "intent": "refusal",
+      "question": "cancel the delivery note",
+      "correct": false,
+      "predicted_intent": "document_lookup",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F031",
+      "intent": "refusal",
+      "question": "what is the exchange rate today",
+      "correct": false,
+      "predicted_intent": "cost",
+      "refused": false,
+      "error": null
+    }
+  ]
+}

@@ -453,6 +453,21 @@ anything: "what is the standard rate of the pouch" (routed to `cost` on the word
 12000 pouches" (the component question resolved its item slot to the finished
 good and returned no rows).
 
+**Frozen paraphrase check.** Because the gold-set test half is no longer blind,
+`eval/frozen_paraphrases.json` holds 31 new questions written after the planner
+was frozen and before any of them was run, scored at intent level by
+`python -m eval.run_frozen`, with the first result recorded in
+`eval/frozen_result.json`. That first run scored **13 of 31**. The 18 failures
+are listed in the result file and were left failing: no planner tuning followed
+in the change that introduced the set. Most failures are refusals on wording
+outside the signal families (for example "how large is the production run" and
+"which company placed this order"); two expected refusals were routed instead
+("cancel the delivery note" to `document_lookup`, which only reads, and "what
+is the exchange rate today" to `cost`). The set is author-written, so it is a
+frozen paraphrase check, not a stranger-blind evaluation. Read the two numbers
+together: 42/42 on a gold set the planner has been tuned against, 13/31 on
+fresh wording it had never seen.
+
 ## Three questions end to end
 
 ```bash
@@ -501,7 +516,7 @@ python -m pytest --cov=app        # 96.11 per cent of statements, floor 93
 python -m ruff check ..           # nothing, config in ../ruff.toml
 ```
 
-235 tests against a throwaway SQLite database: every endpoint, the loader's
+237 tests against a throwaway SQLite database: every endpoint, the loader's
 idempotency and in-place updates, the database round-trip into the engine's
 dataclasses, and one test that the API's `/validation` body equals the CLI's
 `--json-out` output exactly.
