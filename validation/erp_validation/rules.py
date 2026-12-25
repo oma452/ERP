@@ -37,6 +37,8 @@ def rule(rule_id: str, title: str, section: str):
 
 
 def _fmt(value: float) -> str:
+    if value != value or value in (float("inf"), float("-inf")) or abs(value) > 1e15:
+        return f"{value:g}"
     if value == int(value):
         return f"{int(value):,}"
     return f"{value:,.4f}".rstrip("0").rstrip(".")
@@ -78,6 +80,14 @@ def seed_metadata(ctx: Context, findings: Findings) -> None:
         )
     if not ctx.seed.generated_for.strip():
         findings.error("SEED-002", "generated_for", "the seed does not say what it was generated for")
+    if ctx.seed.unknown_fields:
+        findings.warn(
+            "SEED-002",
+            "seed",
+            "the seed carries field(s) the schema does not understand, so they were ignored: "
+            + ", ".join(ctx.seed.unknown_fields)
+            + ". A misspelt key looks exactly like a deliberate omission",
+        )
 
 
 @rule("SEED-003", "document references are unique", "seed")
@@ -142,14 +152,35 @@ def ref_items(ctx: Context, findings: Findings) -> None:
                 f"{path} references item {code!r}, which is not in the item master "
                 f"({', '.join(sorted(ctx.items)) or 'empty'})",
             )
+    seen_codes = {}
     for index, code in enumerate([item.code for item in ctx.seed.items]):
         if not code:
             findings.error("REF-001", f"items[{index}].code", "item has no code")
+        elif code in seen_codes:
+            findings.error(
+                "REF-001",
+                code,
+                f"item code {code!r} is declared twice (items[{seen_codes[code]}] and items[{index}]); "
+                "the master is indexed by code, so one record silently overwrites the other",
+            )
+        else:
+            seen_codes[code] = index
 
 
 @rule("REF-002", "every referenced warehouse exists and suits its use", "referential")
 def ref_warehouses(ctx: Context, findings: Findings) -> None:
+    seen_names = {}
     for index, warehouse in enumerate(ctx.seed.warehouses):
+        if warehouse.name in seen_names:
+            findings.error(
+                "REF-002",
+                warehouse.name,
+                f"warehouse {warehouse.name!r} is declared twice "
+                f"(warehouses[{seen_names[warehouse.name]}] and warehouses[{index}]); "
+                "the master is indexed by name, so one record silently overwrites the other",
+            )
+        else:
+            seen_names[warehouse.name] = index
         if warehouse.type not in WAREHOUSE_TYPES:
             findings.error(
                 "REF-002",
@@ -188,6 +219,19 @@ def ref_warehouses(ctx: Context, findings: Findings) -> None:
 @rule("REF-003", "every referenced workstation exists", "referential")
 def ref_workstations(ctx: Context, findings: Findings) -> None:
     declared = ctx.seed.workstations
+    seen_stations = {}
+    for index, station in enumerate(declared):
+        key = station.name.strip().upper()
+        if key in seen_stations:
+            findings.error(
+                "REF-003",
+                station.name,
+                f"workstation {station.name!r} is declared twice "
+                f"(workstations[{seen_stations[key]}] and workstations[{index}]); "
+                "stations are looked up by name, so one record silently overwrites the other",
+            )
+        else:
+            seen_stations[key] = index
     known = {station.name.strip().upper() for station in declared}
     for operation in ctx.seed.routing.operations:
         if not known:
@@ -473,6 +517,17 @@ def qty_material_request(ctx: Context, findings: Findings) -> None:
 
 @rule("QTY-005", "stock on hand and reorder levels are reconciled against the requirement", "quantity")
 def qty_shortage(ctx: Context, findings: Findings) -> None:
+    for item in ctx.seed.items:
+        if item.on_hand is not None and item.on_hand < 0:
+            findings.error(
+                "QTY-005", item.code, f"opening stock is {_fmt(item.on_hand)} {item.uom}; stock cannot be negative"
+            )
+        if item.reorder_level is not None and item.reorder_level < 0:
+            findings.error(
+                "QTY-005",
+                item.code,
+                f"reorder level is {_fmt(item.reorder_level)} {item.uom}; a replenishment trigger cannot be negative",
+            )
     rows: List[ShortageRow] = []
     unknown: List[str] = []
     short: List[str] = []
@@ -555,6 +610,12 @@ def qty_delivery(ctx: Context, findings: Findings) -> None:
             "QTY-006",
             note.reference,
             f"delivery note ships {_fmt(note.quantity)} but the work order only produced {_fmt(ctx.work_order.quantity)}",
+        )
+    if ctx.quality.rejected_quantity is not None and ctx.quality.rejected_quantity < 0:
+        findings.error(
+            "QTY-006",
+            ctx.quality.reference,
+            f"rejected quantity is {_fmt(ctx.quality.rejected_quantity)}; inspection cannot reject a negative amount",
         )
     if ctx.quality.rejected_quantity:
         available = ctx.work_order.quantity - ctx.quality.rejected_quantity
@@ -754,6 +815,12 @@ def cap_route(ctx: Context, findings: Findings) -> None:
     if sequences != sorted(sequences):
         findings.warn("CAP-001", ctx.seed.routing.name, f"operations are not listed in sequence order: {sequences}")
     for operation in operations:
+        if operation.sequence <= 0:
+            findings.error(
+                "CAP-001",
+                operation.workstation,
+                f"operation sequence is {operation.sequence}; sequences start at 1",
+            )
         if operation.minutes_per_1000 <= 0:
             findings.error(
                 "CAP-001",
@@ -1198,7 +1265,22 @@ def date_working_days(ctx: Context, findings: Findings) -> None:
 
 @rule("COST-001", "the quoted rate is not below the standard rate", "commercial")
 def cost_margin(ctx: Context, findings: Findings) -> None:
+    if ctx.quotation.rate <= 0:
+        findings.error(
+            "COST-001",
+            ctx.quotation.reference,
+            f"quoted rate is {ctx.quotation.rate:g} {ctx.seed.company.currency}; "
+            "a quotation cannot be priced at zero or below",
+        )
     finished = ctx.finished_item
+    if finished is not None and finished.standard_rate is not None and finished.standard_rate <= 0:
+        findings.error(
+            "COST-001",
+            finished.code,
+            f"standard rate is {finished.standard_rate:g} {ctx.seed.company.currency}; "
+            "a standard rate cannot be zero or negative, so no margin can be judged against it",
+        )
+        return
     if finished is None or finished.standard_rate is None:
         findings.warn(
             "COST-001",

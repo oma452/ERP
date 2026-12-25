@@ -1,6 +1,8 @@
 """Planning endpoints: forecast, simulation, dashboard, validation findings."""
 from __future__ import annotations
 
+import pytest
+
 
 def test_forecast_endpoint_reports_both_methods(client):
     response = client.get("/forecast")
@@ -119,3 +121,23 @@ def test_dashboard_apply_rounds_recommended_levels_up(client):
     assert "Math.ceil(recommended[FILM])" in page
     assert "Math.ceil(recommended[INK])" in page
     assert 'id="film-reorder" min="0" max="2000" step="1"' in page
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        '{"demand_multiplier": Infinity}',
+        '{"demand_multiplier": NaN}',
+        '{"days": 1e999}',
+        '{"reorder_levels": {"RM-FLM-030": 1e999}}',
+        '{"unit_costs": {"RM-FLM-030": NaN}}',
+        '{"opening_stock": {"RM-FLM-030": -Infinity}}',
+        '{"order_quantities": {"RM-FLM-030": Infinity}}',
+    ],
+)
+def test_simulate_rejects_non_finite_parameters(client, payload):
+    """Infinity/NaN must be a 422 at the boundary, never a 500 or silent accept."""
+    response = client.post(
+        "/simulate", content=payload, headers={"content-type": "application/json"}
+    )
+    assert response.status_code == 422

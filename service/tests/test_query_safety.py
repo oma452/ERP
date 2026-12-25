@@ -264,3 +264,40 @@ def test_model_sql_cannot_read_a_comma_joined_table_outside_the_allowlist(seeded
     answer = service_module.ask("list the items", seeded_session, settings, engine="model", model_config=config)
     assert answer.refused is True
     assert "outside the allowed schema" in answer.reason
+
+
+@pytest.mark.parametrize(
+    "sql",
+    [
+        # a bare parenthesised table name is valid SQL, not a derived table;
+        # it must be checked against the allowlist like any other table
+        "SELECT sql FROM item, (sqlite_master)",
+        "SELECT x FROM item, (secret_table)",
+        "SELECT name FROM item JOIN (secret_table) ON 1 = 1",
+        "SELECT x FROM item, ((secret_table))",
+        "SELECT x FROM ((secret_table))",
+        "SELECT x FROM (secret_table)",
+        "SELECT x FROM item JOIN ((secret_table)) ON 1 = 1",
+        "SELECT x FROM (item, secret_table)",
+        "SELECT x FROM (SELECT x FROM item, secret_table) t",
+        "SELECT x FROM item JOIN warehouse ON 1 = 1, secret_table",
+    ],
+)
+def test_guard_sees_a_parenthesised_table(sql):
+    verdict = check(sql)
+    assert verdict.ok is False
+    assert "outside the allowed schema" in verdict.reason
+
+
+@pytest.mark.parametrize(
+    "sql",
+    [
+        "SELECT code FROM (item)",
+        "SELECT code FROM ((item))",
+        "SELECT code FROM item, (warehouse)",
+        "SELECT t.code FROM (SELECT code FROM item, warehouse) t",
+    ],
+)
+def test_guard_accepts_parenthesised_tables_inside_the_schema(sql):
+    verdict = check(sql)
+    assert verdict.ok is True

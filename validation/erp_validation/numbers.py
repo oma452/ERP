@@ -7,12 +7,15 @@ enough that the tail cannot survive.
 """
 from __future__ import annotations
 
-from typing import Any
+import math
+from typing import Any, Optional
 
 DECIMALS = 3
 
 
-def round_number(value: float, decimals: int = DECIMALS) -> float:
+def round_number(value: float, decimals: int = DECIMALS) -> Optional[float]:
+    if not math.isfinite(value):
+        return None  # Infinity/NaN are not JSON; a derived overflow reads as absent
     rounded = round(value, decimals)
     # -0.0 is legal JSON but reads as a defect; normalise it
     return 0.0 if rounded == 0 else rounded

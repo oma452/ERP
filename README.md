@@ -1,6 +1,6 @@
 # Shibl Factory ERP Demonstrator
 
-![tests](https://img.shields.io/badge/tests-501%20passing-brightgreen)
+![tests](https://img.shields.io/badge/tests-576%20passing-brightgreen)
 ![coverage](https://img.shields.io/badge/coverage-engine%2094%25%20%C2%B7%20API%2096%25-brightgreen)
 ![lint](https://img.shields.io/badge/lint-ruff%20clean-brightgreen)
 ![eval](https://img.shields.io/badge/eval-42%2F42%20gold%20%C2%B7%2017%2F31%20frozen%20v2-blue)
@@ -64,7 +64,7 @@ inventory values use labelled unit-cost assumptions - see Forecasting and simula
 | Validation | 33 rules over the seed: referential integrity, material requirement, capacity, unit conversion, quality gate, dates, commercial; every finding explains why it failed and the smallest change that would pass |
 | Forecasting | Daily film/ink demand derived from the seed, moving-average vs Holt backtested on held-out days, recommended reorder levels from lead-time demand plus safety stock |
 | Simulation | What-if inventory simulation (demand, reorder levels, opening stock, lead time) with stockout days, purchase orders and inventory value, plus a self-contained dashboard |
-| Benchmark | 100 single-fault corruptions of the seed across ten categories; 86.0% caught (69 with an error, 17 warning-only, 14 missed and analysed) |
+| Benchmark | 100 single-fault corruptions of the seed across ten categories; 88.0% caught (73 with an error, 15 warning-only, 12 missed and analysed) |
 | Import gate | Seed validated first and refused on errors with zero network calls; clean seeds pushed to ERPNext over REST, idempotently, with a dry-run mode |
 | API | The seed and every derived report served read-only over HTTP, plus plain-English questions answered with the SQL that ran |
 | Governance | Roles, cutover gates, and acceptance evidence |
@@ -82,7 +82,7 @@ combining ERP process design, documentation, and implementation-focused review.
 
 ```bash
 make install     # create .venv and install every dependency
-make test        # both suites: 248 engine tests, 253 API tests
+make test        # both suites: 302 engine tests, 274 API tests
 make lint        # ruff over the repository, config in ruff.toml
 make coverage    # both suites, coverage floors enforced
 make eval        # query harness on the gold set (test half no longer blind), 85 per cent gate
@@ -92,9 +92,9 @@ make run         # the API on http://127.0.0.1:8000, SQLite, seed loaded
 ```
 
 Measured on 2026-12-25 on Python 3.12.3: `make install`
-completes, 501 tests pass (248 engine, 253 API), `ruff check .` reports nothing, coverage is 94 per
-cent on the engine (94.21 measured, floor 92) and 96 per cent on the API
-(96.11 measured, floor 93), the gold-set eval is 42 of 42 on its test half (after paraphrase broadening; no longer a blind figure, see `service/README.md`). A frozen paraphrase set written afterwards scored 13 of 31 at intent level on its first run; after a general planner broadening driven by a separate development set (40 of 40, tuned, not evidence), that frozen v1 set re-runs at 22 of 31 and a fresh frozen v2 set, written after the broadening was frozen and run once, scores 17 of 31. Both frozen sets are author-written, not stranger-blind. The fault-injection benchmark catches 86 of 100 injected faults, and the demo
+completes, 576 tests pass (302 engine, 274 API), `ruff check .` reports nothing, coverage is 94 per
+cent on the engine (94.27 measured, floor 92) and 96 per cent on the API
+(96.23 measured, floor 93), the gold-set eval is 42 of 42 on its test half (after paraphrase broadening; no longer a blind figure, see `service/README.md`). A frozen paraphrase set written afterwards scored 13 of 31 at intent level on its first run; after a general planner broadening driven by a separate development set (40 of 40, tuned, not evidence), that frozen v1 set re-runs at 22 of 31 and a fresh frozen v2 set, written after the broadening was frozen and run once, scores 17 of 31. Both frozen sets are author-written, not stranger-blind. The fault-injection benchmark catches 88 of 100 injected faults, and the demo
 seed exits 0.
 
 `docker compose up` is the container path (Postgres + API, bound to localhost).
@@ -167,15 +167,15 @@ full engine on each, and records what fired. Measured result:
 | capacity-overload | 10 | 8 | 1 | 1 | 90.0% |
 | qc-evidence | 10 | 9 | 0 | 1 | 90.0% |
 | missing-fields-and-metadata | 10 | 8 | 2 | 0 | 100.0% |
-| duplicate-identifiers | 10 | 8 | 0 | 2 | 80.0% |
-| commercial-sanity | 10 | 0 | 6 | 4 | 60.0% |
-| **Total** | **100** | **69** | **17** | **14** | **86.0%** |
+| duplicate-identifiers | 10 | 10 | 0 | 0 | 100.0% |
+| commercial-sanity | 10 | 2 | 4 | 4 | 60.0% |
+| **Total** | **100** | **73** | **15** | **12** | **88.0%** |
 
 The catalogue deliberately includes faults this engine has no rule for: a
 reorder level too low for the forecast but above one order's draw, opening
 stock inflated by a misplaced zero, a BOM line that understates the recipe, a
-unit relabelled from kilograms to grams or tonnes, duplicate warehouse and
-workstation master records, a ten-times price typo. Those 14 misses are
+unit relabelled from kilograms to grams or tonnes, a ten-times price typo.
+Those 12 misses are
 listed with an honest analysis of each in
 [docs/FAULT_INJECTION_BENCHMARK.md](docs/FAULT_INJECTION_BENCHMARK.md). The
 pattern: strong on internal consistency, blind to plausible-looking values
@@ -219,7 +219,7 @@ assumptions are documented in `validation/erp_validation/erpnext_import.py`.
    `cd validation && python -m erp_validation.cli --seed fixtures/factory_seed.json`
    fails on the pre-correction seed, and every finding carries a `Why:` and a
    `Fix:` line.
-2. **Explain** (20 seconds): `make benchmark` - 100 corrupted seeds, 86.0%
+2. **Explain** (20 seconds): `make benchmark` - 100 corrupted seeds, 88.0%
    caught, misses analysed in `docs/FAULT_INJECTION_BENCHMARK.md`. This is the
    proof the validation is measured, not asserted.
 3. **Forecast** (30 seconds): `cd validation && python -m erp_validation.cli --forecast`
@@ -275,7 +275,7 @@ docker-compose.yml        Postgres + API for local demonstration
 | Query accuracy | 42/42 gold-set test half after paraphrase broadening (not blind); frozen paraphrases v1 13/31 first run (22/31 re-run after generalisation), frozen v2 17/31 run once, failures listed; dev set 40/40 tuned, not evidence | `make eval`, `service/README.md` |
 | Forecast backtest | Moving average beats Holt on both materials (film MAE 12.882 vs 14.993 kg) | `GET /forecast`, `--forecast` |
 | What-if simulation | Current levels: 12 stockout days per material in 90; recommended levels: 0 | `POST /simulate`, `/dashboard` |
-| Fault-injection benchmark | 86.0% of 100 injected faults caught (69 error, 17 warning-only, 14 missed and analysed) | `make benchmark`, `docs/FAULT_INJECTION_BENCHMARK.md` |
+| Fault-injection benchmark | 88.0% of 100 injected faults caught (73 error, 15 warning-only, 12 missed and analysed) | `make benchmark`, `docs/FAULT_INJECTION_BENCHMARK.md` |
 | ERPNext import gate | Refuses invalid seeds with zero network calls; dry-run and mocked-HTTP tests pass; **not verified against a live ERPNext** | `--import-erpnext [--dry-run]` |
 | Container path | Image built and smoke-tested in CI; Postgres not yet exercised end to end | `.github/workflows/api.yml` |
 | Live ERPNext configuration | Out of scope | No environment integration |

@@ -18,12 +18,6 @@ _TABLE_REF = re.compile(
     r"\b(?:from|join)\s+([a-zA-Z_][a-zA-Z0-9_]*)", re.IGNORECASE
 )
 _WORD = re.compile(r"[a-zA-Z_][a-zA-Z0-9_]*")
-#: the body of a FROM clause, so an old-style comma join cannot hide a table
-_FROM_CLAUSE = re.compile(
-    r"\bfrom\b(.*?)(?=\bwhere\b|\bgroup\b|\border\b|\bhaving\b|\blimit\b|\bunion\b|\bjoin\b"
-    r"|\bexcept\b|\bintersect\b|$)",
-    re.IGNORECASE | re.DOTALL,
-)
 _CLAUSE_WORDS = frozenset({"select", "lateral", "unnest", "values", "only", "distinct"})
 #: the only functions a statement may call; anything else (pg_sleep,
 #: load_extension, ...) is refused rather than trusted to be harmless
@@ -38,19 +32,84 @@ _NOT_FUNCTIONS = frozenset(
 )
 
 
+def _split_top_level(clause: str):
+    """Split on commas that are not nested inside parentheses."""
+    parts, depth, current = [], 0, []
+    for char in clause:
+        if char == "(":
+            depth += 1
+        elif char == ")":
+            depth = max(0, depth - 1)
+        if char == "," and depth == 0:
+            parts.append("".join(current))
+            current = []
+        else:
+            current.append(char)
+    parts.append("".join(current))
+    return parts
+
+
+def _balanced(text: str):
+    """(inside, rest) for text starting with '('; rest is what follows the match."""
+    depth = 0
+    for index, char in enumerate(text):
+        if char == "(":
+            depth += 1
+        elif char == ")":
+            depth -= 1
+            if depth == 0:
+                return text[1:index], text[index + 1 :]
+    return text[1:], ""
+
+
+def _clause_tables(clause: str, found: set) -> None:
+    """Collect table names from one FROM region, comma joins included.
+
+    A parenthesised part is not automatically a derived table: SQLite and
+    Postgres both accept a bare parenthesised table name, ``FROM item,
+    (secret_table)``, so the parentheses are unwrapped and the name inside
+    is checked like any other. Only a parenthesised SELECT is a derived
+    table, and its inner FROM clauses are scanned recursively.
+    """
+    for part in _split_top_level(clause):
+        part = part.strip()
+        while part.startswith("("):
+            inner, _rest = _balanced(part)
+            if inner.lstrip().lower().startswith("select"):
+                found.update(_tables(inner))
+            else:
+                _clause_tables(inner, found)
+            part = ""
+        if not part:
+            continue
+        match = _WORD.match(part)
+        if match and match.group(0).lower() not in _CLAUSE_WORDS:
+            found.add(match.group(0).lower())
+
+
+#: FROM/JOIN followed by a parenthesised name: ``JOIN (secret_table) ON ...``
+_PAREN_TABLE_REF = re.compile(
+    r"\b(?:from|join)\s*\(+\s*([a-zA-Z_][a-zA-Z0-9_]*)", re.IGNORECASE
+)
+#: the whole FROM region, JOINs included, so a comma after a JOIN condition
+#: (``FROM item JOIN warehouse ON 1=1, secret_table``) cannot hide a table
+_FROM_REGION = re.compile(
+    r"\bfrom\b(.*?)(?=\bwhere\b|\bgroup\b|\border\b|\bhaving\b|\blimit\b|\bunion\b"
+    r"|\bexcept\b|\bintersect\b|$)",
+    re.IGNORECASE | re.DOTALL,
+)
+
+
 def _tables(sql: str) -> frozenset:
     """Every table the statement reads, including comma-joined and subquery ones."""
     found = {match.group(1).lower() for match in _TABLE_REF.finditer(sql)}
-    for clause in _FROM_CLAUSE.findall(sql):
-        if clause.strip().startswith("("):
-            continue  # a derived table; the FROM clauses inside it are scanned on their own
-        for part in clause.split(","):
-            part = part.strip()
-            if not part or part.startswith("("):
-                continue  # a derived table; its own FROM is scanned separately
-            match = _WORD.match(part)
-            if match and match.group(0).lower() not in _CLAUSE_WORDS:
-                found.add(match.group(0).lower())
+    found.update(
+        match.group(1).lower()
+        for match in _PAREN_TABLE_REF.finditer(sql)
+        if match.group(1).lower() not in _CLAUSE_WORDS
+    )
+    for region in _FROM_REGION.findall(sql):
+        _clause_tables(region, found)
     return frozenset(found)
 
 

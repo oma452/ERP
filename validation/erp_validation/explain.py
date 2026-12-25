@@ -31,6 +31,8 @@ _TITLES: Dict[str, str] = {rule.id: rule.title for rule in RULES}
 
 
 def _fmt(value: float) -> str:
+    if value != value or value in (float("inf"), float("-inf")) or abs(value) > 1e15:
+        return f"{value:g}"
     if value == int(value):
         return f"{int(value):,}"
     return f"{value:,.4f}".rstrip("0").rstrip(".")
@@ -174,6 +176,17 @@ def _explain_capacity(context: Context, finding: Finding) -> Optional[Tuple[str,
         )
     bottleneck = capacity.bottleneck or "the busiest station"
     daily, _declared = station_capacity(context, bottleneck)
+    if not math.isfinite(capacity.required_days) or capacity.required_days > 3650:
+        # an absurd load (tiny declared capacity, huge quantity) has no
+        # meaningful calendar date; say so instead of walking millennia
+        return (
+            f"Building {_fmt(capacity.production_quantity)} units loads {bottleneck} with "
+            f"{_fmt(capacity.bottleneck_minutes)} minutes, which at {_fmt(daily)} productive "
+            f"minutes per day is not a schedulable amount of work in any window like "
+            f"{work.planned_start} to {work.planned_end}.",
+            "Check the order quantity, the routing run times and the declared station "
+            "capacity for a keying error before extending the window.",
+        )
     needed_days = math.ceil(capacity.required_days - 1e-9)
     extra = needed_days - capacity.working_days
     new_end = _end_date_for_working_days(context, needed_days)

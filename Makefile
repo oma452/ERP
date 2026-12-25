@@ -20,8 +20,8 @@ PY := $(abspath $(VENV))/bin/python
 VALIDATION := validation
 SERVICE := service
 
-# Measured on 2026-12-25: engine 94.21%, API 96.11%. The floors (92/93) sit
-# 2.2 and 3.1 points under, so a real regression fails the build and ordinary
+# Measured on 2026-12-25: engine 94.27%, API 96.23%. The floors (92/93) sit
+# 2.3 and 3.2 points under, so a real regression fails the build and ordinary
 # refactoring does not.
 VALIDATION_FLOOR ?= 92
 SERVICE_FLOOR ?= 93
