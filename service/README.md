@@ -397,9 +397,9 @@ Real output, 25 December 2026:
 
 ```text
 split         n  correct   accuracy    p50 ms    p95 ms
-train        42       42     100.0%       4.2       5.7
-test         42       42     100.0%       4.2       5.6
-overall      84       84     100.0%       4.2       5.7
+train        42       42     100.0%       4.1       5.1
+test         42       42     100.0%       4.1       4.8
+overall      84       84     100.0%       4.1       5.0
 ```
 
 The held-out score was 36/42 before three bug fixes, 39/42 after them, and is
@@ -413,7 +413,9 @@ not in the gold set plus near-miss refusals, but a blind number still needs a
 fresh set written by someone who has not read the planner.
 
 Latency is one run, measured around `ask()` against an in-memory SQLite
-database, and it moves by a few tenths of a millisecond between runs.
+database. It varies by machine and between runs, and an earlier recorded run
+on a loaded machine reached a p95 above 22 ms, so read it as an order of
+magnitude, not a guarantee. The table above matches `eval/last_run.json`.
 
 | Intent | Train | Held out |
 | --- | --- | --- |
