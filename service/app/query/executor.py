@@ -60,6 +60,13 @@ class _Authorizer:
     def __call__(self, action, arg1, arg2, _db_name, _trigger):
         if action == sqlite3.SQLITE_SELECT:
             return sqlite3.SQLITE_OK
+        if action in (sqlite3.SQLITE_TRANSACTION, sqlite3.SQLITE_SAVEPOINT):
+            # transaction control alone reads and writes nothing; every
+            # actual write inside it is denied on its own action below.
+            # Older SQLite/Python combinations report BEGIN to the
+            # authorizer even for a plain SELECT (CI on Python 3.10),
+            # so denying it breaks legitimate queries, not attacks.
+            return sqlite3.SQLITE_OK
         if action == sqlite3.SQLITE_FUNCTION:
             # "like" is how SQLite reports the LIKE operator to the
             # authorizer; it is not a callable the guard needs to allow
