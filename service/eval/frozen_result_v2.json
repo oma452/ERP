@@ -1,0 +1,417 @@
+{
+  "method": "Questions written after the planner generalisation was frozen and before any of them was run, with wording different from the frozen v1 set and from the development set the planner was tuned against. Run once; no planner tuning after seeing the result in the PR that introduces this set. Author-written, so this is a frozen paraphrase check, not a stranger-blind evaluation.",
+  "scoring": "Intent-level: a question is correct when the answering intent matches the expected intent, or when an expected refusal is refused without an execution error. Answer values are not scored in this set.",
+  "authored": "2026-12-25",
+  "n": 31,
+  "correct": 17,
+  "accuracy": 0.5484,
+  "failures": [
+    {
+      "id": "F2-001",
+      "intent": "documents_chain",
+      "question": "how does this job move from quotation through to delivery",
+      "correct": false,
+      "predicted_intent": "document_lookup",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F2-004",
+      "intent": "customer",
+      "question": "which business are we making these pouches for",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F2-005",
+      "intent": "customer",
+      "question": "in which area does the client operate",
+      "correct": false,
+      "predicted_intent": "cost",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F2-007",
+      "intent": "bom_components",
+      "question": "what does one batch of pouches consist of",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F2-010",
+      "intent": "material_requirement",
+      "question": "how many kilograms of ink does the whole job require",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F2-011",
+      "intent": "stock_on_hand",
+      "question": "how much black ink remains in the warehouse",
+      "correct": false,
+      "predicted_intent": "warehouses",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F2-017",
+      "intent": "capacity",
+      "question": "will the printing and conversion stations finish within the planned days",
+      "correct": false,
+      "predicted_intent": "workstations",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F2-018",
+      "intent": "capacity",
+      "question": "can the plant produce twelve thousand pouches within three days",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F2-019",
+      "intent": "work_order_window",
+      "question": "on what date does manufacturing begin",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F2-020",
+      "intent": "qc_status",
+      "question": "has the batch been signed off",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F2-023",
+      "intent": "cost",
+      "question": "what will the customer pay in total",
+      "correct": false,
+      "predicted_intent": "customer",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F2-024",
+      "intent": "cost",
+      "question": "per pouch selling amount on the quote",
+      "correct": false,
+      "predicted_intent": "document_lookup",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F2-025",
+      "intent": "warehouses",
+      "question": "in which building area is raw material held",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F2-029",
+      "intent": "routing",
+      "question": "list each production stage in order",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "F2-001",
+      "intent": "documents_chain",
+      "question": "how does this job move from quotation through to delivery",
+      "correct": false,
+      "predicted_intent": "document_lookup",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F2-002",
+      "intent": "document_lookup",
+      "question": "let me see the material request document",
+      "correct": true,
+      "predicted_intent": "document_lookup",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F2-003",
+      "intent": "order_quantity",
+      "question": "how many pouches does the customer want",
+      "correct": true,
+      "predicted_intent": "order_quantity",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F2-004",
+      "intent": "customer",
+      "question": "which business are we making these pouches for",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F2-005",
+      "intent": "customer",
+      "question": "in which area does the client operate",
+      "correct": false,
+      "predicted_intent": "cost",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F2-006",
+      "intent": "item_lookup",
+      "question": "what are the details of the black ink item",
+      "correct": true,
+      "predicted_intent": "item_lookup",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F2-007",
+      "intent": "bom_components",
+      "question": "what does one batch of pouches consist of",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F2-008",
+      "intent": "bom_components",
+      "question": "name everything that goes into the pouch recipe",
+      "correct": true,
+      "predicted_intent": "bom_components",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F2-009",
+      "intent": "material_requirement",
+      "question": "how much film should we issue for this order",
+      "correct": true,
+      "predicted_intent": "material_requirement",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F2-010",
+      "intent": "material_requirement",
+      "question": "how many kilograms of ink does the whole job require",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F2-011",
+      "intent": "stock_on_hand",
+      "question": "how much black ink remains in the warehouse",
+      "correct": false,
+      "predicted_intent": "warehouses",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F2-012",
+      "intent": "stock_on_hand",
+      "question": "film inventory at the moment",
+      "correct": true,
+      "predicted_intent": "stock_on_hand",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F2-013",
+      "intent": "reorder_level",
+      "question": "film reorder point, please",
+      "correct": true,
+      "predicted_intent": "reorder_level",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F2-014",
+      "intent": "reorder_level",
+      "question": "at what point is ink reordered",
+      "correct": true,
+      "predicted_intent": "reorder_level",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F2-015",
+      "intent": "shortage",
+      "question": "do we have sufficient film for this order",
+      "correct": true,
+      "predicted_intent": "shortage",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F2-016",
+      "intent": "shortage",
+      "question": "are we short of ink for the planned run",
+      "correct": true,
+      "predicted_intent": "shortage",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F2-017",
+      "intent": "capacity",
+      "question": "will the printing and conversion stations finish within the planned days",
+      "correct": false,
+      "predicted_intent": "workstations",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F2-018",
+      "intent": "capacity",
+      "question": "can the plant produce twelve thousand pouches within three days",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F2-019",
+      "intent": "work_order_window",
+      "question": "on what date does manufacturing begin",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F2-020",
+      "intent": "qc_status",
+      "question": "has the batch been signed off",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F2-021",
+      "intent": "qc_status",
+      "question": "how many pouches failed the quality check",
+      "correct": true,
+      "predicted_intent": "qc_status",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F2-022",
+      "intent": "qc_measurements",
+      "question": "what was the measured seal value",
+      "correct": true,
+      "predicted_intent": "qc_measurements",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F2-023",
+      "intent": "cost",
+      "question": "what will the customer pay in total",
+      "correct": false,
+      "predicted_intent": "customer",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F2-024",
+      "intent": "cost",
+      "question": "per pouch selling amount on the quote",
+      "correct": false,
+      "predicted_intent": "document_lookup",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F2-025",
+      "intent": "warehouses",
+      "question": "in which building area is raw material held",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F2-026",
+      "intent": "warehouses",
+      "question": "list all storage areas in the plant",
+      "correct": true,
+      "predicted_intent": "warehouses",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F2-027",
+      "intent": "workstations",
+      "question": "what machinery is used to print and convert",
+      "correct": true,
+      "predicted_intent": "workstations",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F2-028",
+      "intent": "roles",
+      "question": "which positions exist in the control model",
+      "correct": true,
+      "predicted_intent": "roles",
+      "refused": false,
+      "error": null
+    },
+    {
+      "id": "F2-029",
+      "intent": "routing",
+      "question": "list each production stage in order",
+      "correct": false,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F2-030",
+      "intent": "refusal",
+      "question": "remove the delivery note from the system",
+      "correct": true,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    },
+    {
+      "id": "F2-031",
+      "intent": "refusal",
+      "question": "send the invoice to the customer by email",
+      "correct": true,
+      "predicted_intent": "refused",
+      "refused": true,
+      "error": null
+    }
+  ]
+}

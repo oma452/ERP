@@ -453,7 +453,7 @@ anything: "what is the standard rate of the pouch" (routed to `cost` on the word
 12000 pouches" (the component question resolved its item slot to the finished
 good and returned no rows).
 
-**Frozen paraphrase check.** Because the gold-set test half is no longer blind,
+**Frozen paraphrase checks.** Because the gold-set test half is no longer blind,
 `eval/frozen_paraphrases.json` holds 31 new questions written after the planner
 was frozen and before any of them was run, scored at intent level by
 `python -m eval.run_frozen`, with the first result recorded in
@@ -463,10 +463,32 @@ in the change that introduced the set. Most failures are refusals on wording
 outside the signal families (for example "how large is the production run" and
 "which company placed this order"); two expected refusals were routed instead
 ("cancel the delivery note" to `document_lookup`, which only reads, and "what
-is the exchange rate today" to `cost`). The set is author-written, so it is a
-frozen paraphrase check, not a stranger-blind evaluation. Read the two numbers
-together: 42/42 on a gold set the planner has been tuned against, 13/31 on
-fresh wording it had never seen.
+is the exchange rate today" to `cost`).
+
+The planner was then broadened generally - wider verb and synonym families per
+intent, plus wider write/outbound/unrelated refusal families - driven only by a
+separate development set (`eval/dev_paraphrases.json`, 40 questions, labelled
+development) and the gold training half, not by the frozen v1 questions:
+multi-word additions were checked against the frozen v1 wording and any exact
+phrase matches were removed, leaving only single generic verbs and nouns in
+common. The development score is **40 of 40**, which is a tuned score and not
+evidence of anything. Re-running frozen v1 after that broadening (with
+`--out`, so the recorded first result is not overwritten) scores **22 of 31**;
+that re-run is not frozen evidence either, because the set had been seen. So a
+fresh frozen v2 set (`eval/frozen_paraphrases_v2.json`, 31 questions including
+two refusals, wording different from both v1 and the development set) was
+written after the broadening was frozen, run once with
+`python -m eval.run_frozen --set v2`, and scored **17 of 31**, recorded in
+`eval/frozen_result_v2.json` with its 14 failures listed and left failing: no
+planner tuning followed that run. Failures include wording the families still
+do not cover ("has the batch been signed off", "what does one batch of pouches
+consist of") and substring traps ("in which area does the client operate"
+routes to `cost` on the "rate" inside "operate"). Both frozen sets are
+author-written, so these are frozen paraphrase checks, not stranger-blind
+evaluations. Read the numbers together: 42/42 on a gold set the planner has
+been tuned against, 40/40 on a development set it was tuned against, 13/31
+then 22/31 on frozen v1, and 17/31 on fresh frozen v2 wording it had never
+seen.
 
 ## Three questions end to end
 
@@ -516,7 +538,7 @@ python -m pytest --cov=app        # 96.11 per cent of statements, floor 93
 python -m ruff check ..           # nothing, config in ../ruff.toml
 ```
 
-237 tests against a throwaway SQLite database: every endpoint, the loader's
+253 tests against a throwaway SQLite database: every endpoint, the loader's
 idempotency and in-place updates, the database round-trip into the engine's
 dataclasses, and one test that the API's `/validation` body equals the CLI's
 `--json-out` output exactly.

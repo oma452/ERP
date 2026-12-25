@@ -1,9 +1,9 @@
 # Shibl Factory ERP Demonstrator
 
-![tests](https://img.shields.io/badge/tests-485%20passing-brightgreen)
+![tests](https://img.shields.io/badge/tests-501%20passing-brightgreen)
 ![coverage](https://img.shields.io/badge/coverage-engine%2094%25%20%C2%B7%20API%2096%25-brightgreen)
 ![lint](https://img.shields.io/badge/lint-ruff%20clean-brightgreen)
-![eval](https://img.shields.io/badge/eval-42%2F42%20gold%20set-blue)
+![eval](https://img.shields.io/badge/eval-42%2F42%20gold%20%C2%B7%2017%2F31%20frozen%20v2-blue)
 ![python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue)
 
 A **synthetic-data-only** reference project for demonstrating a packaging-factory
@@ -82,7 +82,7 @@ combining ERP process design, documentation, and implementation-focused review.
 
 ```bash
 make install     # create .venv and install every dependency
-make test        # both suites: 248 engine tests, 237 API tests
+make test        # both suites: 248 engine tests, 253 API tests
 make lint        # ruff over the repository, config in ruff.toml
 make coverage    # both suites, coverage floors enforced
 make eval        # query harness on the gold set (test half no longer blind), 85 per cent gate
@@ -91,11 +91,10 @@ make benchmark   # fault-injection benchmark, writes docs/FAULT_INJECTION_BENCHM
 make run         # the API on http://127.0.0.1:8000, SQLite, seed loaded
 ```
 
-Measured on 2026-12-24 on Python 3.12.3 from a clean checkout: `make install`
-completes, 485 tests pass, `ruff check .` reports nothing, coverage is 94 per
+Measured on 2026-12-25 on Python 3.12.3: `make install`
+completes, 501 tests pass (248 engine, 253 API), `ruff check .` reports nothing, coverage is 94 per
 cent on the engine (94.21 measured, floor 92) and 96 per cent on the API
-(96.11 measured, floor 93), the gold-set eval is 42 of 42 on its test half (after paraphrase broadening; no longer a blind figure, see `service/README.md`), and a frozen paraphrase set written afterwards scores 13 of 31 at intent level,
-the fault-injection benchmark catches 86 of 100 injected faults, and the demo
+(96.11 measured, floor 93), the gold-set eval is 42 of 42 on its test half (after paraphrase broadening; no longer a blind figure, see `service/README.md`). A frozen paraphrase set written afterwards scored 13 of 31 at intent level on its first run; after a general planner broadening driven by a separate development set (40 of 40, tuned, not evidence), that frozen v1 set re-runs at 22 of 31 and a fresh frozen v2 set, written after the broadening was frozen and run once, scores 17 of 31. Both frozen sets are author-written, not stranger-blind. The fault-injection benchmark catches 86 of 100 injected faults, and the demo
 seed exits 0.
 
 `docker compose up` is the container path (Postgres + API, bound to localhost).
@@ -273,7 +272,7 @@ docker-compose.yml        Postgres + API for local demonstration
 | Master-data example | Ready | `demo/factory_seed.json` |
 | Seed validation | 33 rules, 0 errors, 0 warnings | `make validate`, `validation/` |
 | API | Read-only, seed loaded on start | `make run`, `service/` |
-| Query accuracy | 42/42 gold-set test half after paraphrase broadening (not blind); frozen paraphrases 13/31 intent-level, failures listed | `make eval`, `service/README.md` |
+| Query accuracy | 42/42 gold-set test half after paraphrase broadening (not blind); frozen paraphrases v1 13/31 first run (22/31 re-run after generalisation), frozen v2 17/31 run once, failures listed; dev set 40/40 tuned, not evidence | `make eval`, `service/README.md` |
 | Forecast backtest | Moving average beats Holt on both materials (film MAE 12.882 vs 14.993 kg) | `GET /forecast`, `--forecast` |
 | What-if simulation | Current levels: 12 stockout days per material in 90; recommended levels: 0 | `POST /simulate`, `/dashboard` |
 | Fault-injection benchmark | 86.0% of 100 injected faults caught (69 error, 17 warning-only, 14 missed and analysed) | `make benchmark`, `docs/FAULT_INJECTION_BENCHMARK.md` |
