@@ -146,7 +146,11 @@ def execute(plan: Plan, session: Session, max_rows: int = 100, timeout_ms: int =
         return result
     finally:
         if raw is not None:
-            raw.set_authorizer(None)
+            # set_authorizer(None) does not clear the callback on
+            # Python 3.10 (verified: reads stay denied afterwards, which
+            # is what broke CI there); a permissive callback is the
+            # portable way to lift the restriction
+            raw.set_authorizer(lambda *_args: sqlite3.SQLITE_OK)
         if dialect == "sqlite":
             try:
                 connection.exec_driver_sql("PRAGMA query_only = OFF")
