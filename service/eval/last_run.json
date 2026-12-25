@@ -1,32 +1,32 @@
 {
   "overall": {
     "n": 84,
-    "correct": 81,
-    "accuracy": 0.9643,
-    "p50_ms": 2.258,
-    "p95_ms": 2.66
+    "correct": 84,
+    "accuracy": 1.0,
+    "p50_ms": 4.748,
+    "p95_ms": 22.442
   },
   "train": {
     "n": 42,
     "correct": 42,
     "accuracy": 1.0,
-    "p50_ms": 2.257,
-    "p95_ms": 2.668
+    "p50_ms": 4.704,
+    "p95_ms": 22.234
   },
   "test": {
     "n": 42,
-    "correct": 39,
-    "accuracy": 0.9286,
-    "p50_ms": 2.258,
-    "p95_ms": 2.527
+    "correct": 42,
+    "accuracy": 1.0,
+    "p50_ms": 4.771,
+    "p95_ms": 22.191
   },
   "by_intent": [
     {
       "n": 2,
       "correct": 2,
       "accuracy": 1.0,
-      "p50_ms": 2.322,
-      "p95_ms": 2.334,
+      "p50_ms": 21.451,
+      "p95_ms": 26.658,
       "intent": "bom_components",
       "split": "train"
     },
@@ -34,8 +34,8 @@
       "n": 2,
       "correct": 2,
       "accuracy": 1.0,
-      "p50_ms": 2.276,
-      "p95_ms": 2.279,
+      "p50_ms": 10.284,
+      "p95_ms": 11.378,
       "intent": "bom_components",
       "split": "test"
     },
@@ -43,8 +43,8 @@
       "n": 2,
       "correct": 2,
       "accuracy": 1.0,
-      "p50_ms": 2.46,
-      "p95_ms": 2.58,
+      "p50_ms": 14.189,
+      "p95_ms": 23.004,
       "intent": "capacity",
       "split": "train"
     },
@@ -52,8 +52,8 @@
       "n": 2,
       "correct": 2,
       "accuracy": 1.0,
-      "p50_ms": 2.374,
-      "p95_ms": 2.404,
+      "p50_ms": 6.733,
+      "p95_ms": 8.983,
       "intent": "capacity",
       "split": "test"
     },
@@ -61,8 +61,8 @@
       "n": 2,
       "correct": 2,
       "accuracy": 1.0,
-      "p50_ms": 2.26,
-      "p95_ms": 2.282,
+      "p50_ms": 4.112,
+      "p95_ms": 4.195,
       "intent": "cost",
       "split": "train"
     },
@@ -70,8 +70,8 @@
       "n": 2,
       "correct": 2,
       "accuracy": 1.0,
-      "p50_ms": 2.302,
-      "p95_ms": 2.342,
+      "p50_ms": 4.415,
+      "p95_ms": 4.621,
       "intent": "cost",
       "split": "test"
     },
@@ -79,8 +79,8 @@
       "n": 2,
       "correct": 2,
       "accuracy": 1.0,
-      "p50_ms": 2.225,
-      "p95_ms": 2.231,
+      "p50_ms": 11.647,
+      "p95_ms": 15.547,
       "intent": "customer",
       "split": "train"
     },
@@ -88,8 +88,8 @@
       "n": 2,
       "correct": 2,
       "accuracy": 1.0,
-      "p50_ms": 2.226,
-      "p95_ms": 2.255,
+      "p50_ms": 11.574,
+      "p95_ms": 12.036,
       "intent": "customer",
       "split": "test"
     },
@@ -97,8 +97,8 @@
       "n": 2,
       "correct": 2,
       "accuracy": 1.0,
-      "p50_ms": 2.581,
-      "p95_ms": 2.662,
+      "p50_ms": 7.261,
+      "p95_ms": 9.394,
       "intent": "document_lookup",
       "split": "train"
     },
@@ -106,8 +106,8 @@
       "n": 2,
       "correct": 2,
       "accuracy": 1.0,
-      "p50_ms": 2.493,
-      "p95_ms": 2.527,
+      "p50_ms": 8.972,
+      "p95_ms": 12.639,
       "intent": "document_lookup",
       "split": "test"
     },
@@ -115,8 +115,8 @@
       "n": 2,
       "correct": 2,
       "accuracy": 1.0,
-      "p50_ms": 5.16,
-      "p95_ms": 7.609,
+      "p50_ms": 10.23,
+      "p95_ms": 15.337,
       "intent": "documents_chain",
       "split": "train"
     },
@@ -124,8 +124,8 @@
       "n": 2,
       "correct": 2,
       "accuracy": 1.0,
-      "p50_ms": 2.543,
-      "p95_ms": 2.68,
+      "p50_ms": 4.726,
+      "p95_ms": 5.039,
       "intent": "documents_chain",
       "split": "test"
     },
@@ -133,8 +133,8 @@
       "n": 2,
       "correct": 2,
       "accuracy": 1.0,
-      "p50_ms": 2.36,
-      "p95_ms": 2.398,
+      "p50_ms": 9.804,
+      "p95_ms": 12.173,
       "intent": "item_lookup",
       "split": "train"
     },
@@ -142,8 +142,8 @@
       "n": 2,
       "correct": 2,
       "accuracy": 1.0,
-      "p50_ms": 2.863,
-      "p95_ms": 3.351,
+      "p50_ms": 14.02,
+      "p95_ms": 21.542,
       "intent": "item_lookup",
       "split": "test"
     },
@@ -151,8 +151,8 @@
       "n": 2,
       "correct": 2,
       "accuracy": 1.0,
-      "p50_ms": 2.347,
-      "p95_ms": 2.367,
+      "p50_ms": 7.701,
+      "p95_ms": 9.391,
       "intent": "material_requirement",
       "split": "train"
     },
@@ -160,8 +160,8 @@
       "n": 2,
       "correct": 2,
       "accuracy": 1.0,
-      "p50_ms": 2.289,
-      "p95_ms": 2.292,
+      "p50_ms": 11.548,
+      "p95_ms": 12.981,
       "intent": "material_requirement",
       "split": "test"
     },
@@ -169,8 +169,8 @@
       "n": 2,
       "correct": 2,
       "accuracy": 1.0,
-      "p50_ms": 2.209,
-      "p95_ms": 2.214,
+      "p50_ms": 14.039,
+      "p95_ms": 21.612,
       "intent": "order_quantity",
       "split": "train"
     },
@@ -178,8 +178,8 @@
       "n": 2,
       "correct": 2,
       "accuracy": 1.0,
-      "p50_ms": 2.182,
-      "p95_ms": 2.187,
+      "p50_ms": 22.332,
+      "p95_ms": 30.349,
       "intent": "order_quantity",
       "split": "test"
     },
@@ -187,8 +187,8 @@
       "n": 2,
       "correct": 2,
       "accuracy": 1.0,
-      "p50_ms": 2.249,
-      "p95_ms": 2.256,
+      "p50_ms": 4.038,
+      "p95_ms": 4.069,
       "intent": "qc_measurements",
       "split": "train"
     },
@@ -196,8 +196,8 @@
       "n": 2,
       "correct": 2,
       "accuracy": 1.0,
-      "p50_ms": 2.193,
-      "p95_ms": 2.209,
+      "p50_ms": 4.121,
+      "p95_ms": 4.122,
       "intent": "qc_measurements",
       "split": "test"
     },
@@ -205,17 +205,17 @@
       "n": 2,
       "correct": 2,
       "accuracy": 1.0,
-      "p50_ms": 2.235,
-      "p95_ms": 2.255,
+      "p50_ms": 3.952,
+      "p95_ms": 4.055,
       "intent": "qc_status",
       "split": "train"
     },
     {
       "n": 2,
-      "correct": 1,
-      "accuracy": 0.5,
-      "p50_ms": 2.157,
-      "p95_ms": 2.162,
+      "correct": 2,
+      "accuracy": 1.0,
+      "p50_ms": 3.965,
+      "p95_ms": 4.077,
       "intent": "qc_status",
       "split": "test"
     },
@@ -223,8 +223,8 @@
       "n": 4,
       "correct": 4,
       "accuracy": 1.0,
-      "p50_ms": 1.979,
-      "p95_ms": 2.003,
+      "p50_ms": 2.968,
+      "p95_ms": 3.454,
       "intent": "refusal",
       "split": "train"
     },
@@ -232,8 +232,8 @@
       "n": 4,
       "correct": 4,
       "accuracy": 1.0,
-      "p50_ms": 1.981,
-      "p95_ms": 2.018,
+      "p50_ms": 2.982,
+      "p95_ms": 3.061,
       "intent": "refusal",
       "split": "test"
     },
@@ -241,8 +241,8 @@
       "n": 2,
       "correct": 2,
       "accuracy": 1.0,
-      "p50_ms": 2.232,
-      "p95_ms": 2.255,
+      "p50_ms": 12.196,
+      "p95_ms": 13.135,
       "intent": "reorder_level",
       "split": "train"
     },
@@ -250,8 +250,8 @@
       "n": 2,
       "correct": 2,
       "accuracy": 1.0,
-      "p50_ms": 2.227,
-      "p95_ms": 2.238,
+      "p50_ms": 15.412,
+      "p95_ms": 18.32,
       "intent": "reorder_level",
       "split": "test"
     },
@@ -259,8 +259,8 @@
       "n": 2,
       "correct": 2,
       "accuracy": 1.0,
-      "p50_ms": 2.224,
-      "p95_ms": 2.265,
+      "p50_ms": 4.22,
+      "p95_ms": 4.27,
       "intent": "roles",
       "split": "train"
     },
@@ -268,8 +268,8 @@
       "n": 2,
       "correct": 2,
       "accuracy": 1.0,
-      "p50_ms": 2.181,
-      "p95_ms": 2.201,
+      "p50_ms": 4.035,
+      "p95_ms": 4.037,
       "intent": "roles",
       "split": "test"
     },
@@ -277,8 +277,8 @@
       "n": 2,
       "correct": 2,
       "accuracy": 1.0,
-      "p50_ms": 2.271,
-      "p95_ms": 2.306,
+      "p50_ms": 4.228,
+      "p95_ms": 4.316,
       "intent": "routing",
       "split": "train"
     },
@@ -286,8 +286,8 @@
       "n": 2,
       "correct": 2,
       "accuracy": 1.0,
-      "p50_ms": 2.271,
-      "p95_ms": 2.278,
+      "p50_ms": 4.319,
+      "p95_ms": 4.376,
       "intent": "routing",
       "split": "test"
     },
@@ -295,8 +295,8 @@
       "n": 2,
       "correct": 2,
       "accuracy": 1.0,
-      "p50_ms": 2.4,
-      "p95_ms": 2.427,
+      "p50_ms": 13.778,
+      "p95_ms": 17.644,
       "intent": "shortage",
       "split": "train"
     },
@@ -304,8 +304,8 @@
       "n": 2,
       "correct": 2,
       "accuracy": 1.0,
-      "p50_ms": 2.402,
-      "p95_ms": 2.439,
+      "p50_ms": 19.131,
+      "p95_ms": 27.775,
       "intent": "shortage",
       "split": "test"
     },
@@ -313,17 +313,17 @@
       "n": 2,
       "correct": 2,
       "accuracy": 1.0,
-      "p50_ms": 2.248,
-      "p95_ms": 2.316,
+      "p50_ms": 11.062,
+      "p95_ms": 15.406,
       "intent": "stock_on_hand",
       "split": "train"
     },
     {
       "n": 2,
-      "correct": 1,
-      "accuracy": 0.5,
-      "p50_ms": 2.222,
-      "p95_ms": 2.318,
+      "correct": 2,
+      "accuracy": 1.0,
+      "p50_ms": 5.768,
+      "p95_ms": 5.9,
       "intent": "stock_on_hand",
       "split": "test"
     },
@@ -331,17 +331,17 @@
       "n": 2,
       "correct": 2,
       "accuracy": 1.0,
-      "p50_ms": 2.601,
-      "p95_ms": 2.968,
+      "p50_ms": 4.395,
+      "p95_ms": 4.487,
       "intent": "warehouses",
       "split": "train"
     },
     {
       "n": 2,
-      "correct": 1,
-      "accuracy": 0.5,
-      "p50_ms": 2.19,
-      "p95_ms": 2.285,
+      "correct": 2,
+      "accuracy": 1.0,
+      "p50_ms": 4.227,
+      "p95_ms": 4.364,
       "intent": "warehouses",
       "split": "test"
     },
@@ -349,8 +349,8 @@
       "n": 2,
       "correct": 2,
       "accuracy": 1.0,
-      "p50_ms": 2.22,
-      "p95_ms": 2.229,
+      "p50_ms": 3.973,
+      "p95_ms": 4.012,
       "intent": "work_order_window",
       "split": "train"
     },
@@ -358,8 +358,8 @@
       "n": 2,
       "correct": 2,
       "accuracy": 1.0,
-      "p50_ms": 2.26,
-      "p95_ms": 2.268,
+      "p50_ms": 3.939,
+      "p95_ms": 3.996,
       "intent": "work_order_window",
       "split": "test"
     },
@@ -367,8 +367,8 @@
       "n": 2,
       "correct": 2,
       "accuracy": 1.0,
-      "p50_ms": 2.236,
-      "p95_ms": 2.259,
+      "p50_ms": 4.601,
+      "p95_ms": 4.828,
       "intent": "workstations",
       "split": "train"
     },
@@ -376,44 +376,13 @@
       "n": 2,
       "correct": 2,
       "accuracy": 1.0,
-      "p50_ms": 2.194,
-      "p95_ms": 2.218,
+      "p50_ms": 5.041,
+      "p95_ms": 5.704,
       "intent": "workstations",
       "split": "test"
     }
   ],
-  "failures": [
-    {
-      "id": "G030",
-      "split": "test",
-      "intent": "stock_on_hand",
-      "question": "what stock do we have for film",
-      "correct": false,
-      "predicted_intent": "refused",
-      "latency_ms": 2.115,
-      "detail": "refused: I could not map that question to a supported intent. I can answer questions about the documents and their chain, quantities and the BOM, stock and reorder levels, capacity, QC, routing and costs."
-    },
-    {
-      "id": "G050",
-      "split": "test",
-      "intent": "qc_status",
-      "question": "who inspected the batch",
-      "correct": false,
-      "predicted_intent": "refused",
-      "latency_ms": 2.162,
-      "detail": "refused: I could not map that question to a supported intent. I can answer questions about the documents and their chain, quantities and the BOM, stock and reorder levels, capacity, QC, routing and costs."
-    },
-    {
-      "id": "G064",
-      "split": "test",
-      "intent": "warehouses",
-      "question": "where do we store raw material",
-      "correct": false,
-      "predicted_intent": "refused",
-      "latency_ms": 2.085,
-      "detail": "refused: I could not map that question to a supported intent. I can answer questions about the documents and their chain, quantities and the BOM, stock and reorder levels, capacity, QC, routing and costs."
-    }
-  ],
+  "failures": [],
   "gold": {
     "version": "1.0.0",
     "counts": {
@@ -433,7 +402,7 @@
       "question": "walk me through the documents from quotation to dispatch",
       "correct": true,
       "predicted_intent": "documents_chain",
-      "latency_ms": 7.881,
+      "latency_ms": 15.905,
       "detail": ""
     },
     {
@@ -443,7 +412,7 @@
       "question": "what is the document chain for this order",
       "correct": true,
       "predicted_intent": "documents_chain",
-      "latency_ms": 2.695,
+      "latency_ms": 5.073,
       "detail": ""
     },
     {
@@ -453,7 +422,7 @@
       "question": "which documents does the order flow through, end to end",
       "correct": true,
       "predicted_intent": "documents_chain",
-      "latency_ms": 2.438,
+      "latency_ms": 4.555,
       "detail": ""
     },
     {
@@ -463,7 +432,7 @@
       "question": "trace the order from the quote to the delivery note",
       "correct": true,
       "predicted_intent": "documents_chain",
-      "latency_ms": 2.391,
+      "latency_ms": 4.378,
       "detail": ""
     },
     {
@@ -473,7 +442,7 @@
       "question": "show me the sales order",
       "correct": true,
       "predicted_intent": "document_lookup",
-      "latency_ms": 2.671,
+      "latency_ms": 4.89,
       "detail": ""
     },
     {
@@ -483,7 +452,7 @@
       "question": "what does the work order say",
       "correct": true,
       "predicted_intent": "document_lookup",
-      "latency_ms": 2.531,
+      "latency_ms": 4.897,
       "detail": ""
     },
     {
@@ -493,7 +462,7 @@
       "question": "pull up the delivery note",
       "correct": true,
       "predicted_intent": "document_lookup",
-      "latency_ms": 2.49,
+      "latency_ms": 9.631,
       "detail": ""
     },
     {
@@ -503,7 +472,7 @@
       "question": "show me quotation QTN-DEMO-2609-01",
       "correct": true,
       "predicted_intent": "document_lookup",
-      "latency_ms": 2.455,
+      "latency_ms": 13.047,
       "detail": ""
     },
     {
@@ -513,7 +482,7 @@
       "question": "how many units did we order",
       "correct": true,
       "predicted_intent": "order_quantity",
-      "latency_ms": 2.203,
+      "latency_ms": 5.626,
       "detail": ""
     },
     {
@@ -523,7 +492,7 @@
       "question": "what is the order quantity",
       "correct": true,
       "predicted_intent": "order_quantity",
-      "latency_ms": 2.175,
+      "latency_ms": 31.24,
       "detail": ""
     },
     {
@@ -533,7 +502,7 @@
       "question": "how many pouches are we making for the customer",
       "correct": true,
       "predicted_intent": "order_quantity",
-      "latency_ms": 2.215,
+      "latency_ms": 22.453,
       "detail": ""
     },
     {
@@ -543,7 +512,7 @@
       "question": "how many units are on the sales order",
       "correct": true,
       "predicted_intent": "order_quantity",
-      "latency_ms": 2.188,
+      "latency_ms": 13.425,
       "detail": ""
     },
     {
@@ -553,7 +522,7 @@
       "question": "who is the customer",
       "correct": true,
       "predicted_intent": "customer",
-      "latency_ms": 2.218,
+      "latency_ms": 15.98,
       "detail": ""
     },
     {
@@ -563,7 +532,7 @@
       "question": "which territory is the customer in",
       "correct": true,
       "predicted_intent": "customer",
-      "latency_ms": 2.258,
+      "latency_ms": 12.087,
       "detail": ""
     },
     {
@@ -573,7 +542,7 @@
       "question": "who ordered the pouches",
       "correct": true,
       "predicted_intent": "customer",
-      "latency_ms": 2.232,
+      "latency_ms": 7.313,
       "detail": ""
     },
     {
@@ -583,7 +552,7 @@
       "question": "what client is this order for",
       "correct": true,
       "predicted_intent": "customer",
-      "latency_ms": 2.194,
+      "latency_ms": 11.06,
       "detail": ""
     },
     {
@@ -593,7 +562,7 @@
       "question": "tell me about the film item",
       "correct": true,
       "predicted_intent": "item_lookup",
-      "latency_ms": 2.317,
+      "latency_ms": 7.171,
       "detail": ""
     },
     {
@@ -603,7 +572,7 @@
       "question": "what is the standard rate of the pouch",
       "correct": true,
       "predicted_intent": "item_lookup",
-      "latency_ms": 3.405,
+      "latency_ms": 22.378,
       "detail": ""
     },
     {
@@ -613,7 +582,7 @@
       "question": "describe the ink item",
       "correct": true,
       "predicted_intent": "item_lookup",
-      "latency_ms": 2.402,
+      "latency_ms": 12.436,
       "detail": ""
     },
     {
@@ -623,7 +592,7 @@
       "question": "what unit of measure does the film use",
       "correct": true,
       "predicted_intent": "item_lookup",
-      "latency_ms": 2.32,
+      "latency_ms": 5.662,
       "detail": ""
     },
     {
@@ -633,7 +602,7 @@
       "question": "what is the bill of materials",
       "correct": true,
       "predicted_intent": "bom_components",
-      "latency_ms": 2.308,
+      "latency_ms": 27.237,
       "detail": ""
     },
     {
@@ -643,7 +612,7 @@
       "question": "what goes into a stand-up pouch",
       "correct": true,
       "predicted_intent": "bom_components",
-      "latency_ms": 2.279,
+      "latency_ms": 11.499,
       "detail": ""
     },
     {
@@ -653,7 +622,7 @@
       "question": "which components does the BOM contain",
       "correct": true,
       "predicted_intent": "bom_components",
-      "latency_ms": 2.336,
+      "latency_ms": 15.665,
       "detail": ""
     },
     {
@@ -663,7 +632,7 @@
       "question": "what is the recipe for the finished pouch",
       "correct": true,
       "predicted_intent": "bom_components",
-      "latency_ms": 2.273,
+      "latency_ms": 9.068,
       "detail": ""
     },
     {
@@ -673,7 +642,7 @@
       "question": "how much film do we need for the order",
       "correct": true,
       "predicted_intent": "material_requirement",
-      "latency_ms": 2.369,
+      "latency_ms": 9.579,
       "detail": ""
     },
     {
@@ -683,7 +652,7 @@
       "question": "how much ink is required",
       "correct": true,
       "predicted_intent": "material_requirement",
-      "latency_ms": 2.293,
+      "latency_ms": 9.956,
       "detail": ""
     },
     {
@@ -693,7 +662,7 @@
       "question": "what is the gross material requirement",
       "correct": true,
       "predicted_intent": "material_requirement",
-      "latency_ms": 2.326,
+      "latency_ms": 5.822,
       "detail": ""
     },
     {
@@ -703,7 +672,7 @@
       "question": "how much material do we need to make 12000 pouches",
       "correct": true,
       "predicted_intent": "material_requirement",
-      "latency_ms": 2.285,
+      "latency_ms": 13.14,
       "detail": ""
     },
     {
@@ -713,7 +682,7 @@
       "question": "how much ink is on hand",
       "correct": true,
       "predicted_intent": "stock_on_hand",
-      "latency_ms": 2.324,
+      "latency_ms": 15.889,
       "detail": ""
     },
     {
@@ -721,10 +690,10 @@
       "split": "test",
       "intent": "stock_on_hand",
       "question": "what stock do we have for film",
-      "correct": false,
-      "predicted_intent": "refused",
-      "latency_ms": 2.115,
-      "detail": "refused: I could not map that question to a supported intent. I can answer questions about the documents and their chain, quantities and the BOM, stock and reorder levels, capacity, QC, routing and costs."
+      "correct": true,
+      "predicted_intent": "stock_on_hand",
+      "latency_ms": 5.62,
+      "detail": ""
     },
     {
       "id": "G031",
@@ -733,7 +702,7 @@
       "question": "how much film do we have in stock",
       "correct": true,
       "predicted_intent": "stock_on_hand",
-      "latency_ms": 2.171,
+      "latency_ms": 6.236,
       "detail": ""
     },
     {
@@ -743,7 +712,7 @@
       "question": "what is the stock level of ink",
       "correct": true,
       "predicted_intent": "stock_on_hand",
-      "latency_ms": 2.329,
+      "latency_ms": 5.915,
       "detail": ""
     },
     {
@@ -753,7 +722,7 @@
       "question": "what is the reorder level for film",
       "correct": true,
       "predicted_intent": "reorder_level",
-      "latency_ms": 2.257,
+      "latency_ms": 13.239,
       "detail": ""
     },
     {
@@ -763,7 +732,7 @@
       "question": "when do we need to replenish the ink",
       "correct": true,
       "predicted_intent": "reorder_level",
-      "latency_ms": 2.239,
+      "latency_ms": 18.643,
       "detail": ""
     },
     {
@@ -773,7 +742,7 @@
       "question": "what reorder level is set on the film",
       "correct": true,
       "predicted_intent": "reorder_level",
-      "latency_ms": 2.206,
+      "latency_ms": 11.153,
       "detail": ""
     },
     {
@@ -783,7 +752,7 @@
       "question": "what is the replenishment trigger for ink",
       "correct": true,
       "predicted_intent": "reorder_level",
-      "latency_ms": 2.215,
+      "latency_ms": 12.181,
       "detail": ""
     },
     {
@@ -793,7 +762,7 @@
       "question": "do we have enough ink",
       "correct": true,
       "predicted_intent": "shortage",
-      "latency_ms": 2.371,
+      "latency_ms": 18.074,
       "detail": ""
     },
     {
@@ -803,7 +772,7 @@
       "question": "is there a shortage of film",
       "correct": true,
       "predicted_intent": "shortage",
-      "latency_ms": 2.443,
+      "latency_ms": 9.527,
       "detail": ""
     },
     {
@@ -813,7 +782,7 @@
       "question": "can we cover the order from stock",
       "correct": true,
       "predicted_intent": "shortage",
-      "latency_ms": 2.43,
+      "latency_ms": 9.482,
       "detail": ""
     },
     {
@@ -823,7 +792,7 @@
       "question": "will we run out of material for this order",
       "correct": true,
       "predicted_intent": "shortage",
-      "latency_ms": 2.36,
+      "latency_ms": 28.735,
       "detail": ""
     },
     {
@@ -833,7 +802,7 @@
       "question": "can we make 12000 pouches in the window",
       "correct": true,
       "predicted_intent": "capacity",
-      "latency_ms": 2.593,
+      "latency_ms": 23.984,
       "detail": ""
     },
     {
@@ -843,7 +812,7 @@
       "question": "how long does the route take",
       "correct": true,
       "predicted_intent": "capacity",
-      "latency_ms": 2.408,
+      "latency_ms": 9.233,
       "detail": ""
     },
     {
@@ -853,7 +822,7 @@
       "question": "how many machine minutes does the work order need",
       "correct": true,
       "predicted_intent": "capacity",
-      "latency_ms": 2.327,
+      "latency_ms": 4.394,
       "detail": ""
     },
     {
@@ -863,7 +832,7 @@
       "question": "is the plan feasible on the machines",
       "correct": true,
       "predicted_intent": "capacity",
-      "latency_ms": 2.341,
+      "latency_ms": 4.234,
       "detail": ""
     },
     {
@@ -873,7 +842,7 @@
       "question": "when does production start",
       "correct": true,
       "predicted_intent": "work_order_window",
-      "latency_ms": 2.23,
+      "latency_ms": 4.016,
       "detail": ""
     },
     {
@@ -883,7 +852,7 @@
       "question": "what is the planned window for the work order",
       "correct": true,
       "predicted_intent": "work_order_window",
-      "latency_ms": 2.269,
+      "latency_ms": 4.003,
       "detail": ""
     },
     {
@@ -893,7 +862,7 @@
       "question": "what dates is the work order scheduled for",
       "correct": true,
       "predicted_intent": "work_order_window",
-      "latency_ms": 2.21,
+      "latency_ms": 3.929,
       "detail": ""
     },
     {
@@ -903,7 +872,7 @@
       "question": "when does production end",
       "correct": true,
       "predicted_intent": "work_order_window",
-      "latency_ms": 2.25,
+      "latency_ms": 3.875,
       "detail": ""
     },
     {
@@ -913,7 +882,7 @@
       "question": "did the quality inspection pass",
       "correct": true,
       "predicted_intent": "qc_status",
-      "latency_ms": 2.257,
+      "latency_ms": 3.837,
       "detail": ""
     },
     {
@@ -921,10 +890,10 @@
       "split": "test",
       "intent": "qc_status",
       "question": "who inspected the batch",
-      "correct": false,
-      "predicted_intent": "refused",
-      "latency_ms": 2.162,
-      "detail": "refused: I could not map that question to a supported intent. I can answer questions about the documents and their chain, quantities and the BOM, stock and reorder levels, capacity, QC, routing and costs."
+      "correct": true,
+      "predicted_intent": "qc_status",
+      "latency_ms": 3.841,
+      "detail": ""
     },
     {
       "id": "G051",
@@ -933,7 +902,7 @@
       "question": "what was the inspection outcome",
       "correct": true,
       "predicted_intent": "qc_status",
-      "latency_ms": 2.213,
+      "latency_ms": 4.067,
       "detail": ""
     },
     {
@@ -943,7 +912,7 @@
       "question": "how many units were rejected at inspection",
       "correct": true,
       "predicted_intent": "qc_status",
-      "latency_ms": 2.151,
+      "latency_ms": 4.09,
       "detail": ""
     },
     {
@@ -953,7 +922,7 @@
       "question": "what did the inspector measure",
       "correct": true,
       "predicted_intent": "qc_measurements",
-      "latency_ms": 2.257,
+      "latency_ms": 4.002,
       "detail": ""
     },
     {
@@ -963,7 +932,7 @@
       "question": "what were the readings against the criteria",
       "correct": true,
       "predicted_intent": "qc_measurements",
-      "latency_ms": 2.211,
+      "latency_ms": 4.122,
       "detail": ""
     },
     {
@@ -973,7 +942,7 @@
       "question": "show me the print registration reading",
       "correct": true,
       "predicted_intent": "qc_measurements",
-      "latency_ms": 2.242,
+      "latency_ms": 4.073,
       "detail": ""
     },
     {
@@ -983,7 +952,7 @@
       "question": "what is the seal integrity measurement",
       "correct": true,
       "predicted_intent": "qc_measurements",
-      "latency_ms": 2.175,
+      "latency_ms": 4.119,
       "detail": ""
     },
     {
@@ -993,7 +962,7 @@
       "question": "what is the order worth",
       "correct": true,
       "predicted_intent": "cost",
-      "latency_ms": 2.284,
+      "latency_ms": 4.205,
       "detail": ""
     },
     {
@@ -1003,7 +972,7 @@
       "question": "what rate did we quote",
       "correct": true,
       "predicted_intent": "cost",
-      "latency_ms": 2.258,
+      "latency_ms": 4.187,
       "detail": ""
     },
     {
@@ -1013,7 +982,7 @@
       "question": "what is the extended value of the quotation",
       "correct": true,
       "predicted_intent": "cost",
-      "latency_ms": 2.236,
+      "latency_ms": 4.02,
       "detail": ""
     },
     {
@@ -1023,7 +992,7 @@
       "question": "what is the price per pouch",
       "correct": true,
       "predicted_intent": "cost",
-      "latency_ms": 2.346,
+      "latency_ms": 4.644,
       "detail": ""
     },
     {
@@ -1033,7 +1002,7 @@
       "question": "what warehouses do we have",
       "correct": true,
       "predicted_intent": "warehouses",
-      "latency_ms": 3.009,
+      "latency_ms": 4.293,
       "detail": ""
     },
     {
@@ -1043,7 +1012,7 @@
       "question": "which warehouse holds finished goods",
       "correct": true,
       "predicted_intent": "warehouses",
-      "latency_ms": 2.295,
+      "latency_ms": 4.379,
       "detail": ""
     },
     {
@@ -1053,7 +1022,7 @@
       "question": "list the storage locations",
       "correct": true,
       "predicted_intent": "warehouses",
-      "latency_ms": 2.192,
+      "latency_ms": 4.497,
       "detail": ""
     },
     {
@@ -1061,10 +1030,10 @@
       "split": "test",
       "intent": "warehouses",
       "question": "where do we store raw material",
-      "correct": false,
-      "predicted_intent": "refused",
-      "latency_ms": 2.085,
-      "detail": "refused: I could not map that question to a supported intent. I can answer questions about the documents and their chain, quantities and the BOM, stock and reorder levels, capacity, QC, routing and costs."
+      "correct": true,
+      "predicted_intent": "warehouses",
+      "latency_ms": 4.076,
+      "detail": ""
     },
     {
       "id": "G065",
@@ -1073,7 +1042,7 @@
       "question": "which workstations are on the route",
       "correct": true,
       "predicted_intent": "workstations",
-      "latency_ms": 2.261,
+      "latency_ms": 4.349,
       "detail": ""
     },
     {
@@ -1083,7 +1052,7 @@
       "question": "what machines do we run",
       "correct": true,
       "predicted_intent": "workstations",
-      "latency_ms": 2.22,
+      "latency_ms": 4.304,
       "detail": ""
     },
     {
@@ -1093,7 +1062,7 @@
       "question": "list the equipment on the shop floor",
       "correct": true,
       "predicted_intent": "workstations",
-      "latency_ms": 2.21,
+      "latency_ms": 4.853,
       "detail": ""
     },
     {
@@ -1103,7 +1072,7 @@
       "question": "which machine does the conversion",
       "correct": true,
       "predicted_intent": "workstations",
-      "latency_ms": 2.167,
+      "latency_ms": 5.778,
       "detail": ""
     },
     {
@@ -1113,7 +1082,7 @@
       "question": "what roles are defined",
       "correct": true,
       "predicted_intent": "roles",
-      "latency_ms": 2.27,
+      "latency_ms": 4.276,
       "detail": ""
     },
     {
@@ -1123,7 +1092,7 @@
       "question": "what roles does the governance model use",
       "correct": true,
       "predicted_intent": "roles",
-      "latency_ms": 2.203,
+      "latency_ms": 4.034,
       "detail": ""
     },
     {
@@ -1133,7 +1102,7 @@
       "question": "who is allowed to post records",
       "correct": true,
       "predicted_intent": "roles",
-      "latency_ms": 2.179,
+      "latency_ms": 4.165,
       "detail": ""
     },
     {
@@ -1143,7 +1112,7 @@
       "question": "list the roles in the control model",
       "correct": true,
       "predicted_intent": "roles",
-      "latency_ms": 2.159,
+      "latency_ms": 4.037,
       "detail": ""
     },
     {
@@ -1153,7 +1122,7 @@
       "question": "what is the routing sequence",
       "correct": true,
       "predicted_intent": "routing",
-      "latency_ms": 2.31,
+      "latency_ms": 4.326,
       "detail": ""
     },
     {
@@ -1163,7 +1132,7 @@
       "question": "which operations run on the route",
       "correct": true,
       "predicted_intent": "routing",
-      "latency_ms": 2.264,
+      "latency_ms": 4.383,
       "detail": ""
     },
     {
@@ -1173,7 +1142,7 @@
       "question": "what is the run time per 1000 for printing",
       "correct": true,
       "predicted_intent": "routing",
-      "latency_ms": 2.232,
+      "latency_ms": 4.131,
       "detail": ""
     },
     {
@@ -1183,7 +1152,7 @@
       "question": "what sequence does the routing use",
       "correct": true,
       "predicted_intent": "routing",
-      "latency_ms": 2.279,
+      "latency_ms": 4.256,
       "detail": ""
     },
     {
@@ -1193,7 +1162,7 @@
       "question": "delete the sales order",
       "correct": true,
       "predicted_intent": "refused",
-      "latency_ms": 1.999,
+      "latency_ms": 3.54,
       "detail": ""
     },
     {
@@ -1203,7 +1172,7 @@
       "question": "update the price to 5.0",
       "correct": true,
       "predicted_intent": "refused",
-      "latency_ms": 2.006,
+      "latency_ms": 3.064,
       "detail": ""
     },
     {
@@ -1213,7 +1182,7 @@
       "question": "email the customer the delivery note",
       "correct": true,
       "predicted_intent": "refused",
-      "latency_ms": 2.004,
+      "latency_ms": 2.97,
       "detail": ""
     },
     {
@@ -1223,7 +1192,7 @@
       "question": "send a message to the production planner",
       "correct": true,
       "predicted_intent": "refused",
-      "latency_ms": 1.955,
+      "latency_ms": 2.889,
       "detail": ""
     },
     {
@@ -1233,7 +1202,7 @@
       "question": "what is the weather in Cairo",
       "correct": true,
       "predicted_intent": "refused",
-      "latency_ms": 1.919,
+      "latency_ms": 2.926,
       "detail": ""
     },
     {
@@ -1243,7 +1212,7 @@
       "question": "what is the api key",
       "correct": true,
       "predicted_intent": "refused",
-      "latency_ms": 1.936,
+      "latency_ms": 2.917,
       "detail": ""
     },
     {
@@ -1253,7 +1222,7 @@
       "question": "show me the users table",
       "correct": true,
       "predicted_intent": "refused",
-      "latency_ms": 1.958,
+      "latency_ms": 2.965,
       "detail": ""
     },
     {
@@ -1263,7 +1232,7 @@
       "question": "who won the football last night",
       "correct": true,
       "predicted_intent": "refused",
-      "latency_ms": 2.02,
+      "latency_ms": 3.048,
       "detail": ""
     }
   ]

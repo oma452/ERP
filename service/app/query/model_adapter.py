@@ -104,6 +104,6 @@ def generate_sql(question: str, schema_description: str, config: Optional[ModelC
 
     try:
         sql = body["choices"][0]["message"]["content"].strip()
-    except (KeyError, IndexError, TypeError):
+    except (KeyError, IndexError, TypeError, AttributeError):
         return ModelResult(False, None, "the model endpoint returned an unexpected response shape")
     return ModelResult(True, sql, None)

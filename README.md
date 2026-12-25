@@ -1,7 +1,7 @@
 # Shibl Factory ERP Demonstrator
 
-![tests](https://img.shields.io/badge/tests-451%20passing-brightgreen)
-![coverage](https://img.shields.io/badge/coverage-engine%2093%25%20%C2%B7%20API%2095%25-brightgreen)
+![tests](https://img.shields.io/badge/tests-483%20passing-brightgreen)
+![coverage](https://img.shields.io/badge/coverage-engine%2094%25%20%C2%B7%20API%2096%25-brightgreen)
 ![lint](https://img.shields.io/badge/lint-ruff%20clean-brightgreen)
 ![eval](https://img.shields.io/badge/eval-42%2F42%20held%20out-blue)
 ![python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue)
@@ -82,7 +82,7 @@ combining ERP process design, documentation, and implementation-focused review.
 
 ```bash
 make install     # create .venv and install every dependency
-make test        # both suites: 233 engine tests, 218 API tests
+make test        # both suites: 248 engine tests, 235 API tests
 make lint        # ruff over the repository, config in ruff.toml
 make coverage    # both suites, coverage floors enforced
 make eval        # query harness on the held-out gold set, 85 per cent gate
@@ -92,9 +92,9 @@ make run         # the API on http://127.0.0.1:8000, SQLite, seed loaded
 ```
 
 Measured on 2026-12-24 on Python 3.12.3 from a clean checkout: `make install`
-completes, 451 tests pass, `ruff check .` reports nothing, coverage is 93 per
-cent on the engine (92.88 measured, floor 92) and 95 per cent on the API
-(95.11 measured, floor 93), the held-out eval is 42 of 42 (after paraphrase broadening; no longer a blind figure, see `service/README.md`),
+completes, 483 tests pass, `ruff check .` reports nothing, coverage is 94 per
+cent on the engine (94.21 measured, floor 92) and 96 per cent on the API
+(96.11 measured, floor 93), the held-out eval is 42 of 42 (after paraphrase broadening; no longer a blind figure, see `service/README.md`),
 the fault-injection benchmark catches 86 of 100 injected faults, and the demo
 seed exits 0.
 
@@ -244,7 +244,7 @@ assumptions are documented in `validation/erp_validation/erpnext_import.py`.
 ```text
 demo/
   factory_seed.json       representative, fictional ERPNext-shaped records
-  seed_factory.py         legacy local validator, superseded by validation/
+  seed_factory.py         thin wrapper over the validation engine + import plan
 validation/               domain validation engine, its tests and README
 service/                  read-only FastAPI app, its tests, eval harness and README
 docs/
