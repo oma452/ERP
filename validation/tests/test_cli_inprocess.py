@@ -150,3 +150,44 @@ def test_render_handles_a_seed_that_could_not_be_read(tmp_path):
     assert "RESULT" not in text
     assert result.exit_code() == 2
     assert result.ok is False
+
+
+OUTPUT_FLAG_CASES = [
+    ([], "--report"),
+    ([], "--json-out"),
+    ([], "--plan-out"),
+    (["--forecast"], "--forecast-json-out"),
+    (["--simulate"], "--simulation-json-out"),
+    (["--benchmark"], "--benchmark-out"),
+    (["--benchmark"], "--benchmark-json-out"),
+]
+
+
+def test_every_output_flag_fails_cleanly_on_an_unwritable_path(tmp_path, capsys):
+    seed = write_seed(tmp_path, baseline())
+    for mode, flag in OUTPUT_FLAG_CASES:
+        bad = tmp_path / "no-such-dir" / "out.txt"
+        code = main(["--seed", seed, *mode, flag, str(bad)])
+        err = capsys.readouterr().err
+        assert code == 2, (flag, code, err)
+        assert "FAIL: cannot write output file" in err, flag
+        assert "Traceback" not in err, flag
+
+
+def test_every_output_flag_still_writes_to_a_good_path(tmp_path):
+    seed = write_seed(tmp_path, baseline())
+    for index, (mode, flag) in enumerate(OUTPUT_FLAG_CASES):
+        good = tmp_path / f"out-{index}.txt"
+        code = main(["--seed", seed, *mode, flag, str(good)])
+        assert code == 0, flag
+        assert good.read_text(encoding="utf-8").strip(), flag
+
+
+def test_load_error_with_unwritable_json_out_still_fails_cleanly(tmp_path, capsys):
+    bad = tmp_path / "no-such-dir" / "out.json"
+    code = main(["--seed", str(tmp_path / "absent.json"), "--json-out", str(bad)])
+    err = capsys.readouterr().err
+    assert code == 2
+    assert "cannot read seed file" in err
+    assert "FAIL: cannot write output file" in err
+    assert "Traceback" not in err

@@ -1,7 +1,7 @@
 # Shibl Factory ERP Demonstrator
 
-![tests](https://img.shields.io/badge/tests-626%20passing-brightgreen)
-![coverage](https://img.shields.io/badge/coverage-engine%2094%25%20%C2%B7%20API%2096%25-brightgreen)
+![tests](https://img.shields.io/badge/tests-629%20passing-brightgreen)
+![coverage](https://img.shields.io/badge/coverage-engine%2095%25%20%C2%B7%20API%2096%25-brightgreen)
 ![lint](https://img.shields.io/badge/lint-ruff%20clean-brightgreen)
 ![eval](https://img.shields.io/badge/eval-42%2F42%20gold%20%C2%B7%2017%2F31%20frozen%20v2-blue)
 ![python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue)
@@ -82,7 +82,7 @@ combining ERP process design, documentation, and implementation-focused review.
 
 ```bash
 make install     # create .venv and install every dependency
-make test        # both suites: 332 engine tests, 294 API tests
+make test        # both suites: 335 engine tests, 294 API tests
 make lint        # ruff over the repository, config in ruff.toml
 make coverage    # both suites, coverage floors enforced
 make eval        # query harness on the gold set (test half no longer blind), 85 per cent gate
@@ -92,9 +92,9 @@ make run         # the API on http://127.0.0.1:8000, SQLite, seed loaded
 ```
 
 Measured on 2026-12-25 on Python 3.12.3: `make install`
-completes, 626 tests pass (332 engine, 294 API), `ruff check .` reports nothing, coverage is 94 per
-cent on the engine (94.28 measured, floor 92) and 96 per cent on the API
-(96.34 measured, floor 93), the gold-set eval is 42 of 42 on its test half (after paraphrase broadening; no longer a blind figure, see `service/README.md`). A frozen paraphrase set written afterwards scored 13 of 31 at intent level on its first run; after a general planner broadening driven by a separate development set (40 of 40, tuned, not evidence), that frozen v1 set re-runs at 22 of 31 and a fresh frozen v2 set, written after the broadening was frozen and run once, scores 17 of 31. Both frozen sets are author-written, not stranger-blind. The fault-injection benchmark catches 88 of 100 injected faults, and the demo
+completes, 629 tests pass (335 engine, 294 API), `ruff check .` reports nothing, coverage is 95 per
+cent on the engine (95.08 measured, floor 92) and 96 per cent on the API
+(96.29 measured, floor 93), the gold-set eval is 42 of 42 on its test half (after paraphrase broadening; no longer a blind figure, see `service/README.md`). A frozen paraphrase set written afterwards scored 13 of 31 at intent level on its first run; after a general planner broadening driven by a separate development set (40 of 40, tuned, not evidence), that frozen v1 set re-runs at 22 of 31 and a fresh frozen v2 set, written after the broadening was frozen and run once, scores 17 of 31. Both frozen sets are author-written, not stranger-blind. The fault-injection benchmark catches 88 of 100 injected faults, and the demo
 seed exits 0.
 
 `docker compose up` is the container path (Postgres + API, bound to localhost).
