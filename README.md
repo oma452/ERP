@@ -82,7 +82,7 @@ combining ERP process design, documentation, and implementation-focused review.
 
 ```bash
 make install     # create .venv and install every dependency
-make test        # both suites: 232 engine tests, 206 API tests
+make test        # both suites: 233 engine tests, 218 API tests
 make lint        # ruff over the repository, config in ruff.toml
 make coverage    # both suites, coverage floors enforced
 make eval        # query harness on the held-out gold set, 85 per cent gate
@@ -94,7 +94,7 @@ make run         # the API on http://127.0.0.1:8000, SQLite, seed loaded
 Measured on 2026-12-24 on Python 3.12.3 from a clean checkout: `make install`
 completes, 451 tests pass, `ruff check .` reports nothing, coverage is 93 per
 cent on the engine (92.88 measured, floor 92) and 95 per cent on the API
-(95.04 measured, floor 93), the held-out eval is 42 of 42 (after paraphrase broadening; no longer a blind figure, see `service/README.md`),
+(95.11 measured, floor 93), the held-out eval is 42 of 42 (after paraphrase broadening; no longer a blind figure, see `service/README.md`),
 the fault-injection benchmark catches 86 of 100 injected faults, and the demo
 seed exits 0.
 
