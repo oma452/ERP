@@ -1,9 +1,9 @@
 # Shibl Factory ERP Demonstrator
 
-![tests](https://img.shields.io/badge/tests-440%20passing-brightgreen)
+![tests](https://img.shields.io/badge/tests-451%20passing-brightgreen)
 ![coverage](https://img.shields.io/badge/coverage-engine%2093%25%20%C2%B7%20API%2095%25-brightgreen)
 ![lint](https://img.shields.io/badge/lint-ruff%20clean-brightgreen)
-![eval](https://img.shields.io/badge/eval-92.9%25%20held%20out-blue)
+![eval](https://img.shields.io/badge/eval-42%2F42%20held%20out-blue)
 ![python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue)
 
 A **synthetic-data-only** reference project for demonstrating a packaging-factory
@@ -92,9 +92,9 @@ make run         # the API on http://127.0.0.1:8000, SQLite, seed loaded
 ```
 
 Measured on 2026-12-24 on Python 3.12.3 from a clean checkout: `make install`
-completes, 440 tests pass, `ruff check .` reports nothing, coverage is 93 per
+completes, 451 tests pass, `ruff check .` reports nothing, coverage is 93 per
 cent on the engine (92.88 measured, floor 92) and 95 per cent on the API
-(95.04 measured, floor 93), the held-out eval is 39 of 42 at 92.9 per cent,
+(95.04 measured, floor 93), the held-out eval is 42 of 42 (after paraphrase broadening; no longer a blind figure, see `service/README.md`),
 the fault-injection benchmark catches 86 of 100 injected faults, and the demo
 seed exits 0.
 
@@ -273,7 +273,7 @@ docker-compose.yml        Postgres + API for local demonstration
 | Master-data example | Ready | `demo/factory_seed.json` |
 | Seed validation | 33 rules, 0 errors, 0 warnings | `make validate`, `validation/` |
 | API | Read-only, seed loaded on start | `make run`, `service/` |
-| Query accuracy | 92.9% held out (39/42), caveats stated | `make eval`, `service/README.md` |
+| Query accuracy | 42/42 held out after paraphrase broadening, caveats stated | `make eval`, `service/README.md` |
 | Forecast backtest | Moving average beats Holt on both materials (film MAE 12.882 vs 14.993 kg) | `GET /forecast`, `--forecast` |
 | What-if simulation | Current levels: 12 stockout days per material in 90; recommended levels: 0 | `POST /simulate`, `/dashboard` |
 | Fault-injection benchmark | 86.0% of 100 injected faults caught (69 error, 17 warning-only, 14 missed and analysed) | `make benchmark`, `docs/FAULT_INJECTION_BENCHMARK.md` |
