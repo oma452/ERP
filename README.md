@@ -98,10 +98,10 @@ cent on the engine (94.21 measured, floor 92) and 96 per cent on the API
 seed exits 0.
 
 `docker compose up` is the container path (Postgres + API, bound to localhost).
-It has not been run end to end: CI builds the image and smoke-tests it against
-SQLite, and the whole test suite runs on SQLite; the Postgres code path is
-covered by that CI smoke test only once it runs there. `make run` is the path
-exercised locally.
+CI builds the image and smoke-tests it against SQLite, and the whole test
+suite runs on SQLite. Docker Compose against Postgres has not been run end
+to end, so the Postgres path is unverified. `make run` is the path exercised
+locally.
 
 ## Start here
 
