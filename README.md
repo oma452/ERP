@@ -1,6 +1,6 @@
 # Shibl Factory ERP Demonstrator
 
-![tests](https://img.shields.io/badge/tests-438%20passing-brightgreen)
+![tests](https://img.shields.io/badge/tests-440%20passing-brightgreen)
 ![coverage](https://img.shields.io/badge/coverage-engine%2093%25%20%C2%B7%20API%2095%25-brightgreen)
 ![lint](https://img.shields.io/badge/lint-ruff%20clean-brightgreen)
 ![eval](https://img.shields.io/badge/eval-92.9%25%20held%20out-blue)
@@ -92,7 +92,7 @@ make run         # the API on http://127.0.0.1:8000, SQLite, seed loaded
 ```
 
 Measured on 2026-12-24 on Python 3.12.3 from a clean checkout: `make install`
-completes, 438 tests pass, `ruff check .` reports nothing, coverage is 93 per
+completes, 440 tests pass, `ruff check .` reports nothing, coverage is 93 per
 cent on the engine (92.88 measured, floor 92) and 95 per cent on the API
 (95.04 measured, floor 93), the held-out eval is 39 of 42 at 92.9 per cent,
 the fault-injection benchmark catches 86 of 100 injected faults, and the demo
@@ -139,8 +139,8 @@ The what-if simulator runs the seed's reorder policy forward. Over 90
 working days at the seed rate, the current levels stock out on 12 days per
 material (fill rate about 93 per cent, average inventory value 25,563 EGP
 at the stated unit-cost assumptions). Raising the levels to the forecast
-recommendation removes every stockout and raises average inventory value to
-41,509 EGP. That trade-off - service level against cash tied in stock - is
+recommendation, rounded up to whole kilograms (992 kg film, 29 kg ink),
+removes every stockout and raises average inventory value to 41,509 EGP. That trade-off - service level against cash tied in stock - is
 the dashboard's whole point: sliders for demand, horizon, lead time, reorder
 levels and opening stock, stock charts with stockout markers, and a button
 that applies the recommended levels.
@@ -229,8 +229,10 @@ assumptions are documented in `validation/erp_validation/erpnext_import.py`.
    750 and 20. Say plainly that the demand history is modelled.
 4. **Simulate** (40 seconds): `make run`, open <http://127.0.0.1:8000/dashboard>.
    At current levels: 24 stockout material-days in 90 days. Click **Apply
-   recommended reorder levels**: stockouts go to zero, average inventory value
-   rises from 25,563 to 41,509 EGP at the stated unit-cost assumptions. Move
+   recommended reorder levels** (the button applies the recommendation
+   rounded up to whole kilograms: 992 kg film, 29 kg ink): stockouts go to
+   zero, average inventory value rises from 25,563 to 41,509 EGP at the
+   stated unit-cost assumptions. Move
    the demand slider to show the trade-off move.
 5. **Import gate** (10 seconds):
    `cd validation && python -m erp_validation.cli --import-erpnext --dry-run`

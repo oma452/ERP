@@ -175,8 +175,8 @@ sizes and unit costs are all parameters. The seed declares no raw-material
 rates, so unit costs are labelled planning assumptions (film 85 EGP/kg, ink
 320 EGP/kg by default). Measured over 90 days at the seed rate: the current
 levels stock out on 12 days per material with average inventory value
-25,563 EGP; the recommended levels stock out on 0 days at 41,509 EGP
-average. Unmet demand is recorded and lost; no backorder queue is kept.
+25,563 EGP; the recommended levels, rounded up to whole kilograms
+(992 kg film, 29 kg ink), stock out on 0 days at 41,509 EGP average. Unmet demand is recorded and lost; no backorder queue is kept.
 
 ## Fault-injection benchmark
 

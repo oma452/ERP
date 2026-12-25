@@ -51,7 +51,7 @@ reorder level.</p>
   <div><label>Lead time (days) <span class="value" id="v-lead"></span></label>
     <input type="range" id="lead" min="0" max="21" step="1" value="5"></div>
   <div><label>Film reorder level (kg) <span class="value" id="v-film-reorder"></span></label>
-    <input type="range" id="film-reorder" min="0" max="2000" step="10" value="750"></div>
+    <input type="range" id="film-reorder" min="0" max="2000" step="1" value="750"></div>
   <div><label>Ink reorder level (kg) <span class="value" id="v-ink-reorder"></span></label>
     <input type="range" id="ink-reorder" min="0" max="80" step="1" value="20"></div>
   <div><label>Film opening stock (kg) <span class="value" id="v-film-opening"></span></label>
@@ -185,8 +185,8 @@ async function loadForecast() {
 }
 
 $("apply-recommended").addEventListener("click", () => {
-  if (recommended[FILM]) $("film-reorder").value = Math.round(recommended[FILM] / 10) * 10;
-  if (recommended[INK]) $("ink-reorder").value = Math.round(recommended[INK]);
+  if (recommended[FILM]) $("film-reorder").value = Math.ceil(recommended[FILM]);
+  if (recommended[INK]) $("ink-reorder").value = Math.ceil(recommended[INK]);
   simulate();
 });
 document.querySelectorAll("#controls input").forEach(input =>

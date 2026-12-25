@@ -109,3 +109,13 @@ def test_validation_findings_carry_explanation_and_fix(client):
     for finding in body["findings"]:
         assert finding["explanation"]
         assert finding["suggested_fix"]
+
+
+def test_dashboard_apply_rounds_recommended_levels_up(client):
+    # The documented 41,509 EGP figure is at recommended levels rounded
+    # up to whole kg (992 film, 29 ink), so Apply must ceil, not round,
+    # and the film slider must be able to represent 992 (step 1).
+    page = client.get("/dashboard").text
+    assert "Math.ceil(recommended[FILM])" in page
+    assert "Math.ceil(recommended[INK])" in page
+    assert 'id="film-reorder" min="0" max="2000" step="1"' in page
