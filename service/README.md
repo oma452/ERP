@@ -257,7 +257,7 @@ daily stock path, stockout days, purchase orders triggered, fill rate and
 inventory value, plus totals. Optional per-material overrides:
 `reorder_levels`, `opening_stock`, `order_quantities`, `unit_costs` (unit
 costs are planning assumptions; the seed declares no material rates).
-Out-of-range parameters and unknown materials are `422`. Measured at the
+Out-of-range parameters, unknown materials, unknown fields and unknown query parameters are `422` - a misspelled lever is an error, not a silent no-op. Booleans are not numbers. Measured at the
 seed rate over 90 days: current levels stock out on 12 days per material
 (average inventory value 25,563 EGP); the forecast-recommended levels
 (`{"reorder_levels": {"RM-FLM-030": 992, "RM-INK-BLK": 29}}`) stock out on
@@ -333,7 +333,8 @@ Safety, in layers:
 | Layer | What it stops |
 | --- | --- |
 | Planner | only known intents produce SQL at all |
-| Guard | non-SELECT, multiple statements, comments, `SELECT *`, forbidden keywords, quoted identifiers, functions outside a small allowlist, any table outside the SQLAlchemy-mapped allowlist - including a table hidden in an old-style `FROM a, b` comma join or behind a quoted name |
+| Guard | a regex text scan: non-SELECT, multiple statements, comments, `SELECT *`, forbidden keywords, quoted identifiers, functions outside a small allowlist, tables outside the SQLAlchemy-mapped allowlist that the scan can see. A text scan cannot see every table - a comma-joined table after a derived table whose inner `LIMIT` or `WHERE` ends the scan region is invisible to it - so this layer gives readable refusals, not enforcement |
+| Authorizer (SQLite) | a `sqlite3` authorizer callback installed for exactly one statement: SQLite itself denies every read of a table outside the plan's permitted set, every write, DDL, `ATTACH` and `PRAGMA`, however the statement is phrased. This is the layer that enforces the allowlist. Postgres has no authorizer callback, so there the guard, the row cap and `statement_timeout` are what stands, and that path is unverified |
 | Executor | read-only execution (`PRAGMA query_only` on SQLite), `statement_timeout` on Postgres, `LIMIT max_rows + 1` so truncation is detected by the database. There is no enforced timeout on SQLite, so a slow statement there runs until it finishes |
 | Response | the refusal reason, never a guess; a refusal is a 200 with `refused: true` and no SQL |
 
@@ -348,7 +349,7 @@ The optional model adapter is off unless `ERP_QUERY_MODEL` is set (plus
 for an OpenAI-compatible endpoint). With it unset the service makes no outbound
 call at all; with it set but incomplete, `POST /query` with `"engine": "model"`
 returns a clean refusal naming the missing variable, and any SQL a model does
-return still goes through the same guard and executor.
+return still goes through the same guard, authorizer and executor.
 
 ## How accurate is it
 
@@ -527,7 +528,7 @@ curl -s -X POST localhost:8000/query -H 'Content-Type: application/json' -d '{"q
 ## Errors
 
 `404` for an unknown document type or a document that is not loaded, `422` for an
-unknown calendar, `503` when the database has not been seeded yet, and `503` when
+unknown calendar, unknown request field or unknown query parameter, `503` when the database has not been seeded yet, and `503` when
 it holds more than one of a document the service assumes is singular.
 
 ## Tests
@@ -536,11 +537,11 @@ it holds more than one of a document the service assumes is singular.
 pip install -e ./validation -r service/requirements-dev.txt
 cd service
 python -m pytest
-python -m pytest --cov=app        # 96.23 per cent of statements, floor 93
+python -m pytest --cov=app        # 96.34 per cent of statements, floor 93
 python -m ruff check ..           # nothing, config in ../ruff.toml
 ```
 
-274 tests against a throwaway SQLite database: every endpoint, the loader's
+294 tests against a throwaway SQLite database: every endpoint, the loader's
 idempotency and in-place updates, the database round-trip into the engine's
 dataclasses, and one test that the API's `/validation` body equals the CLI's
 `--json-out` output exactly.
@@ -555,10 +556,10 @@ exercised the way the rest of the service has.
 test monkeypatches `generate_sql`, and the two shapes it claims to support
 (OpenAI-compatible, Ollama) are untested against either. What *is* tested is that
 its output cannot escape the schema: the generated statement goes through the
-same guard as everything else, bound to the full table allowlist explicitly
+same guard and authorizer as everything else, bound to the full table allowlist explicitly
 (`Plan(tables=allowed_tables())`), and a model that answers `DELETE FROM item` or
 reads `sqlite_master` is refused before it reaches the database. Treat it as a
-demonstration of the guard, not as a working feature.
+demonstration of the guard and authorizer, not as a working feature.
 
 **The import plan** (`GET /import-plan`, and `build_plan` in the engine) emits
 ERPNext-shaped payloads - `doctype`, `company`, `items`, `against_sales_order` -

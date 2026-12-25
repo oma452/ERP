@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import logging
 import math
+import re
 from contextlib import asynccontextmanager
 from typing import Any, Optional
 
@@ -82,6 +83,50 @@ def create_app(settings: Optional[Settings] = None) -> FastAPI:
         return RoundedJSONResponse(
             status_code=422, content={"detail": _json_safe(exc.errors())}
         )
+
+    @app.middleware("http")
+    async def reject_unknown_query_params(request: Request, call_next):
+        """Unknown query parameters are a 422, not silently ignored.
+
+        FastAPI drops query parameters the endpoint does not declare, so a
+        misspelled lever (``?lead_time_day=9``) looked applied and was not.
+        The declared set comes from the matched route itself, so it cannot
+        drift from the endpoint signatures. Framework routes (/docs,
+        /openapi.json) are left alone.
+        """
+        if request.query_params and not request.url.path.startswith(
+            ("/docs", "/redoc", "/openapi.json")
+        ):
+            # declared parameters come from the OpenAPI document FastAPI
+            # itself generates from the endpoint signatures, so the set
+            # cannot drift from them
+            declared = None
+            for template, operations in app.openapi()["paths"].items():
+                pattern = re.sub(r"\{[^}]+\}", r"[^/]+", template)
+                if not re.fullmatch(pattern, request.url.path):
+                    continue
+                operation = operations.get(request.method.lower())
+                if operation is None:
+                    continue
+                declared = {
+                    parameter["name"]
+                    for parameter in operation.get("parameters", [])
+                    if parameter.get("in") == "query"
+                }
+                break
+            if declared is not None:
+                unknown = sorted(set(request.query_params) - declared)
+                if unknown:
+                    return RoundedJSONResponse(
+                        status_code=422,
+                        content={
+                            "detail": (
+                                "unknown query parameter(s): "
+                                + ", ".join(unknown)
+                            )
+                        },
+                    )
+        return await call_next(request)
 
     app.state.settings = settings
     app.state.database = database

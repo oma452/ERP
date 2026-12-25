@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 from typing import Optional, Sequence
@@ -61,11 +62,11 @@ def build_parser() -> argparse.ArgumentParser:
         default="single",
         help="shift calendar used for capacity checks (default: single)",
     )
-    parser.add_argument("--shifts", type=int, default=None, help="shifts per day, overrides the calendar preset")
-    parser.add_argument("--hours-per-shift", type=float, default=None, help="hours in one shift (default 8)")
+    parser.add_argument("--shifts", type=int, default=None, help="shifts per day (1-4), overrides the calendar preset")
+    parser.add_argument("--hours-per-shift", type=float, default=None, help="hours in one shift, in (0, 24] (default 8)")
     parser.add_argument("--efficiency", type=float, default=None, help="fraction of shift time that is productive (0-1]")
-    parser.add_argument("--scrap", type=float, default=None, help="scrap fraction to add to the BOM requirement, e.g. 0.03")
-    parser.add_argument("--tolerance", type=float, default=0.0, help="absolute quantity tolerance when comparing documents")
+    parser.add_argument("--scrap", type=float, default=None, help="scrap fraction in [0, 1) to add to the BOM requirement, e.g. 0.03")
+    parser.add_argument("--tolerance", type=float, default=0.0, help="absolute quantity tolerance in [0, 1e12] when comparing documents")
     parser.add_argument(
         "--assume-zero-stock",
         action="store_true",
@@ -87,12 +88,12 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="run the what-if inventory simulation instead of the validation report",
     )
-    parser.add_argument("--days", type=int, default=90, help="simulation horizon in working days (default 90)")
+    parser.add_argument("--days", type=int, default=90, help="simulation horizon in working days, 1-365 (default 90)")
     parser.add_argument(
-        "--demand-multiplier", type=float, default=1.0, help="simulation demand multiplier (default 1.0)"
+        "--demand-multiplier", type=float, default=1.0, help="simulation demand multiplier, 0-10 (default 1.0)"
     )
     parser.add_argument(
-        "--lead-time-days", type=int, default=5, help="replenishment lead time in days (default 5)"
+        "--lead-time-days", type=int, default=5, help="replenishment lead time in days, 0-60 (default 5)"
     )
     parser.add_argument(
         "--forecast-json-out", type=Path, default=None, help="with --forecast, also write the JSON report here"
@@ -127,6 +128,21 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def validate_numeric_args(args: argparse.Namespace) -> None:
+    """Bound every numeric flag up front, whichever mode runs.
+
+    A flag that only matters to --simulate/--forecast must still fail
+    cleanly when given an absurd value on its own, instead of being
+    silently ignored or crashing a later formatting step.
+    """
+    if not 1 <= args.days <= 365:
+        raise ValueError("days must be between 1 and 365")
+    if not 0 <= args.lead_time_days <= 60:
+        raise ValueError("lead_time_days must be between 0 and 60")
+    if not math.isfinite(args.demand_multiplier) or not 0 <= args.demand_multiplier <= 10:
+        raise ValueError("demand_multiplier must be a finite number between 0 and 10")
+
+
 def config_from_args(args: argparse.Namespace) -> Config:
     calendar = ShiftCalendar(
         hours_per_shift=args.hours_per_shift if args.hours_per_shift is not None else 8.0,
@@ -159,6 +175,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
     seed_path = args.seed or default_seed()
     try:
+        validate_numeric_args(args)
         config = config_from_args(args)
     except ValueError as exc:
         print(f"FAIL: {exc}", file=sys.stderr)

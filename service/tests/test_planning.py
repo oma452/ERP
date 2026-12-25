@@ -141,3 +141,60 @@ def test_simulate_rejects_non_finite_parameters(client, payload):
         "/simulate", content=payload, headers={"content-type": "application/json"}
     )
     assert response.status_code == 422
+
+
+# -- silent accepts: unknown fields/params, bool coercion, absurd dict values --
+
+
+def test_simulate_rejects_unknown_fields(client):
+    """A misspelled lever is a 422, not a 200 that simulates without it."""
+    assert client.post("/simulate", json={"lot_sizes": {"RM-FLM-030": 10}}).status_code == 422
+    assert client.post("/simulate", json={"days": 90, "dayz": 30}).status_code == 422
+
+
+def test_query_rejects_unknown_fields(client):
+    response = client.post("/query", json={"question": "how much film", "engien": "model"})
+    assert response.status_code == 422
+
+
+def test_unknown_query_params_are_rejected(client):
+    assert client.get("/forecast?lead_time_day=9").status_code == 422
+    assert client.get("/health?verbose=1").status_code == 422
+    assert client.post("/simulate?calender=double", json={"days": 90}).status_code == 422
+    # declared parameters still work
+    assert client.get("/forecast?lead_time_days=9&calendar=double").status_code == 200
+    assert client.post("/simulate?calendar=double", json={"days": 90}).status_code == 200
+    assert client.get("/health").status_code == 200
+
+
+def test_simulate_rejects_booleans_as_numbers(client):
+    """JSON true is not the number 1."""
+    assert client.post("/simulate", json={"days": True}).status_code == 422
+    assert client.post("/simulate", json={"lead_time_days": False}).status_code == 422
+    assert client.post("/simulate", json={"demand_multiplier": True}).status_code == 422
+    assert client.post(
+        "/simulate", json={"reorder_levels": {"RM-FLM-030": True}}
+    ).status_code == 422
+
+
+def test_simulate_rejects_absurd_dict_values(client):
+    """1e308 is finite; it used to return 200 with null totals."""
+    for field in ("reorder_levels", "opening_stock", "order_quantities", "unit_costs"):
+        response = client.post("/simulate", json={field: {"RM-FLM-030": 1e308}})
+        assert response.status_code == 422, field
+    # a large but bounded value still simulates with real totals
+    response = client.post("/simulate", json={"opening_stock": {"RM-FLM-030": 1e6}})
+    assert response.status_code == 200
+    assert response.json()["totals"]["average_inventory_value"] is not None
+
+
+def test_dashboard_payload_is_still_accepted(client):
+    """The exact shape dashboard.py sends must keep working."""
+    payload = {
+        "days": 90,
+        "demand_multiplier": 1.0,
+        "lead_time_days": 5,
+        "reorder_levels": {"RM-FLM-030": 750, "RM-INK-BLK": 20},
+        "opening_stock": {"RM-FLM-030": 1400, "RM-INK-BLK": 45},
+    }
+    assert client.post("/simulate", json=payload).status_code == 200

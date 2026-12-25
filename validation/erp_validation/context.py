@@ -1,6 +1,7 @@
 """Shared state passed to every rule."""
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional
 
@@ -24,6 +25,17 @@ class Config:
     allow_positional_links: bool = True
     #: treat warnings as failures
     strict: bool = False
+
+    def __post_init__(self) -> None:
+        # bounded at construction so a bad CLI flag fails cleanly here
+        # instead of crashing report formatting downstream (--scrap inf,
+        # --tolerance inf both used to reach the rules unchecked)
+        if not math.isfinite(self.quantity_tolerance) or not 0 <= self.quantity_tolerance <= 1e12:
+            raise ValueError("quantity_tolerance must be a finite number between 0 and 1e12")
+        if self.scrap_percent is not None and (
+            not math.isfinite(self.scrap_percent) or not 0 <= self.scrap_percent < 1
+        ):
+            raise ValueError("scrap_percent must be a finite fraction in [0, 1)")
 
     def scrap_for(self, bom_scrap: Optional[float]) -> float:
         if self.scrap_percent is not None:

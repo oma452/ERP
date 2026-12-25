@@ -1,9 +1,16 @@
 """Static checks on a SQL statement before it is allowed near the database.
 
-This is the second line of defence: the executor also caps the rows, and on
-SQLite runs the statement with ``PRAGMA query_only``. Neither is trusted alone.
-There is no enforced statement timeout on SQLite; on Postgres the executor sets
-one, and it is the only place a long statement is actually interrupted.
+This is the first line of defence, and it is a text scan: it gives a readable
+reason for the common unsafe shapes, but a regex cannot see every table a
+statement reads (a comma-joined table after a derived table whose inner
+LIMIT or WHERE ends the scan region is invisible to it). It is therefore not
+trusted alone. On SQLite the executor installs a ``sqlite3`` authorizer that
+denies, at engine level, every read outside the permitted tables; that is
+the layer that actually enforces the allowlist. On Postgres there is no
+authorizer callback, so this guard, the row cap and ``statement_timeout``
+are what stands. There is no enforced statement timeout on SQLite; on
+Postgres the executor sets one, and it is the only place a long statement is
+actually interrupted.
 """
 from __future__ import annotations
 
@@ -21,9 +28,12 @@ _WORD = re.compile(r"[a-zA-Z_][a-zA-Z0-9_]*")
 _CLAUSE_WORDS = frozenset({"select", "lateral", "unnest", "values", "only", "distinct"})
 #: the only functions a statement may call; anything else (pg_sleep,
 #: load_extension, ...) is refused rather than trusted to be harmless
-_ALLOWED_FUNCTIONS = frozenset(
+#: shared with the executor's SQLite authorizer, so both layers allow
+#: exactly the same functions
+ALLOWED_FUNCTIONS = frozenset(
     {"round", "coalesce", "nullif", "upper", "lower", "count", "sum", "avg", "min", "max", "abs", "length"}
 )
+_ALLOWED_FUNCTIONS = ALLOWED_FUNCTIONS
 _FUNCTION_CALL = re.compile(r"\b([a-zA-Z_][a-zA-Z0-9_]*)\s*\(")
 #: keywords that legitimately precede a parenthesis without being functions
 _NOT_FUNCTIONS = frozenset(

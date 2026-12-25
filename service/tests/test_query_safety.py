@@ -301,3 +301,109 @@ def test_guard_sees_a_parenthesised_table(sql):
 def test_guard_accepts_parenthesised_tables_inside_the_schema(sql):
     verdict = check(sql)
     assert verdict.ok is True
+
+
+# -- the authorizer: engine-level enforcement behind the regex guard --
+#
+# The guard is a text scan and its FROM-region stops at the first WHERE /
+# GROUP / ORDER / HAVING / LIMIT / UNION word anywhere, including inside a
+# derived table or a string literal. A comma-joined table after that point
+# is invisible to it and these statements pass the guard. They must still
+# not read: the SQLite authorizer denies the read while SQLite prepares
+# the statement. Each case runs end to end through the executor against a
+# database that really contains a secret_table with a secret row.
+
+AUTHORIZER_BYPASSES = [
+    "SELECT secret_table.x FROM (SELECT code FROM item LIMIT 1) s, secret_table",
+    "SELECT secret_table.x FROM (SELECT code FROM item WHERE 1 = 1) s, secret_table",
+    "SELECT secret_table.x FROM (SELECT code FROM item GROUP BY code) s, secret_table",
+    "SELECT secret_table.x FROM (SELECT code FROM item ORDER BY code) s, secret_table",
+    "SELECT secret_table.x FROM (SELECT code FROM item GROUP BY code HAVING count(*) > 0) s, secret_table",
+    "SELECT secret_table.x FROM item JOIN warehouse ON warehouse.name = 'where', secret_table",
+    "SELECT secret_table.x FROM item JOIN warehouse ON warehouse.name = 'limit', secret_table",
+    "SELECT secret_table.x FROM (SELECT code FROM (SELECT code FROM item LIMIT 1) t) s, secret_table",
+    "SELECT secret_table.x FROM (SELECT code FROM item WHERE 1 = 1) s, (secret_table)",
+    "SELECT x FROM (SELECT code FROM item LIMIT 1) s, secret_table",
+]
+
+
+@pytest.fixture()
+def secret_session(seeded_session):
+    from sqlalchemy import text
+
+    seeded_session.execute(text("CREATE TABLE secret_table (x TEXT)"))
+    seeded_session.execute(text("INSERT INTO secret_table VALUES ('TOPSECRET')"))
+    seeded_session.commit()
+    return seeded_session
+
+
+@pytest.mark.parametrize("sql", AUTHORIZER_BYPASSES)
+def test_authorizer_denies_what_the_guard_cannot_see(secret_session, sql):
+    plan = Plan(question="x", intent="manual", sql=sql, tables=("item", "warehouse"))
+    result = execute(plan, secret_session, max_rows=10, timeout_ms=500)
+    assert result.ok is False
+    assert "outside the allowed schema" in result.error
+    assert "secret_table" in result.error
+    assert result.rows == []
+
+
+def test_authorizer_denies_a_table_outside_the_plan_tables(secret_session):
+    """A permitted-schema table the plan did not declare is still denied."""
+    plan = Plan(
+        question="x",
+        intent="manual",
+        sql="SELECT w.name FROM (SELECT code FROM item LIMIT 1) s, warehouse w",
+        tables=("item",),
+    )
+    result = execute(plan, secret_session, max_rows=10, timeout_ms=500)
+    assert result.ok is False
+    assert "warehouse" in result.error
+
+
+def test_authorizer_allows_legitimate_derived_tables(secret_session):
+    plan = Plan(
+        question="x",
+        intent="manual",
+        sql="SELECT s.code FROM (SELECT code FROM item ORDER BY code LIMIT 2) s",
+        tables=("item",),
+    )
+    result = execute(plan, secret_session, max_rows=10, timeout_ms=500)
+    assert result.ok is True
+    assert result.row_count == 2
+
+
+def test_authorizer_does_not_leak_into_the_session(secret_session):
+    """After a denied statement the connection is usable again, authorizer off."""
+    from sqlalchemy import text
+
+    plan = Plan(
+        question="x",
+        intent="manual",
+        sql=AUTHORIZER_BYPASSES[0],
+        tables=("item", "warehouse"),
+    )
+    assert execute(plan, secret_session, max_rows=10, timeout_ms=500).ok is False
+    # the test's own direct read works: the authorizer was removed
+    assert secret_session.execute(text("SELECT x FROM secret_table")).scalar_one() == "TOPSECRET"
+    # and a legitimate planned query still runs
+    good = Plan(question="x", intent="manual", sql="SELECT code FROM item", tables=("item",))
+    assert execute(good, secret_session, max_rows=10, timeout_ms=500).ok is True
+
+
+def test_model_sql_cannot_use_the_derived_table_bypass(secret_session, settings, monkeypatch):
+    import app.query.service as service_module
+
+    monkeypatch.setattr(
+        service_module,
+        "generate_sql",
+        lambda question, schema, config: ModelResult(
+            True,
+            "SELECT secret_table.x FROM (SELECT code FROM item LIMIT 1) s, secret_table",
+            None,
+        ),
+    )
+    config = ModelConfig(provider="ollama", base_url="http://localhost:1", model="qwen")
+    answer = service_module.ask("list the items", secret_session, settings, engine="model", model_config=config)
+    assert answer.refused is True
+    assert "outside the allowed schema" in answer.reason
+    assert answer.answer is None

@@ -27,10 +27,14 @@ class ShiftCalendar:
     name: str = "single shift, Mon-Fri"
 
     def __post_init__(self) -> None:
-        if not math.isfinite(self.hours_per_shift) or self.hours_per_shift <= 0:
-            raise ValueError("hours_per_shift must be a finite number greater than zero")
-        if self.shifts_per_day < 1:
-            raise ValueError("shifts_per_day must be at least 1")
+        # bounded, not merely finite: an unbounded finite value (1e308 hours)
+        # is as meaningless as infinity and used to crash report formatting
+        if not math.isfinite(self.hours_per_shift) or not 0 < self.hours_per_shift <= 24:
+            raise ValueError("hours_per_shift must be a finite number in (0, 24]")
+        if not 1 <= self.shifts_per_day <= 4:
+            raise ValueError("shifts_per_day must be between 1 and 4")
+        if self.hours_per_shift * self.shifts_per_day > 24:
+            raise ValueError("hours_per_shift x shifts_per_day must not exceed the 24 hours in a day")
         if not math.isfinite(self.efficiency) or not 0 < self.efficiency <= 1:
             raise ValueError("efficiency must be in (0, 1]")
 

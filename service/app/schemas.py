@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from typing import Annotated, Any, Dict, List, Optional
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 class SeedStatus(BaseModel):
@@ -161,17 +161,43 @@ class ForecastResponse(BaseModel):
 
 
 class SimulationRequest(BaseModel):
-    """What-if levers; every field is bounded so a bad request is a 422."""
+    """What-if levers; every field is bounded so a bad request is a 422.
+
+    Unknown fields are forbidden, not ignored: a misspelled lever
+    (``lot_sizes`` for ``order_quantities``) must be a 422, not a 200 that
+    silently simulates without it.
+    """
+
+    model_config = ConfigDict(extra="forbid")
 
     days: int = Field(default=90, ge=1, le=365)
     # allow_inf_nan=False everywhere: JSON Infinity/NaN must be a 422 at the
-    # boundary, not a 500 from the simulation arithmetic or a silent accept
+    # boundary, not a 500 from the simulation arithmetic or a silent accept.
+    # Dict values are also range-bounded: 1e308 is finite and used to
+    # produce null totals instead of an error.
     demand_multiplier: float = Field(default=1.0, ge=0, le=10, allow_inf_nan=False)
     lead_time_days: int = Field(default=5, ge=0, le=60)
-    reorder_levels: Dict[str, Annotated[float, Field(allow_inf_nan=False)]] = {}
-    opening_stock: Dict[str, Annotated[float, Field(allow_inf_nan=False)]] = {}
-    order_quantities: Dict[str, Annotated[float, Field(allow_inf_nan=False)]] = {}
-    unit_costs: Dict[str, Annotated[float, Field(allow_inf_nan=False)]] = {}
+    reorder_levels: Dict[str, Annotated[float, Field(ge=0, le=1e12, allow_inf_nan=False)]] = {}
+    opening_stock: Dict[str, Annotated[float, Field(ge=0, le=1e12, allow_inf_nan=False)]] = {}
+    order_quantities: Dict[str, Annotated[float, Field(gt=0, le=1e12, allow_inf_nan=False)]] = {}
+    unit_costs: Dict[str, Annotated[float, Field(ge=0, le=1e12, allow_inf_nan=False)]] = {}
+
+    @field_validator("days", "lead_time_days", "demand_multiplier", mode="before")
+    @classmethod
+    def _reject_bool(cls, value: Any) -> Any:
+        # JSON true is not the number 1: pydantic would coerce it silently
+        if isinstance(value, bool):
+            raise ValueError("a boolean is not a number")
+        return value
+
+    @field_validator(
+        "reorder_levels", "opening_stock", "order_quantities", "unit_costs", mode="before"
+    )
+    @classmethod
+    def _reject_bool_values(cls, value: Any) -> Any:
+        if isinstance(value, dict) and any(isinstance(item, bool) for item in value.values()):
+            raise ValueError("a boolean is not a number")
+        return value
 
 
 class SimulationResponse(BaseModel):

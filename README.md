@@ -1,6 +1,6 @@
 # Shibl Factory ERP Demonstrator
 
-![tests](https://img.shields.io/badge/tests-576%20passing-brightgreen)
+![tests](https://img.shields.io/badge/tests-626%20passing-brightgreen)
 ![coverage](https://img.shields.io/badge/coverage-engine%2094%25%20%C2%B7%20API%2096%25-brightgreen)
 ![lint](https://img.shields.io/badge/lint-ruff%20clean-brightgreen)
 ![eval](https://img.shields.io/badge/eval-42%2F42%20gold%20%C2%B7%2017%2F31%20frozen%20v2-blue)
@@ -82,7 +82,7 @@ combining ERP process design, documentation, and implementation-focused review.
 
 ```bash
 make install     # create .venv and install every dependency
-make test        # both suites: 302 engine tests, 274 API tests
+make test        # both suites: 332 engine tests, 294 API tests
 make lint        # ruff over the repository, config in ruff.toml
 make coverage    # both suites, coverage floors enforced
 make eval        # query harness on the gold set (test half no longer blind), 85 per cent gate
@@ -92,9 +92,9 @@ make run         # the API on http://127.0.0.1:8000, SQLite, seed loaded
 ```
 
 Measured on 2026-12-25 on Python 3.12.3: `make install`
-completes, 576 tests pass (302 engine, 274 API), `ruff check .` reports nothing, coverage is 94 per
-cent on the engine (94.27 measured, floor 92) and 96 per cent on the API
-(96.23 measured, floor 93), the gold-set eval is 42 of 42 on its test half (after paraphrase broadening; no longer a blind figure, see `service/README.md`). A frozen paraphrase set written afterwards scored 13 of 31 at intent level on its first run; after a general planner broadening driven by a separate development set (40 of 40, tuned, not evidence), that frozen v1 set re-runs at 22 of 31 and a fresh frozen v2 set, written after the broadening was frozen and run once, scores 17 of 31. Both frozen sets are author-written, not stranger-blind. The fault-injection benchmark catches 88 of 100 injected faults, and the demo
+completes, 626 tests pass (332 engine, 294 API), `ruff check .` reports nothing, coverage is 94 per
+cent on the engine (94.28 measured, floor 92) and 96 per cent on the API
+(96.34 measured, floor 93), the gold-set eval is 42 of 42 on its test half (after paraphrase broadening; no longer a blind figure, see `service/README.md`). A frozen paraphrase set written afterwards scored 13 of 31 at intent level on its first run; after a general planner broadening driven by a separate development set (40 of 40, tuned, not evidence), that frozen v1 set re-runs at 22 of 31 and a fresh frozen v2 set, written after the broadening was frozen and run once, scores 17 of 31. Both frozen sets are author-written, not stranger-blind. The fault-injection benchmark catches 88 of 100 injected faults, and the demo
 seed exits 0.
 
 `docker compose up` is the container path (Postgres + API, bound to localhost).
@@ -261,7 +261,7 @@ docker-compose.yml        Postgres + API for local demonstration
 - No credentials, real customer data, financial postings, or live inventory are stored here. The compose file's database password is a local-demo default, overridable with `POSTGRES_PASSWORD`, and the API port is bound to localhost because the API has no authentication.
 - The validation engine is read-only and offline. The only code that connects to ERPNext is the import gate, only when explicitly run with credentials in the environment, and it creates draft records only - nothing is submitted or posted. It has not been verified against a live instance.
 - The API serves exactly one document of each type and answers `503` rather than half-answering a database that holds more.
-- The query layer is a deterministic planner by default, offline, with no API keys and no outbound calls. An optional text-to-SQL model adapter is off unless `ERP_QUERY_MODEL` is set, and its output passes the same SQL guard as everything else.
+- The query layer is a deterministic planner by default, offline, with no API keys and no outbound calls. An optional text-to-SQL model adapter is off unless `ERP_QUERY_MODEL` is set, and its output passes the same two layers as everything else: a regex SQL guard that rejects unsafe shapes with a readable reason, and on SQLite an engine-level authorizer callback that denies any read outside the permitted tables however the statement is phrased. Postgres has no authorizer callback, so there the guard, the row cap and `statement_timeout` are what stands, and that path is unverified.
 - Any production implementation must use approved master data, a controlled migration, and finance sign-off.
 
 ## Demo status
