@@ -47,6 +47,20 @@ def default_seed() -> Path:
     return PACKAGE_SEED
 
 
+def write_output(path: Path, text: str) -> bool:
+    """Write an output file, failing cleanly instead of tracebacking.
+
+    An unwritable or nonexistent output path is a usage error like a bad
+    numeric flag: one FAIL line on stderr, exit code 2 at the call site.
+    """
+    try:
+        path.write_text(text, encoding="utf-8")
+    except OSError as exc:
+        print(f"FAIL: cannot write output file {path}: {exc}", file=sys.stderr)
+        return False
+    return True
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="erp-validate",
@@ -190,12 +204,14 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         report = run_benchmark(seed_data, config)
         print(render_benchmark(report))
         if args.benchmark_out:
-            args.benchmark_out.write_text(render_benchmark_markdown(report), encoding="utf-8")
+            if not write_output(args.benchmark_out, render_benchmark_markdown(report)):
+                return 2
             print(f"\nMarkdown report written to {args.benchmark_out}")
-        if args.benchmark_json_out:
-            args.benchmark_json_out.write_text(
-                json.dumps(round_numbers(report), indent=2, ensure_ascii=False), encoding="utf-8"
-            )
+        if args.benchmark_json_out and not write_output(
+            args.benchmark_json_out,
+            json.dumps(round_numbers(report), indent=2, ensure_ascii=False),
+        ):
+            return 2
         return 0
 
     try:
@@ -203,8 +219,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     except LoadError as exc:
         print(f"FAIL: {exc}", file=sys.stderr)
         if args.json_out:
-            args.json_out.write_text(
-                json.dumps({"ok": False, "exit_code": 2, "load_error": str(exc)}, indent=2), encoding="utf-8"
+            write_output(
+                args.json_out,
+                json.dumps({"ok": False, "exit_code": 2, "load_error": str(exc)}, indent=2),
             )
         return 2
 
@@ -239,10 +256,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             print(f"FAIL: {exc}", file=sys.stderr)
             return 2
         print(render_forecast(forecast))
-        if args.forecast_json_out:
-            args.forecast_json_out.write_text(
-                json.dumps(round_numbers(forecast), indent=2, ensure_ascii=False), encoding="utf-8"
-            )
+        if args.forecast_json_out and not write_output(
+            args.forecast_json_out,
+            json.dumps(round_numbers(forecast), indent=2, ensure_ascii=False),
+        ):
+            return 2
         return 0
 
     if args.simulate:
@@ -260,10 +278,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             print(f"FAIL: {exc}", file=sys.stderr)
             return 2
         print(render_simulation(simulation))
-        if args.simulation_json_out:
-            args.simulation_json_out.write_text(
-                json.dumps(round_numbers(simulation), indent=2, ensure_ascii=False), encoding="utf-8"
-            )
+        if args.simulation_json_out and not write_output(
+            args.simulation_json_out,
+            json.dumps(round_numbers(simulation), indent=2, ensure_ascii=False),
+        ):
+            return 2
         return 0
 
     result = run_rules(seed, config)
@@ -272,10 +291,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     if not args.quiet or not result.ok:
         print(report)
 
-    if args.report:
-        args.report.write_text(report + "\n", encoding="utf-8")
-    if args.json_out:
-        args.json_out.write_text(json.dumps(result.to_dict(), indent=2, ensure_ascii=False), encoding="utf-8")
+    if args.report and not write_output(args.report, report + "\n"):
+        return 2
+    if args.json_out and not write_output(
+        args.json_out, json.dumps(result.to_dict(), indent=2, ensure_ascii=False)
+    ):
+        return 2
     if args.plan_out:
         plan = {
             "dataset": result.seed.dataset,
@@ -287,7 +308,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             "failed_rules": result.findings.rules_failed(),
             "steps": [step.as_dict() for step in result.plan],
         }
-        args.plan_out.write_text(json.dumps(plan, indent=2, ensure_ascii=False), encoding="utf-8")
+        if not write_output(args.plan_out, json.dumps(plan, indent=2, ensure_ascii=False)):
+            return 2
 
     return result.exit_code()
 

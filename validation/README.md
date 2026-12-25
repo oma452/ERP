@@ -82,12 +82,12 @@ single|double|continuous`, `--hours-per-shift`, `--shifts`, `--efficiency`,
 `--strict` (warnings become failures).
 
 ```bash
-python -m pytest                                    # 332 tests, including one corrupted seed per rule
-python -m pytest --cov=erp_validation               # 94.28 per cent of statements
+python -m pytest                                    # 335 tests, including one corrupted seed per rule
+python -m pytest --cov=erp_validation               # 95.08 per cent of statements
 python -m ruff check ..                             # nothing, config in ../ruff.toml
 ```
 
-The coverage number is measured, not estimated: 94.28 per cent of statements
+The coverage number is measured, not estimated: 95.08 per cent of statements
 on 2026-12-25, with `make coverage` at the repository root failing below 92. The two
 modules a tracer cannot see from the subprocess tests, the CLI and the report
 renderer, are covered by `tests/test_cli_inprocess.py`, which calls `main()` and
