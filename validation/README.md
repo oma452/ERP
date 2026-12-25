@@ -82,7 +82,7 @@ single|double|continuous`, `--hours-per-shift`, `--shifts`, `--efficiency`,
 `--strict` (warnings become failures).
 
 ```bash
-python -m pytest                                    # 232 tests, including one corrupted seed per rule
+python -m pytest                                    # 233 tests, including one corrupted seed per rule
 python -m pytest --cov=erp_validation               # 93 per cent of statements
 python -m ruff check ..                             # nothing, config in ../ruff.toml
 ```
